@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="SupplierATSApp.Views.Dashboard.HomePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    x:Name="HomeRoot"
+    BackgroundColor="#F8FAFC"
+    NavigationPage.HasNavigationBar="False">
+
+    <ContentPage.Resources>
+
+        <!--  =========================  -->
+        <!--  COLORS  -->
+        <!--  =========================  -->
+
+        <Color x:Key="PrimaryColor">
+            #EE2024
+        </Color>
+
+        <Color x:Key="PageBackground">
+            #F8FAFC
+        </Color>
+
+        <Color x:Key="CardBackground">
+            #FFFFFF
+        </Color>
+
+        <Color x:Key="PrimaryText">
+            #0F172A
+        </Color>
+
+        <Color x:Key="SecondaryText">
+            #64748B
+        </Color>
+
+        <Color x:Key="BorderColor">
+            #E2E8F0
+        </Color>
+
+
+        <!--  =========================  -->
+        <!--  TITLE  -->
+        <!--  =========================  -->
+
+        <Style x:Key="MenuTitleStyle" TargetType="Label">
+
+            <Setter Property="FontAttributes" Value="Bold" />
+
+            <Setter Property="FontSize" Value="17" />
+
+            <Setter Property="TextColor" Value="{StaticResource PrimaryText}" />
+
+            <Setter Property="LineBreakMode" Value="WordWrap" />
+
+        </Style>
+
+
+        <!--  =========================  -->
+        <!--  DESCRIPTION  -->
+        <!--  =========================  -->
+
+        <Style x:Key="MenuDescriptionStyle" TargetType="Label">
+
+            <Setter Property="FontSize" Value="13" />
+
+            <Setter Property="TextColor" Value="{StaticResource SecondaryText}" />
+
+            <Setter Property="LineBreakMode" Value="WordWrap" />
+
+        </Style>
+
+    </ContentPage.Resources>
+
+    <Grid BackgroundColor="{StaticResource PageBackground}" RowDefinitions="Auto,*">
+        <Border
+            Grid.Row="0"
+            BackgroundColor="{StaticResource PrimaryColor}"
+            StrokeThickness="0">
+
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="0,0,24,24" />
+            </Border.StrokeShape>
+
+            <Grid
+                Padding="18,16,18,22"
+                ColumnDefinitions="Auto,*,Auto,Auto,Auto"
+                ColumnSpacing="8">
+                <!--  HOME  -->
+                <VerticalStackLayout
+                    Grid.Column="0"
+                    Spacing="2"
+                    VerticalOptions="Center">
+
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        Text="Home"
+                        TextColor="White" />
+
+                    <Label
+                        FontSize="11"
+                        Text="Supplier ATS"
+                        TextColor="#FFE5E5" />
+
+                </VerticalStackLayout>
+                <!--  USER NAME  -->
+                <Label
+                    Grid.Column="1"
+                    Margin="10,0"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    HorizontalTextAlignment="Center"
+                    LineBreakMode="TailTruncation"
+                    MaxLines="1"
+                    Text="Toyota Kirloskar"
+                    TextColor="White"
+                    VerticalOptions="Center" />
+
+                <!--  NOTIFICATION  -->
+                <Border
+                    Grid.Column="2"
+                    Padding="9"
+                    BackgroundColor="#25FFFFFF"
+                    HeightRequest="42"
+                    StrokeThickness="0"
+                    WidthRequest="42">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="14" />
+                    </Border.StrokeShape>
+                    <Image Aspect="AspectFit" Source="notification.png" />
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer />
+                    </Border.GestureRecognizers>
+                </Border>
+                <!--  PROFILE  -->
+                <Border
+                    Grid.Column="3"
+                    Padding="9"
+                    BackgroundColor="#25FFFFFF"
+                    HeightRequest="42"
+                    StrokeThickness="0"
+                    WidthRequest="42">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="14" />
+                    </Border.StrokeShape>
+                    <Image Aspect="AspectFit" Source="userprofile.png" />
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ShowProfileCommand}" />
+                    </Border.GestureRecognizers>
+                </Border>
+                <!--  LOGOUT  -->
+                <Border
+                    Grid.Column="4"
+                    Padding="9"
+                    BackgroundColor="#25FFFFFF"
+                    HeightRequest="42"
+                    StrokeThickness="0"
+                    WidthRequest="42">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="14" />
+                    </Border.StrokeShape>
+                    <Image Aspect="AspectFit" Source="logout.png" />
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding LogoutCommand}" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+            </Grid>
+
+        </Border>
+        <ScrollView Grid.Row="1" VerticalScrollBarVisibility="Never">
+            <VerticalStackLayout Padding="16,22,16,30" Spacing="18">
+                <VerticalStackLayout Spacing="4">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="15"
+                        HorizontalTextAlignment="Start"
+                        MaxLines="1"
+                        Text="{Binding SupplierName}"
+                        TextColor="Black"
+                        VerticalOptions="Center" />
+                    <Label
+                        FontSize="13"
+                        Text="Schedule : Jun - 2026 to Nov - 2026"
+                        TextColor="{StaticResource SecondaryText}" />
+                </VerticalStackLayout>
+                <CollectionView ItemsSource="{Binding HomePageItems}" SelectionMode="None">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout ItemSpacing="14" Orientation="Vertical" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border
+                                Padding="14"
+                                BackgroundColor="{StaticResource CardBackground}"
+                                Stroke="{StaticResource BorderColor}"
+                                StrokeThickness="1">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="18" />
+                                </Border.StrokeShape>
+                                <Border.Shadow>
+                                    <Shadow
+                                        Brush="#000000"
+                                        Opacity="0.07"
+                                        Radius="12"
+                                        Offset="0,4" />
+                                </Border.Shadow>
+                                <Grid
+                                    ColumnDefinitions="Auto,*,Auto"
+                                    ColumnSpacing="14"
+                                    MinimumHeightRequest="72">
+                                    <Border
+                                        Grid.Column="0"
+                                        BackgroundColor="#F8FAFC"
+                                        HeightRequest="54"
+                                        Stroke="#E2E8F0"
+                                        StrokeThickness="1"
+                                        VerticalOptions="Center"
+                                        WidthRequest="54">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="16" />
+                                        </Border.StrokeShape>
+                                        <Image
+                                            Aspect="AspectFit"
+                                            HeightRequest="30"
+                                            Source="{Binding ImageString}"
+                                            WidthRequest="30" />
+                                    </Border>
+                                    <VerticalStackLayout
+                                        Grid.Column="1"
+                                        Spacing="5"
+                                        VerticalOptions="Center">
+                                        <Label Style="{StaticResource MenuTitleStyle}" Text="{Binding MenuItem}" />
+                                        <Label Style="{StaticResource MenuDescriptionStyle}" Text="{Binding Description}" />
+                                    </VerticalStackLayout>
+                                    <Border
+                                        Grid.Column="2"
+                                        BackgroundColor="#F1F5F9"
+                                        HeightRequest="38"
+                                        StrokeThickness="0"
+                                        VerticalOptions="Center"
+                                        WidthRequest="38">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="12" />
+                                        </Border.StrokeShape>
+                                        <Image
+                                            Aspect="AspectFit"
+                                            HeightRequest="17"
+                                            Opacity="0.7"
+                                            Source="next.png"
+                                            WidthRequest="17" />
+                                    </Border>
+                                    <Grid.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding BindingContext.HomeItemTappedCommand, Source={x:Reference HomeRoot}}" CommandParameter="{Binding .}" />
+                                    </Grid.GestureRecognizers>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+                <Label
+                    Margin="0,8,0,0"
+                    FontSize="11"
+                    HorizontalTextAlignment="Center"
+                    Text="Supplier ATS"
+                    TextColor="#94A3B8" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

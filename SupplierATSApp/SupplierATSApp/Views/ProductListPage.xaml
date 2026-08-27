@@ -1,0 +1,1108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="SupplierATSApp.Views.ProductListPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:SupplierATSApp.Helpers"
+    x:Name="ProductRoot"
+    BackgroundColor="#F8FAFC"
+    NavigationPage.HasNavigationBar="False">
+
+    <ContentPage.Resources>
+        <Color x:Key="Primary">#DC2626</Color>
+
+        <Color x:Key="PrimaryDark">#B91C1C</Color>
+
+        <Color x:Key="Background">#F8FAFC</Color>
+
+        <Color x:Key="Card">#FFFFFF</Color>
+
+        <Color x:Key="TextPrimary">#0F172A</Color>
+
+        <Color x:Key="TextSecondary">#64748B</Color>
+
+        <Color x:Key="Border">#E2E8F0</Color>
+
+        <Color x:Key="Accent">
+            #6366F1
+        </Color>
+
+
+        <!--  =========================  -->
+        <!--  PRODUCT TITLE  -->
+        <!--  =========================  -->
+
+        <Style x:Key="ProductTitle" TargetType="Label">
+
+            <Setter Property="FontAttributes" Value="Bold" />
+
+            <Setter Property="FontSize" Value="15" />
+
+            <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+
+            <Setter Property="LineBreakMode" Value="TailTruncation" />
+
+            <Setter Property="MaxLines" Value="2" />
+
+        </Style>
+
+    </ContentPage.Resources>
+
+
+    <Grid BackgroundColor="{StaticResource Background}" RowDefinitions="Auto,*">
+
+
+        <!--  =====================================================  -->
+        <!--  HEADER  -->
+        <!--  =====================================================  -->
+
+        <Border
+            Grid.Row="0"
+            BackgroundColor="{StaticResource Primary}"
+            StrokeThickness="0">
+
+            <Border.StrokeShape>
+
+                <RoundRectangle CornerRadius="0,0,22,22" />
+
+            </Border.StrokeShape>
+
+
+            <Grid
+                Padding="16,14,16,20"
+                ColumnDefinitions="Auto,*,Auto"
+                ColumnSpacing="12">
+
+
+                <!--  BACK  -->
+
+                <Border
+                    Grid.Column="0"
+                    BackgroundColor="#30FFFFFF"
+                    HeightRequest="42"
+                    Stroke="#45FFFFFF"
+                    StrokeThickness="1"
+                    WidthRequest="42">
+
+                    <Border.StrokeShape>
+
+                        <RoundRectangle CornerRadius="14" />
+
+                    </Border.StrokeShape>
+
+
+                    <Image
+                        Margin="11"
+                        Aspect="AspectFit"
+                        Source="back.png" />
+
+
+                    <Border.GestureRecognizers>
+
+                        <TapGestureRecognizer Command="{Binding BackCommand}" />
+
+                    </Border.GestureRecognizers>
+
+                </Border>
+
+
+                <!--  TITLE  -->
+
+                <VerticalStackLayout
+                    Grid.Column="1"
+                    Spacing="2"
+                    VerticalOptions="Center">
+
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="19"
+                        HorizontalTextAlignment="Center"
+                        Text="Asset Audit"
+                        TextColor="White" />
+
+                    <Label
+                        FontSize="11"
+                        HorizontalTextAlignment="Center"
+                        Text="Product verification"
+                        TextColor="#FFE4E6" />
+
+                </VerticalStackLayout>
+
+
+                <!--  HOME  -->
+
+                <Border
+                    Grid.Column="2"
+                    BackgroundColor="#30FFFFFF"
+                    HeightRequest="42"
+                    Stroke="#45FFFFFF"
+                    StrokeThickness="1"
+                    WidthRequest="42">
+
+                    <Border.StrokeShape>
+
+                        <RoundRectangle CornerRadius="14" />
+
+                    </Border.StrokeShape>
+
+
+                    <Image
+                        Margin="10"
+                        Aspect="AspectFit"
+                        Source="home.png" />
+
+                </Border>
+
+            </Grid>
+
+        </Border>
+
+
+        <!--  =====================================================  -->
+        <!--  BODY  -->
+        <!--  =====================================================  -->
+
+        <ScrollView Grid.Row="1" VerticalScrollBarVisibility="Never">
+
+            <VerticalStackLayout Padding="14,16,14,30" Spacing="14">
+
+
+                <!--  =================================================  -->
+                <!--  SUMMARY / SEARCH CARD  -->
+                <!--  =================================================  -->
+
+                <Border
+                    Padding="16"
+                    BackgroundColor="{StaticResource Card}"
+                    Stroke="{StaticResource Border}"
+                    StrokeThickness="1">
+
+                    <Border.StrokeShape>
+
+                        <RoundRectangle CornerRadius="20" />
+
+                    </Border.StrokeShape>
+
+
+                    <Border.Shadow>
+
+                        <Shadow
+                            Brush="Black"
+                            Opacity="0.06"
+                            Radius="14"
+                            Offset="0,4" />
+
+                    </Border.Shadow>
+
+
+                    <VerticalStackLayout Spacing="14">
+
+
+                        <!--  SUMMARY  -->
+
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+
+
+                            <VerticalStackLayout Spacing="2">
+
+                                <Label
+                                    FontSize="12"
+                                    Text="TOTAL PRODUCTS"
+                                    TextColor="{StaticResource TextSecondary}" />
+
+                                <HorizontalStackLayout Spacing="8">
+
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontSize="25"
+                                        Text="{Binding TotalCount}"
+                                        TextColor="{StaticResource TextPrimary}"
+                                        VerticalOptions="Center" />
+
+                                    <Border
+                                        Padding="8,4"
+                                        BackgroundColor="#FEE2E2"
+                                        StrokeThickness="0"
+                                        VerticalOptions="Center">
+
+                                        <Border.StrokeShape>
+
+                                            <RoundRectangle CornerRadius="10" />
+
+                                        </Border.StrokeShape>
+
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontSize="11"
+                                            Text="PRODUCTS"
+                                            TextColor="{StaticResource Primary}" />
+
+                                    </Border>
+
+                                </HorizontalStackLayout>
+
+                            </VerticalStackLayout>
+
+
+                            <!--  SCAN  -->
+
+                            <Border
+                                Grid.Column="1"
+                                Padding="12,8"
+                                BackgroundColor="#EEF2FF"
+                                Stroke="#C7D2FE"
+                                StrokeThickness="1"
+                                VerticalOptions="Center">
+
+                                <Border.StrokeShape>
+
+                                    <RoundRectangle CornerRadius="14" />
+
+                                </Border.StrokeShape>
+
+
+                                <HorizontalStackLayout Spacing="7">
+
+                                    <Image
+                                        HeightRequest="18"
+                                        Source="scan.png"
+                                        WidthRequest="18" />
+
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontSize="13"
+                                        Text="Scan"
+                                        TextColor="#4338CA"
+                                        VerticalOptions="Center" />
+
+                                </HorizontalStackLayout>
+
+                            </Border>
+
+                        </Grid>
+
+
+                        <!--  DIVIDER  -->
+
+                        <BoxView BackgroundColor="{StaticResource Border}" HeightRequest="1" />
+
+
+                        <!--  SEARCH  -->
+
+                        <Border
+                            Padding="12,0"
+                            BackgroundColor="#F8FAFC"
+                            Stroke="{StaticResource Border}"
+                            StrokeThickness="1">
+
+                            <Border.StrokeShape>
+
+                                <RoundRectangle CornerRadius="14" />
+
+                            </Border.StrokeShape>
+
+
+                            <Grid
+                                ColumnDefinitions="Auto,*"
+                                ColumnSpacing="10"
+                                HeightRequest="46">
+
+
+                                <Image
+                                    Grid.Column="0"
+                                    HeightRequest="18"
+                                    Source="search.png"
+                                    WidthRequest="18" />
+
+
+                                <local:NoUnderlineEntry
+                                    Grid.Column="1"
+                                    FontSize="14"
+                                    Placeholder="Search products..."
+                                    PlaceholderColor="#94A3B8"
+                                    Text="{Binding SearchText, Mode=TwoWay}"
+                                    TextColor="{StaticResource TextPrimary}"
+                                    VerticalOptions="Center" />
+
+                            </Grid>
+
+                        </Border>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+
+                <!--  =================================================  -->
+                <!--  SELECT / VERIFY  -->
+                <!--  =================================================  -->
+
+                <Border
+                    Padding="12,8"
+                    BackgroundColor="{StaticResource Card}"
+                    Stroke="{StaticResource Border}"
+                    StrokeThickness="1">
+
+                    <Border.StrokeShape>
+
+                        <RoundRectangle CornerRadius="16" />
+
+                    </Border.StrokeShape>
+
+
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+
+
+                        <!--  CHECK  -->
+
+                        <CheckBox
+                            Grid.Column="0"
+                            IsChecked="{Binding IsAllSelected, Mode=TwoWay}"
+                            VerticalOptions="Center"
+                            Color="{StaticResource Accent}" />
+
+
+                        <!--  TEXT  -->
+
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="1"
+                            VerticalOptions="Center">
+
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="13"
+                                Text="Select products"
+                                TextColor="{StaticResource TextPrimary}" />
+
+                            <Label
+                                FontSize="11"
+                                Text="{Binding CountSelectProductCode}"
+                                TextColor="{StaticResource TextSecondary}" />
+
+                        </VerticalStackLayout>
+
+
+                        <!--  VERIFY  -->
+
+                        <Border
+                            Grid.Column="2"
+                            Padding="14,9"
+                            BackgroundColor="#16A34A"
+                            IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}"
+                            Stroke="#15803D"
+                            StrokeThickness="1">
+
+                            <Border.StrokeShape>
+
+                                <RoundRectangle CornerRadius="14" />
+
+                            </Border.StrokeShape>
+
+
+                            <HorizontalStackLayout Spacing="6">
+
+                                <ActivityIndicator
+                                    HeightRequest="17"
+                                    IsRunning="{Binding IsBusy}"
+                                    IsVisible="{Binding IsBusy}"
+                                    WidthRequest="17"
+                                    Color="White" />
+
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="13"
+                                    Text="Verify"
+                                    TextColor="White"
+                                    VerticalOptions="Center" />
+
+                            </HorizontalStackLayout>
+
+
+                            <Border.GestureRecognizers>
+
+                                <TapGestureRecognizer Command="{Binding BulkVerifyCommand}" />
+
+                            </Border.GestureRecognizers>
+
+                        </Border>
+
+                    </Grid>
+
+                </Border>
+
+
+                <!--  =================================================  -->
+                <!--  PRODUCT LIST  -->
+                <!--  =================================================  -->
+
+                <CollectionView ItemsSource="{Binding FilteredProductCodes}" SelectionMode="None">
+
+                    <CollectionView.ItemsLayout>
+
+                        <LinearItemsLayout ItemSpacing="10" Orientation="Vertical" />
+
+                    </CollectionView.ItemsLayout>
+
+
+                    <CollectionView.EmptyView>
+
+                        <VerticalStackLayout
+                            Padding="30,50"
+                            HorizontalOptions="Center"
+                            Spacing="8">
+
+                            <Image
+                                HeightRequest="48"
+                                Opacity="0.45"
+                                Source="search.png"
+                                WidthRequest="48" />
+
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="16"
+                                HorizontalTextAlignment="Center"
+                                Text="No products found"
+                                TextColor="{StaticResource TextPrimary}" />
+
+                            <Label
+                                FontSize="12"
+                                HorizontalTextAlignment="Center"
+                                Text="Try another search term."
+                                TextColor="{StaticResource TextSecondary}" />
+
+                        </VerticalStackLayout>
+
+                    </CollectionView.EmptyView>
+
+
+                    <CollectionView.ItemTemplate>
+
+                        <DataTemplate>
+
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="9">
+
+
+                                <!--  CHECKBOX  -->
+
+                                <CheckBox
+                                    Grid.Column="0"
+                                    IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                    IsEnabled="{Binding IsEnable}"
+                                    VerticalOptions="Center"
+                                    Color="{StaticResource Accent}" />
+
+
+                                <!--  PRODUCT CARD  -->
+
+                                <Border
+                                    Grid.Column="1"
+                                    Padding="0"
+                                    BackgroundColor="{StaticResource Card}"
+                                    Stroke="{StaticResource Border}"
+                                    StrokeThickness="1">
+
+
+                                    <Border.StrokeShape>
+
+                                        <RoundRectangle CornerRadius="16" />
+
+                                    </Border.StrokeShape>
+
+
+                                    <Border.Shadow>
+
+                                        <Shadow
+                                            Brush="Black"
+                                            Opacity="0.05"
+                                            Radius="10"
+                                            Offset="0,3" />
+
+                                    </Border.Shadow>
+
+
+                                    <Grid ColumnDefinitions="6,*,Auto" MinimumHeightRequest="64">
+
+
+                                        <!--  STATUS  -->
+
+                                        <Border
+                                            Grid.Column="0"
+                                            BackgroundColor="{Binding Statuscolor}"
+                                            StrokeThickness="0">
+
+                                            <Border.StrokeShape>
+
+                                                <RoundRectangle CornerRadius="16,0,0,16" />
+
+                                            </Border.StrokeShape>
+
+                                        </Border>
+
+
+                                        <!--  PRODUCT  -->
+
+                                        <VerticalStackLayout
+                                            Grid.Column="1"
+                                            Padding="13,9"
+                                            Spacing="3"
+                                            VerticalOptions="Center">
+
+                                            <Label Style="{StaticResource ProductTitle}" Text="{Binding Product}" />
+
+                                            <Label
+                                                FontSize="11"
+                                                Text="{Binding IsEnable, StringFormat='Status: {0}'}"
+                                                TextColor="{StaticResource TextSecondary}" />
+
+                                        </VerticalStackLayout>
+
+
+                                        <!--  ARROW  -->
+
+                                        <Border
+                                            Grid.Column="2"
+                                            Margin="8"
+                                            BackgroundColor="#F1F5F9"
+                                            HeightRequest="34"
+                                            Stroke="#E2E8F0"
+                                            StrokeThickness="1"
+                                            VerticalOptions="Center"
+                                            WidthRequest="34">
+
+                                            <Border.StrokeShape>
+
+                                                <RoundRectangle CornerRadius="11" />
+
+                                            </Border.StrokeShape>
+
+
+                                            <Image
+                                                Margin="9"
+                                                Opacity="0.65"
+                                                Source="next.png" />
+
+                                        </Border>
+
+
+                                        <!--  TAP  -->
+
+                                        <Grid.GestureRecognizers>
+
+                                            <TapGestureRecognizer Command="{Binding BindingContext.ItemTapCommand, Source={x:Reference ProductRoot}}" CommandParameter="{Binding .}" />
+
+                                        </Grid.GestureRecognizers>
+
+                                    </Grid>
+
+                                </Border>
+
+                            </Grid>
+
+                        </DataTemplate>
+
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+
+
+                <!--  FOOTER  -->
+
+                <Label
+                    Margin="0,6,0,0"
+                    FontSize="11"
+                    HorizontalTextAlignment="Center"
+                    Text="Supplier ATS • Asset Audit"
+                    TextColor="#94A3B8" />
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+    </Grid>
+
+</ContentPage>
+
+<!--<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SupplierATSApp.Views.ProductListPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:SupplierATSApp.Helpers"
+    x:Name="ProductRoot"
+    Title="ProductListPage">
+
+    <Grid BackgroundColor="#F5F5F5" RowDefinitions="60,auto,auto,auto,auto,*,auto">-->
+<!--  ================= MODERN HEADER =================  -->
+<!--
+        <Border
+            Grid.Row="0"
+            Padding="14"
+            BackgroundColor="#DC2626"
+            Stroke="Transparent"
+            StrokeShape="RoundRectangle 0,0,0,0">
+
+            <Grid ColumnDefinitions="Auto,*,Auto" VerticalOptions="Center">-->
+<!--  Back  -->
+<!--
+                <Border
+                    BackgroundColor="#B91C1C"
+                    HeightRequest="36"
+                    Stroke="#EF4444"
+                    StrokeShape="RoundRectangle 14"
+                    StrokeThickness="1"
+                    WidthRequest="36">
+
+                    <Image
+                        HeightRequest="18"
+                        HorizontalOptions="Center"
+                        Source="back.png"
+                        VerticalOptions="Center"
+                        WidthRequest="18" />
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding BackCommand}" />
+                    </Border.GestureRecognizers>
+                </Border>-->
+<!--  Title  -->
+<!--
+                <Label
+                    Grid.Column="1"
+                    FontAttributes="Bold"
+                    FontFamily="Inter"
+                    FontSize="18"
+                    HorizontalOptions="Center"
+                    Text="Asset Audit"
+                    TextColor="White"
+                    VerticalOptions="Center" />-->
+<!--  Home  -->
+<!--
+                <Border
+                    Grid.Column="2"
+                    BackgroundColor="#B91C1C"
+                    HeightRequest="36"
+                    Stroke="#EF4444"
+                    StrokeShape="RoundRectangle 14"
+                    StrokeThickness="1"
+                    WidthRequest="36">
+
+                    <Image
+                        HeightRequest="18"
+                        HorizontalOptions="Center"
+                        Source="home.png"
+                        VerticalOptions="Center"
+                        WidthRequest="18" />
+                </Border>
+
+            </Grid>
+        </Border>-->
+<!--  ================= ALL-IN-ONE (TOTAL + SCAN + SEARCH + FILTER) =================  -->
+<!--
+        <Border
+            Grid.Row="1"
+            Margin="{OnIdiom Phone='12,12,12,12',
+                             Tablet='24,16,24,16'}"
+            Padding="{OnIdiom Phone='14,14',
+                              Tablet='20,18'}"
+            BackgroundColor="#FFFFFF"
+            Stroke="#E5E7EB"
+            StrokeShape="RoundRectangle 24"
+            StrokeThickness="0.8">-->
+<!--  Premium elevation  -->
+<!--
+            <Border.Shadow>
+                <Shadow
+                    Brush="Black"
+                    Opacity="0.08"
+                    Radius="18"
+                    Offset="0,6" />
+            </Border.Shadow>
+
+            <Grid RowDefinitions="Auto,12,Auto">-->
+<!--  ===== ROW 1 : TOTAL + SCAN =====  -->
+<!--
+                <Grid
+                    Grid.Row="0"
+                    ColumnDefinitions="Auto,Auto,*,Auto"
+                    ColumnSpacing="12"
+                    VerticalOptions="Center">-->
+<!--  Total label  -->
+<!--
+                    <Label
+                        Grid.Column="0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="{OnIdiom Phone=14.5,
+                                           Tablet=16}"
+                        Text="Total Products"
+                        TextColor="#334155"
+                        VerticalOptions="Center" />-->
+<!--  Count badge  -->
+<!--
+                    <Border
+                        Grid.Column="1"
+                        Padding="10,4"
+                        BackgroundColor="#FEE2E2"
+                        Stroke="#FCA5A5"
+                        StrokeShape="RoundRectangle 14"
+                        StrokeThickness="0.8">
+
+                        <Label
+                            FontAttributes="Bold"
+                            FontFamily="Inter"
+                            FontSize="{OnIdiom Phone=14,
+                                               Tablet=16}"
+                            Text="{Binding TotalCount}"
+                            TextColor="#DC2626"
+                            VerticalOptions="Center" />
+                    </Border>-->
+<!--  Scan CTA  -->
+<!--
+                    <Border
+                        Grid.Column="3"
+                        Padding="10,6"
+                        BackgroundColor="#EEF2FF"
+                        Stroke="#C7D2FE"
+                        StrokeShape="RoundRectangle 16"
+                        StrokeThickness="0.8">
+
+                        <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+
+                            <Border
+                                BackgroundColor="#E0E7FF"
+                                HeightRequest="26"
+                                Stroke="#C7D2FE"
+                                StrokeShape="RoundRectangle 10"
+                                VerticalOptions="Center"
+                                WidthRequest="26">
+
+                                <Image
+                                    HeightRequest="14"
+                                    HorizontalOptions="Center"
+                                    Source="scan.png"
+                                    VerticalOptions="Center"
+                                    WidthRequest="14" />
+                            </Border>
+
+                            <Label
+                                FontAttributes="Bold"
+                                FontFamily="Inter"
+                                FontSize="{OnIdiom Phone=13.5,
+                                                   Tablet=15}"
+                                Text="Scan QR"
+                                TextColor="#4338CA"
+                                VerticalOptions="Center" />
+
+                        </HorizontalStackLayout>
+                    </Border>
+
+                </Grid>-->
+<!--  ===== DIVIDER =====  -->
+<!--
+                <BoxView
+                    Grid.Row="1"
+                    Margin="0,5,0,0"
+                    BackgroundColor="#E5E7EB"
+                    HeightRequest="1"
+                    Opacity="0.8" />-->
+<!--  ===== ROW 2 : SEARCH + FILTER =====  -->
+<!--
+                <Grid
+                    Grid.Row="2"
+                    Margin="0,5,0,0"
+                    ColumnDefinitions="Auto,*,Auto,Auto"
+                    ColumnSpacing="10"
+                    VerticalOptions="Center">-->
+<!--  Search icon  -->
+<!--
+                    <Border
+                        Grid.Column="0"
+                        BackgroundColor="#F1F5F9"
+                        HeightRequest="32"
+                        HorizontalOptions="Center"
+                        Stroke="#E2E8F0"
+                        StrokeShape="RoundRectangle 14"
+                        VerticalOptions="Center"
+                        WidthRequest="32">
+
+                        <Image
+                            HeightRequest="14"
+                            HorizontalOptions="Center"
+                            Source="search.png"
+                            VerticalOptions="Center"
+                            WidthRequest="14" />
+                    </Border>-->
+<!--  Search input  -->
+<!--
+                    <local:NoUnderlineEntry
+                        Grid.Column="1"
+                        Margin="6,0,0,0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="14.5"
+                        Placeholder="Search products"
+                        PlaceholderColor="#94A3B8"
+                        Text="{Binding SearchText, Mode=TwoWay}"
+                        TextColor="#020617"
+                        VerticalOptions="Center" />-->
+<!--  Divider  -->
+<!--
+                    <BoxView
+                        Grid.Column="2"
+                        BackgroundColor="#E5E7EB"
+                        HeightRequest="28"
+                        VerticalOptions="Center"
+                        WidthRequest="1" />-->
+<!--  Filter chip  -->
+<!--
+                    <Border
+                        Grid.Column="3"
+                        Padding="8,6"
+                        BackgroundColor="#EEF2FF"
+                        Stroke="#C7D2FE"
+                        StrokeShape="RoundRectangle 16"
+                        StrokeThickness="0.8"
+                        VerticalOptions="Center"
+                        WidthRequest="150">
+
+                        <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
+
+                            <Image
+                                HeightRequest="14"
+                                Source="filter.png"
+                                WidthRequest="14" />
+
+                            <Label
+                                FontAttributes="Bold"
+                                FontFamily="Inter"
+                                FontSize="13.5"
+                                HorizontalOptions="FillAndExpand"
+                                Text="Location"
+                                TextColor="#4338CA"
+                                VerticalOptions="Center" />
+
+                            <Image
+                                HeightRequest="14"
+                                Opacity="0.6"
+                                Source="down.png"
+                                VerticalOptions="Center"
+                                WidthRequest="14" />
+
+                        </HorizontalStackLayout>
+                    </Border>
+
+                </Grid>
+
+            </Grid>
+        </Border>-->
+<!--  ================= SELECT + VERIFY BAR =================  -->
+<!--
+        <Border
+            Grid.Row="4"
+            Margin="12,10,12,0"
+            Padding="12"
+            BackgroundColor="#FFFFFF"
+            Stroke="#E5E7EB"
+            StrokeShape="RoundRectangle 18"
+            StrokeThickness="1">
+
+            <Border.Shadow>
+                <Shadow
+                    Brush="Black"
+                    Opacity="0.06"
+                    Radius="12"
+                    Offset="0,4" />
+            </Border.Shadow>
+
+            <Grid
+                ColumnDefinitions="Auto,*,Auto"
+                ColumnSpacing="12"
+                VerticalOptions="Center">-->
+<!--  Select All  -->
+<!--
+                <HorizontalStackLayout
+                    Grid.Column="0"
+                    Spacing="8"
+                    VerticalOptions="Center">
+
+                    <CheckBox
+                        IsChecked="{Binding IsAllSelected, Mode=TwoWay}"
+                        VerticalOptions="Center"
+                        Color="#6366F1" />
+
+                    <Label
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="14"
+                        Text="Select all"
+                        TextColor="#334155"
+                        VerticalOptions="Center" />
+                </HorizontalStackLayout>-->
+<!--  Verify Button  -->
+<!--
+                <Border
+                    Grid.Column="2"
+                    BackgroundColor="#16A34A"
+                    HeightRequest="40"
+                    Stroke="#15803D"
+                    StrokeShape="RoundRectangle 16"
+                    WidthRequest="110">
+
+                    <Border.Shadow>
+                        <Shadow
+                            Brush="Black"
+                            Opacity="0.12"
+                            Radius="12"
+                            Offset="0,5" />
+                    </Border.Shadow>
+
+                    <Button
+                        BackgroundColor="Transparent"
+                        Command="{Binding BulkVerifying}"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="14"
+                        HorizontalOptions="FillAndExpand"
+                        Text="Verify"
+                        TextColor="White"
+                        VerticalOptions="FillAndExpand" />
+                </Border>
+
+            </Grid>
+        </Border>-->
+<!--  ================= MAIN LIST =================  -->
+<!--
+        <CollectionView
+            x:Name="listviewmain"
+            Grid.Row="5"
+            Margin="0,8,0,0"
+            BackgroundColor="Transparent"
+            ItemsSource="{Binding FilteredProductCodes}"
+            SelectionMode="None">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>-->
+<!--  ITEM ROW  -->
+<!--
+                    <Grid
+                        Margin="12,6"
+                        ColumnDefinitions="Auto,*"
+                        ColumnSpacing="10">-->
+<!--  CHECKBOX  -->
+<!--
+                        <CheckBox
+                            Grid.Column="0"
+                            IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                            VerticalOptions="Center"
+                            Color="#6366F1" />-->
+<!--  CARD  -->
+<!--
+                        <Border
+                            Grid.Column="1"
+                            Padding="0"
+                            BackgroundColor="White"
+                            Stroke="#E5E7EB"
+                            StrokeShape="RoundRectangle 16"
+                            StrokeThickness="1">-->
+<!--  Soft elevation  -->
+<!--
+                            <Border.Shadow>
+                                <Shadow
+                                    Brush="Black"
+                                    Opacity="0.06"
+                                    Radius="12"
+                                    Offset="0,4" />
+                            </Border.Shadow>-->
+<!--  FULL CARD TAP  -->
+<!--
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding BindingContext.ItemTapCommand, Source={x:Reference ProductRoot}}" CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>-->
+<!--  CONTENT  -->
+<!--
+                            <Grid
+                                ColumnDefinitions="17,*,Auto"
+                                HeightRequest="56"
+                                VerticalOptions="Center">-->
+<!--  STATUS INDICATOR  -->
+<!--
+                                <Border
+                                    Grid.Column="0"
+                                    BackgroundColor="{Binding Statuscolor}"
+                                    Stroke="{Binding Statuscolor}"
+                                    StrokeShape="RoundRectangle 16,0,0,16" />-->
+<!--  PRODUCT NAME  -->
+<!--
+                                <Label
+                                    Grid.Column="1"
+                                    Margin="14,0,0,0"
+                                    FontAttributes="Bold"
+                                    FontFamily="Inter"
+                                    FontSize="15"
+                                    LineBreakMode="TailTruncation"
+                                    Text="{Binding Product}"
+                                    TextColor="#020617"
+                                    VerticalOptions="Center" />-->
+<!--  ARROW  -->
+<!--
+                                <Border
+                                    Grid.Column="2"
+                                    Margin="10"
+                                    BackgroundColor="#F1F5F9"
+                                    HeightRequest="32"
+                                    Stroke="#E2E8F0"
+                                    StrokeShape="RoundRectangle 12"
+                                    VerticalOptions="Center"
+                                    WidthRequest="32">
+
+                                    <Image
+                                        HeightRequest="14"
+                                        HorizontalOptions="Center"
+                                        Opacity="0.6"
+                                        Source="next.png"
+                                        VerticalOptions="Center"
+                                        WidthRequest="14" />
+                                </Border>
+
+                            </Grid>
+                        </Border>
+                    </Grid>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>-->
+<!--  ================= SUBMIT AUDIT (PRIMARY CTA) =================  -->
+<!--
+        <Border
+            Grid.Row="6"
+            Margin="{OnIdiom Phone='40,16,40,24',
+                             Tablet='160,20,160,32'}"
+            BackgroundColor="#DC2626"
+            HeightRequest="54"
+            IsVisible="False"
+            Stroke="#B91C1C"
+            StrokeShape="RoundRectangle 24"
+            StrokeThickness="1">
+
+            <Border.Shadow>
+                <Shadow
+                    Brush="Black"
+                    Opacity="0.18"
+                    Radius="18"
+                    Offset="0,8" />
+            </Border.Shadow>
+
+            <Button
+                BackgroundColor="Transparent"
+                FontAttributes="Bold"
+                FontFamily="Inter"
+                FontSize="18"
+                HorizontalOptions="FillAndExpand"
+                Text="Submit Audit"
+                TextColor="White"
+                VerticalOptions="FillAndExpand" />
+        </Border>
+
+    </Grid>
+
+</ContentPage>-->

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup
+    x:Class="SupplierATSApp.Helpers.ProfilePopup"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    CanBeDismissedByTappingOutsideOfPopup="True">
+
+    <toolkit:Popup.Resources>
+
+        <!--  Single-file styles  -->
+        <Style x:Key="PopupButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#E05A5A" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="FontFamily" Value="Inter" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="14,10" />
+            <Setter Property="Shadow">
+                <Shadow
+                    Brush="Black"
+                    Opacity="0.15"
+                    Radius="10"
+                    Offset="0,4" />
+            </Setter>
+            <Setter Property="HorizontalOptions" Value="Fill" />
+            <Setter Property="HeightRequest" Value="{OnIdiom Phone=48, Tablet=56, Desktop=58}" />
+        </Style>
+
+    </toolkit:Popup.Resources>
+
+    <Grid
+        Padding="0"
+        HorizontalOptions="Center"
+        VerticalOptions="Center">
+
+        <Border
+            Padding="20"
+            BackgroundColor="White"
+            MaximumWidthRequest="450"
+            Shadow="Medium"
+            Stroke="Transparent"
+            StrokeShape="RoundRectangle 18"
+            WidthRequest="{OnIdiom Phone=300,
+                                   Tablet=420,
+                                   Desktop=450}">
+
+            <VerticalStackLayout Spacing="20">
+
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    HorizontalOptions="Center"
+                    Text="{Binding Location}"
+                    TextColor="#444" />
+
+                <VerticalStackLayout Spacing="14">
+
+                    <Button
+                        Clicked="HomePageClick"
+                        Style="{StaticResource PopupButtonStyle}"
+                        Text="Profile Information" />
+
+                    <Button Style="{StaticResource PopupButtonStyle}" Text="App Updates" />
+
+                    <Button Style="{StaticResource PopupButtonStyle}" Text="About" />
+
+                    <Button
+                        Clicked="LogoutClick"
+                        Style="{StaticResource PopupButtonStyle}"
+                        Text="Log out" />
+
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+
+        </Border>
+    </Grid>
+
+</toolkit:Popup>

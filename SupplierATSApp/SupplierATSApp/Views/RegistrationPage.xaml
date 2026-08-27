@@ -1,0 +1,1221 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="SupplierATSApp.Views.RegistrationPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:SupplierATSApp.Helpers"
+    x:Name="RegistrationRoot"
+    BackgroundColor="#F8FAFC"
+    NavigationPage.HasNavigationBar="False">
+
+    <ContentPage.Resources>
+
+        <!--  =================================================  -->
+        <!--  COLORS  -->
+        <!--  =================================================  -->
+
+        <Color x:Key="Primary">#DC2626</Color>
+        <Color x:Key="PrimaryDark">#B91C1C</Color>
+
+        <Color x:Key="Background">#F8FAFC</Color>
+        <Color x:Key="Card">#FFFFFF</Color>
+
+        <Color x:Key="TextPrimary">#0F172A</Color>
+        <Color x:Key="TextSecondary">#475569</Color>
+        <Color x:Key="Placeholder">#94A3B8</Color>
+
+        <Color x:Key="Border">#E2E8F0</Color>
+        <Color x:Key="InputBackground">#F8FAFC</Color>
+
+        <Color x:Key="Danger">#DC2626</Color>
+
+
+        <!--  =================================================  -->
+        <!--  FIELD LABEL  -->
+        <!--  =================================================  -->
+
+        <Style x:Key="FieldLabel" TargetType="Label">
+
+            <Setter Property="FontAttributes" Value="Bold" />
+
+            <Setter Property="FontSize" Value="13" />
+
+            <Setter Property="TextColor" Value="{StaticResource TextSecondary}" />
+
+        </Style>
+
+
+        <!--  =================================================  -->
+        <!--  REQUIRED  -->
+        <!--  =================================================  -->
+
+        <Style x:Key="Required" TargetType="Label">
+
+            <Setter Property="FontAttributes" Value="Bold" />
+
+            <Setter Property="FontSize" Value="13" />
+
+            <Setter Property="TextColor" Value="{StaticResource Danger}" />
+
+        </Style>
+
+
+        <!--  =================================================  -->
+        <!--  INPUT BORDER  -->
+        <!--  =================================================  -->
+
+        <Style x:Key="InputBorder" TargetType="Border">
+
+            <Setter Property="BackgroundColor" Value="{StaticResource InputBackground}" />
+
+            <Setter Property="Stroke" Value="{StaticResource Border}" />
+
+            <Setter Property="StrokeThickness" Value="1" />
+
+            <Setter Property="MinimumHeightRequest" Value="54" />
+
+        </Style>
+
+    </ContentPage.Resources>
+
+
+    <!--  =====================================================  -->
+    <!--  PAGE  -->
+    <!--  =====================================================  -->
+
+    <Grid BackgroundColor="{StaticResource Background}" RowDefinitions="Auto,*">
+
+
+        <!--  =================================================  -->
+        <!--  HEADER  -->
+        <!--  =================================================  -->
+
+        <Border
+            Grid.Row="0"
+            BackgroundColor="{StaticResource Primary}"
+            StrokeThickness="0">
+
+            <Border.StrokeShape>
+
+                <RoundRectangle CornerRadius="0,0,24,24" />
+
+            </Border.StrokeShape>
+
+
+            <Border.Shadow>
+
+                <Shadow
+                    Brush="Black"
+                    Opacity="0.14"
+                    Radius="16"
+                    Offset="0,5" />
+
+            </Border.Shadow>
+
+
+            <Grid
+                Padding="16,14,16,20"
+                ColumnDefinitions="Auto,*,Auto"
+                ColumnSpacing="12">
+
+
+                <!--  BACK  -->
+
+                <Border
+                    Grid.Column="0"
+                    BackgroundColor="#25FFFFFF"
+                    HeightRequest="44"
+                    Stroke="#45FFFFFF"
+                    StrokeThickness="1"
+                    WidthRequest="44">
+
+                    <Border.StrokeShape>
+
+                        <RoundRectangle CornerRadius="14" />
+
+                    </Border.StrokeShape>
+
+
+                    <Image
+                        Margin="11"
+                        Aspect="AspectFit"
+                        Source="back.png" />
+
+
+                    <Border.GestureRecognizers>
+
+                        <TapGestureRecognizer Command="{Binding BackButtonCommand}" />
+
+                    </Border.GestureRecognizers>
+
+                </Border>
+
+
+                <!--  TITLE  -->
+
+                <VerticalStackLayout
+                    Grid.Column="1"
+                    Spacing="2"
+                    VerticalOptions="Center">
+
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="19"
+                        HorizontalTextAlignment="Center"
+                        Text="Register New Asset"
+                        TextColor="White" />
+
+                    <Label
+                        FontSize="11"
+                        HorizontalTextAlignment="Center"
+                        Text="Enter asset registration details"
+                        TextColor="#FFE4E6" />
+
+                </VerticalStackLayout>
+
+
+                <!--  HOME  -->
+
+                <Border
+                    Grid.Column="2"
+                    BackgroundColor="#25FFFFFF"
+                    HeightRequest="44"
+                    Stroke="#45FFFFFF"
+                    StrokeThickness="1"
+                    WidthRequest="44">
+
+                    <Border.StrokeShape>
+
+                        <RoundRectangle CornerRadius="14" />
+
+                    </Border.StrokeShape>
+
+
+                    <Image
+                        Margin="10"
+                        Aspect="AspectFit"
+                        Source="home.png" />
+
+                </Border>
+
+            </Grid>
+
+        </Border>
+
+
+        <!--  =================================================  -->
+        <!--  CONTENT  -->
+        <!--  =================================================  -->
+
+        <ScrollView Grid.Row="1" VerticalScrollBarVisibility="Never">
+
+            <VerticalStackLayout Padding="14,18,14,35" Spacing="16">
+
+
+                <!--  =================================================  -->
+                <!--  FORM CARD  -->
+                <!--  =================================================  -->
+
+                <Border
+                    Padding="18"
+                    BackgroundColor="{StaticResource Card}"
+                    Stroke="{StaticResource Border}"
+                    StrokeThickness="1">
+
+                    <Border.StrokeShape>
+
+                        <RoundRectangle CornerRadius="22" />
+
+                    </Border.StrokeShape>
+
+
+                    <Border.Shadow>
+
+                        <Shadow
+                            Brush="Black"
+                            Opacity="0.06"
+                            Radius="14"
+                            Offset="0,5" />
+
+                    </Border.Shadow>
+
+
+                    <VerticalStackLayout Spacing="18">
+
+
+                        <!--  =================================================  -->
+                        <!--  SECTION HEADER  -->
+                        <!--  =================================================  -->
+
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+
+
+                            <Border
+                                BackgroundColor="#FEF2F2"
+                                HeightRequest="42"
+                                StrokeThickness="0"
+                                WidthRequest="42">
+
+                                <Border.StrokeShape>
+
+                                    <RoundRectangle CornerRadius="13" />
+
+                                </Border.StrokeShape>
+
+
+                                <Image Margin="10" Source="assetdesc.png" />
+
+                            </Border>
+
+
+                            <VerticalStackLayout
+                                Grid.Column="1"
+                                Spacing="2"
+                                VerticalOptions="Center">
+
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="18"
+                                    Text="Asset Information"
+                                    TextColor="{StaticResource TextPrimary}" />
+
+                                <Label
+                                    FontSize="11"
+                                    Text="Provide accurate asset details"
+                                    TextColor="{StaticResource TextSecondary}" />
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+
+
+                        <!--  =================================================  -->
+                        <!--  PRODUCT CODE  -->
+                        <!--  =================================================  -->
+
+                        <VerticalStackLayout Spacing="6">
+
+                            <HorizontalStackLayout Spacing="4">
+
+                                <Label Style="{StaticResource FieldLabel}" Text="Product Code" />
+
+                                <Label Style="{StaticResource Required}" Text="*" />
+
+                            </HorizontalStackLayout>
+
+
+                            <Border Padding="10,0" Style="{StaticResource InputBorder}">
+
+                                <Border.StrokeShape>
+
+                                    <RoundRectangle CornerRadius="15" />
+
+                                </Border.StrokeShape>
+
+
+                                <Grid ColumnDefinitions="40,*" ColumnSpacing="8">
+
+
+                                    <Image
+                                        HeightRequest="18"
+                                        HorizontalOptions="Center"
+                                        Source="shift.png"
+                                        WidthRequest="18" />
+
+
+                                    <local:NoUnderLinePicker
+                                        Title="Select Product Code"
+                                        Grid.Column="1"
+                                        FontSize="15"
+                                        ItemDisplayBinding="{Binding Name}"
+                                        ItemsSource="{Binding ProductCodes}"
+                                        SelectedItem="{Binding SelectedProductCode, Mode=TwoWay}"
+                                        TextColor="{StaticResource TextPrimary}"
+                                        TitleColor="{StaticResource Placeholder}"
+                                        VerticalOptions="Center" />
+
+                                </Grid>
+
+                            </Border>
+
+                        </VerticalStackLayout>
+
+
+                        <!--  =================================================  -->
+                        <!--  ASSET NUMBER  -->
+                        <!--  =================================================  -->
+
+                        <VerticalStackLayout Spacing="6">
+
+                            <HorizontalStackLayout Spacing="4">
+
+                                <Label Style="{StaticResource FieldLabel}" Text="Asset Number" />
+
+                                <Label Style="{StaticResource Required}" Text="*" />
+
+                            </HorizontalStackLayout>
+
+
+                            <Border Padding="10,0" Style="{StaticResource InputBorder}">
+
+                                <Border.StrokeShape>
+
+                                    <RoundRectangle CornerRadius="15" />
+
+                                </Border.StrokeShape>
+
+
+                                <Grid ColumnDefinitions="40,*" ColumnSpacing="8">
+
+                                    <Image
+                                        HeightRequest="18"
+                                        HorizontalOptions="Center"
+                                        Source="shift.png"
+                                        WidthRequest="18" />
+
+
+                                    <local:NoUnderlineEntry
+                                        Grid.Column="1"
+                                        FontSize="15"
+                                        Placeholder="Enter Asset Number"
+                                        PlaceholderColor="{StaticResource Placeholder}"
+                                        Text="{Binding assetNumber}"
+                                        TextColor="{StaticResource TextPrimary}"
+                                        VerticalOptions="Center" />
+
+                                </Grid>
+
+                            </Border>
+
+                        </VerticalStackLayout>
+
+
+                        <!--  =================================================  -->
+                        <!--  DESCRIPTION  -->
+                        <!--  =================================================  -->
+
+                        <VerticalStackLayout Spacing="6">
+
+                            <HorizontalStackLayout Spacing="4">
+
+                                <Label Style="{StaticResource FieldLabel}" Text="Asset Description" />
+
+                                <Label Style="{StaticResource Required}" Text="*" />
+
+                            </HorizontalStackLayout>
+
+
+                            <Border Padding="10,8" Style="{StaticResource InputBorder}">
+
+                                <Border.StrokeShape>
+
+                                    <RoundRectangle CornerRadius="15" />
+
+                                </Border.StrokeShape>
+
+
+                                <Grid ColumnDefinitions="40,*" ColumnSpacing="8">
+
+
+                                    <Image
+                                        HeightRequest="18"
+                                        HorizontalOptions="Center"
+                                        Source="assetdesc.png"
+                                        WidthRequest="18" />
+
+
+                                    <Editor
+                                        Grid.Column="1"
+                                        AutoSize="TextChanges"
+                                        FontSize="15"
+                                        MinimumHeightRequest="70"
+                                        Placeholder="Enter Asset Description"
+                                        PlaceholderColor="{StaticResource Placeholder}"
+                                        Text="{Binding Description}"
+                                        TextColor="{StaticResource TextPrimary}" />
+
+                                </Grid>
+
+                            </Border>
+
+                        </VerticalStackLayout>
+
+
+                        <!--  =================================================  -->
+                        <!--  PART NUMBER  -->
+                        <!--  =================================================  -->
+
+                        <VerticalStackLayout Spacing="6">
+
+                            <HorizontalStackLayout Spacing="4">
+
+                                <Label Style="{StaticResource FieldLabel}" Text="Part Number" />
+
+                                <Label Style="{StaticResource Required}" Text="*" />
+
+                            </HorizontalStackLayout>
+
+
+                            <Border Padding="10,0" Style="{StaticResource InputBorder}">
+
+                                <Border.StrokeShape>
+
+                                    <RoundRectangle CornerRadius="15" />
+
+                                </Border.StrokeShape>
+
+
+                                <Grid ColumnDefinitions="40,*" ColumnSpacing="8">
+
+                                    <Image
+                                        HeightRequest="18"
+                                        HorizontalOptions="Center"
+                                        Source="partno.png"
+                                        WidthRequest="18" />
+
+
+                                    <local:NoUnderlineEntry
+                                        Grid.Column="1"
+                                        FontSize="15"
+                                        Placeholder="Enter Part Number"
+                                        PlaceholderColor="{StaticResource Placeholder}"
+                                        Text="{Binding partNumber}"
+                                        TextColor="{StaticResource TextPrimary}" />
+
+                                </Grid>
+
+                            </Border>
+
+                        </VerticalStackLayout>
+
+
+                        <!--  =================================================  -->
+                        <!--  SERVICE PART NUMBER  -->
+                        <!--  =================================================  -->
+
+                        <VerticalStackLayout Spacing="6">
+
+                            <HorizontalStackLayout Spacing="4">
+
+                                <Label Style="{StaticResource FieldLabel}" Text="Service Part Number" />
+
+                                <Label Style="{StaticResource Required}" Text="*" />
+
+                            </HorizontalStackLayout>
+
+
+                            <Border Padding="10,0" Style="{StaticResource InputBorder}">
+
+                                <Border.StrokeShape>
+
+                                    <RoundRectangle CornerRadius="15" />
+
+                                </Border.StrokeShape>
+
+
+                                <Grid ColumnDefinitions="40,*" ColumnSpacing="8">
+
+                                    <Image
+                                        HeightRequest="18"
+                                        HorizontalOptions="Center"
+                                        Source="partno.png"
+                                        WidthRequest="18" />
+
+
+                                    <local:NoUnderlineEntry
+                                        Grid.Column="1"
+                                        FontSize="15"
+                                        Placeholder="Comma separated service part numbers"
+                                        PlaceholderColor="{StaticResource Placeholder}"
+                                        Text="{Binding ServicePartNumber}"
+                                        TextColor="{StaticResource TextPrimary}" />
+
+                                </Grid>
+
+                            </Border>
+
+                        </VerticalStackLayout>
+
+
+                        <!--  =================================================  -->
+                        <!--  MODEL  -->
+                        <!--  =================================================  -->
+
+                        <VerticalStackLayout Spacing="6">
+
+                            <HorizontalStackLayout Spacing="4">
+
+                                <Label Style="{StaticResource FieldLabel}" Text="Model" />
+
+                                <Label Style="{StaticResource Required}" Text="*" />
+
+                            </HorizontalStackLayout>
+
+
+                            <Border Padding="10,0" Style="{StaticResource InputBorder}">
+
+                                <Border.StrokeShape>
+
+                                    <RoundRectangle CornerRadius="15" />
+
+                                </Border.StrokeShape>
+
+
+                                <Grid ColumnDefinitions="40,*" ColumnSpacing="8">
+
+                                    <Image
+                                        HeightRequest="18"
+                                        HorizontalOptions="Center"
+                                        Source="rank.png"
+                                        WidthRequest="18" />
+
+
+                                    <local:NoUnderlineEntry
+                                        Grid.Column="1"
+                                        FontSize="15"
+                                        Placeholder="Enter Model"
+                                        PlaceholderColor="{StaticResource Placeholder}"
+                                        Text="{Binding Model}"
+                                        TextColor="{StaticResource TextPrimary}" />
+
+                                </Grid>
+
+                            </Border>
+
+                        </VerticalStackLayout>
+
+
+                        <!--  =================================================  -->
+                        <!--  DATE  -->
+                        <!--  =================================================  -->
+
+                        <VerticalStackLayout Spacing="6">
+
+                            <HorizontalStackLayout Spacing="4">
+
+                                <Label Style="{StaticResource FieldLabel}" Text="Put To Use Date" />
+
+                                <Label Style="{StaticResource Required}" Text="*" />
+
+                            </HorizontalStackLayout>
+
+
+                            <Border Padding="10,0" Style="{StaticResource InputBorder}">
+
+                                <Border.StrokeShape>
+
+                                    <RoundRectangle CornerRadius="15" />
+
+                                </Border.StrokeShape>
+
+
+                                <Grid ColumnDefinitions="40,*" ColumnSpacing="8">
+
+                                    <Image
+                                        HeightRequest="18"
+                                        HorizontalOptions="Center"
+                                        Source="target.png"
+                                        WidthRequest="18" />
+
+
+                                    <local:NoUnderlineDatePicker
+                                        Grid.Column="1"
+                                        FontSize="15"
+                                        Format="dd/MM/yyyy"
+                                        TextColor="{StaticResource TextPrimary}"
+                                        VerticalOptions="Center" />
+
+                                </Grid>
+
+                            </Border>
+
+                        </VerticalStackLayout>
+
+
+                        <!--  =================================================  -->
+                        <!--  REMARK  -->
+                        <!--  =================================================  -->
+
+                        <VerticalStackLayout Spacing="6">
+
+                            <HorizontalStackLayout Spacing="4">
+
+                                <Label Style="{StaticResource FieldLabel}" Text="Remark" />
+
+                                <Label Style="{StaticResource Required}" Text="*" />
+
+                            </HorizontalStackLayout>
+
+
+                            <Border
+                                Padding="12"
+                                MinimumHeightRequest="100"
+                                Style="{StaticResource InputBorder}">
+
+                                <Border.StrokeShape>
+
+                                    <RoundRectangle CornerRadius="15" />
+
+                                </Border.StrokeShape>
+
+
+                                <Editor
+                                    AutoSize="TextChanges"
+                                    FontSize="15"
+                                    MinimumHeightRequest="80"
+                                    Placeholder="Enter remark..."
+                                    PlaceholderColor="{StaticResource Placeholder}"
+                                    Text="{Binding AuditRemark}"
+                                    TextColor="{StaticResource TextPrimary}" />
+
+                            </Border>
+
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+
+                <!--  =================================================  -->
+                <!--  REQUIRED INFO  -->
+                <!--  =================================================  -->
+
+                <Border
+                    Padding="14"
+                    BackgroundColor="#FFFBEB"
+                    Stroke="#FDE68A"
+                    StrokeThickness="1">
+
+                    <Border.StrokeShape>
+
+                        <RoundRectangle CornerRadius="16" />
+
+                    </Border.StrokeShape>
+
+
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+
+                        <Label
+                            FontSize="20"
+                            Text="ⓘ"
+                            TextColor="#D97706"
+                            VerticalOptions="Center" />
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="13"
+                                Text="Required fields"
+                                TextColor="#92400E" />
+
+                            <Label
+                                FontSize="11"
+                                Text="Fields marked with * must be completed."
+                                TextColor="#A16207" />
+
+                        </VerticalStackLayout>
+
+                    </Grid>
+
+                </Border>
+
+
+                <!--  =================================================  -->
+                <!--  SUBMIT  -->
+                <!--  =================================================  -->
+
+                <Border
+                    Margin="0,2,0,5"
+                    BackgroundColor="{StaticResource Primary}"
+                    HeightRequest="58"
+                    StrokeThickness="0">
+
+                    <Border.StrokeShape>
+
+                        <RoundRectangle CornerRadius="18" />
+
+                    </Border.StrokeShape>
+
+
+                    <Border.Shadow>
+
+                        <Shadow
+                            Brush="Black"
+                            Opacity="0.16"
+                            Radius="14"
+                            Offset="0,6" />
+
+                    </Border.Shadow>
+
+
+                    <Button
+                        BackgroundColor="Transparent"
+                        Command="{Binding SubmitCommand}"
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="✓  Register Asset"
+                        TextColor="White" />
+
+                </Border>
+
+
+                <!--  FOOTER  -->
+
+                <Label
+                    FontSize="10.5"
+                    HorizontalTextAlignment="Center"
+                    Text="Supplier ATS • Asset Registration"
+                    TextColor="#94A3B8" />
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+    </Grid>
+
+</ContentPage>
+<!--<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SupplierATSApp.Views.RegistrationPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:SupplierATSApp.Helpers"
+    Title="Register Asset"
+    BackgroundColor="#F8FAFC">
+
+    <Grid RowDefinitions="Auto,*">-->
+<!--  ================= HEADER =================  -->
+<!--
+        <Border
+            Padding="16"
+            BackgroundColor="#DC2626"
+            StrokeShape="RoundRectangle 0,0,0,0">
+
+            <Grid ColumnDefinitions="Auto,*,Auto" VerticalOptions="Center">
+
+                <Border
+                    BackgroundColor="#B91C1C"
+                    HeightRequest="36"
+                    Stroke="#EF4444"
+                    StrokeShape="RoundRectangle 14"
+                    WidthRequest="36">
+                    <Image
+                        HeightRequest="18"
+                        HorizontalOptions="Center"
+                        Source="back.png"
+                        VerticalOptions="Center"
+                        WidthRequest="18">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding BackButtonCommand}" />
+                        </Image.GestureRecognizers>
+                    </Image>
+                </Border>
+
+                <Label
+                    Grid.Column="1"
+                    FontAttributes="Bold"
+                    FontFamily="Inter"
+                    FontSize="18"
+                    HorizontalOptions="Center"
+                    Text="Register New Asset"
+                    TextColor="White"
+                    VerticalOptions="Center" />
+
+                <Border
+                    Grid.Column="2"
+                    BackgroundColor="#B91C1C"
+                    HeightRequest="36"
+                    Stroke="#EF4444"
+                    StrokeShape="RoundRectangle 14"
+                    WidthRequest="36">
+                    <Image
+                        HeightRequest="18"
+                        HorizontalOptions="Center"
+                        Source="home.png"
+                        VerticalOptions="Center"
+                        WidthRequest="18" />
+                </Border>
+
+            </Grid>
+        </Border>-->
+<!--  ================= FORM =================  -->
+<!--
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="{OnIdiom Phone='16,20', Tablet='40,30'}" Spacing="18">-->
+<!--  ===== FORM CARD =====  -->
+<!--
+                <Border
+                    Padding="22"
+                    BackgroundColor="White"
+                    Stroke="#E5E7EB"
+                    StrokeShape="RoundRectangle 24">
+
+                    <Border.Shadow>
+                        <Shadow
+                            Brush="Black"
+                            Opacity="0.08"
+                            Radius="18"
+                            Offset="0,8" />
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="18">-->
+<!--  ========= PRODUCT CODE =========  -->
+<!--
+                        <Grid RowDefinitions="Auto,Auto">
+                            <HorizontalStackLayout Spacing="2">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontFamily="Inter"
+                                    FontSize="13"
+                                    Text="Select Product Code"
+                                    TextColor="#475569" />
+
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontFamily="Inter"
+                                    FontSize="14"
+                                    Text="*"
+                                    TextColor="#DC2626" />
+                            </HorizontalStackLayout>
+
+                            <Border
+                                Grid.Row="1"
+                                Margin="0,6,0,0"
+                                BackgroundColor="#F8FAFC"
+                                HeightRequest="54"
+                                Stroke="#E2E8F0"
+                                StrokeShape="RoundRectangle 16">
+                                <Grid ColumnDefinitions="44,*">
+                                    <Image
+                                        HeightRequest="16"
+                                        HorizontalOptions="Center"
+                                        Source="shift.png"
+                                        VerticalOptions="Center"
+                                        WidthRequest="16" />
+                                    <local:NoUnderLinePicker
+                                        Title="Select Product Code"
+                                        Grid.Column="1"
+                                        Margin="10,0,0,0"
+                                        FontFamily="Inter"
+                                        FontSize="16"
+                                        ItemDisplayBinding="{Binding Name}"
+                                        ItemsSource="{Binding ProductCodes}"
+                                        SelectedItem="{Binding SelectedProductCode, Mode=TwoWay}"
+                                        TextColor="#020617"
+                                        TitleColor="#94A3B8"
+                                        VerticalOptions="Center" />
+                                </Grid>
+                            </Border>
+                        </Grid>-->
+<!--  ========= ASSET NUMBER =========  -->
+<!--
+                        <Grid RowDefinitions="Auto,Auto">
+                            <HorizontalStackLayout Spacing="2">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontFamily="Inter"
+                                    FontSize="13"
+                                    Text="Asset Number"
+                                    TextColor="#475569" />
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontFamily="Inter"
+                                    FontSize="14"
+                                    Text="*"
+                                    TextColor="#DC2626" />
+                            </HorizontalStackLayout>
+                            <Border
+                                Grid.Row="1"
+                                Margin="0,6,0,0"
+                                BackgroundColor="#F8FAFC"
+                                HeightRequest="54"
+                                Stroke="#E2E8F0"
+                                StrokeShape="RoundRectangle 16">
+                                <Grid ColumnDefinitions="44,*">
+                                    <Image HeightRequest="16" Source="shift.png" />
+                                    <local:NoUnderlineEntry
+                                        Grid.Column="1"
+                                        Margin="10,0,0,0"
+                                        FontFamily="Inter"
+                                        FontSize="16"
+                                        Placeholder="Enter Asset Number"
+                                        PlaceholderColor="#94A3B8"
+                                        Text="{Binding assetNumber}"
+                                        TextColor="#020617"
+                                        VerticalOptions="Center" />
+                                </Grid>
+                            </Border>
+                        </Grid>-->
+<!--  ========= ASSET DESCRIPTION =========  -->
+<!--
+                        <Grid RowDefinitions="Auto,Auto">
+
+                            <HorizontalStackLayout Spacing="2">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontFamily="Inter"
+                                    FontSize="13"
+                                    Text="Asset Description "
+                                    TextColor="#475569" />
+
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontFamily="Inter"
+                                    FontSize="14"
+                                    Text="*"
+                                    TextColor="#DC2626" />
+                            </HorizontalStackLayout>
+                            <Border
+                                Grid.Row="1"
+                                Margin="0,6,0,0"
+                                BackgroundColor="#F8FAFC"
+                                HeightRequest="54"
+                                Stroke="#E2E8F0"
+                                StrokeShape="RoundRectangle 16">
+                                <Grid ColumnDefinitions="44,*">
+                                    <Image HeightRequest="16" Source="assetdesc.png" />
+                                    <local:NoUnderlineEntry
+                                        Grid.Column="1"
+                                        Margin="10,0,0,0"
+                                        FontFamily="Inter"
+                                        FontSize="16"
+                                        Placeholder="Enter Asset Description"
+                                        PlaceholderColor="#94A3B8"
+                                        Text="{Binding Description}"
+                                        TextColor="#020617" />
+                                </Grid>
+                            </Border>
+                        </Grid>-->
+<!--  ========= PART NUMBER =========  -->
+<!--
+                        <Grid RowDefinitions="Auto,Auto">
+                            <HorizontalStackLayout Spacing="2">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontFamily="Inter"
+                                    FontSize="13"
+                                    Text="Part Number "
+                                    TextColor="#475569" />
+
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontFamily="Inter"
+                                    FontSize="14"
+                                    Text="*"
+                                    TextColor="#DC2626" />
+                            </HorizontalStackLayout>
+
+                            <Border
+                                Grid.Row="1"
+                                Margin="0,6,0,0"
+                                BackgroundColor="#F8FAFC"
+                                HeightRequest="54"
+                                Stroke="#E2E8F0"
+                                StrokeShape="RoundRectangle 16">
+                                <Grid ColumnDefinitions="44,*">
+                                    <Image HeightRequest="16" Source="partno.png" />
+                                    <local:NoUnderlineEntry
+                                        Grid.Column="1"
+                                        Margin="10,0,0,0"
+                                        FontFamily="Inter"
+                                        FontSize="16"
+                                        Placeholder="Enter Part Number"
+                                        PlaceholderColor="#94A3B8"
+                                        Text="{Binding partNumber}"
+                                        TextColor="#020617" />
+                                </Grid>
+                            </Border>
+                        </Grid>-->
+<!--  ========= SERVICE PART NUMBER =========  -->
+<!--
+                        <Grid RowDefinitions="Auto,Auto">
+                            <HorizontalStackLayout Spacing="2">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontFamily="Inter"
+                                    FontSize="13"
+                                    Text="Service Part Number "
+                                    TextColor="#475569" />
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontFamily="Inter"
+                                    FontSize="14"
+                                    Text="*"
+                                    TextColor="#DC2626" />
+                            </HorizontalStackLayout>
+
+                            <Border
+                                Grid.Row="1"
+                                Margin="0,6,0,0"
+                                BackgroundColor="#F8FAFC"
+                                HeightRequest="54"
+                                Stroke="#E2E8F0"
+                                StrokeShape="RoundRectangle 16">
+                                <Grid ColumnDefinitions="44,*">
+                                    <Image HeightRequest="16" Source="partno.png" />
+                                    <local:NoUnderlineEntry
+                                        Grid.Column="1"
+                                        Margin="10,0,0,0"
+                                        FontFamily="Inter"
+                                        FontSize="16"
+                                        Placeholder="Enter Service Part Number (Comma separated)"
+                                        PlaceholderColor="#94A3B8"
+                                        Text="{Binding ServicePartNumber}"
+                                        TextColor="#020617" />
+
+                                </Grid>
+                            </Border>
+                        </Grid>-->
+<!--  ========= MODEL =========  -->
+<!--
+                        <Grid RowDefinitions="Auto,Auto">
+                            <HorizontalStackLayout Spacing="2">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontFamily="Inter"
+                                    FontSize="13"
+                                    Text="Model "
+                                    TextColor="#475569" />
+
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontFamily="Inter"
+                                    FontSize="14"
+                                    Text="*"
+                                    TextColor="#DC2626" />
+                            </HorizontalStackLayout>
+
+                            <Border
+                                Grid.Row="1"
+                                Margin="0,6,0,0"
+                                BackgroundColor="#F8FAFC"
+                                HeightRequest="54"
+                                Stroke="#E2E8F0"
+                                StrokeShape="RoundRectangle 16">
+                                <Grid ColumnDefinitions="44,*">
+                                    <Image HeightRequest="16" Source="rank.png" />
+                                    <local:NoUnderlineEntry
+                                        Grid.Column="1"
+                                        Margin="10,0,0,0"
+                                        FontFamily="Inter"
+                                        FontSize="16"
+                                        Placeholder="Enter Model"
+                                        PlaceholderColor="#94A3B8"
+                                        Text="{Binding Model}"
+                                        TextColor="#020617" />
+                                </Grid>
+                            </Border>
+                        </Grid>-->
+<!--  ========= PUT TO USE DATE =========  -->
+<!--
+                        <Grid RowDefinitions="Auto,Auto">
+                            <HorizontalStackLayout Spacing="2">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontFamily="Inter"
+                                    FontSize="13"
+                                    Text="Put To Use Date "
+                                    TextColor="#475569" />
+
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontFamily="Inter"
+                                    FontSize="14"
+                                    Text="*"
+                                    TextColor="#DC2626" />
+                            </HorizontalStackLayout>
+
+                            <Border
+                                Grid.Row="1"
+                                Margin="0,6,0,0"
+                                BackgroundColor="#F8FAFC"
+                                HeightRequest="54"
+                                Stroke="#E2E8F0"
+                                StrokeShape="RoundRectangle 16">
+                                <Grid ColumnDefinitions="44,*">
+                                    <Image HeightRequest="16" Source="target.png" />
+                                    <local:NoUnderlineDatePicker
+                                        Grid.Column="1"
+                                        Margin="10,0,0,0"
+                                        Date="{Binding TargetDate}"
+                                        FontFamily="Inter"
+                                        FontSize="15"
+                                        Format="MM/dd/yyyy"
+                                        TextColor="#020617" />
+                                </Grid>
+                            </Border>
+                        </Grid>-->
+<!--  ========= REMARK =========  -->
+<!--
+                        <Grid RowDefinitions="Auto,Auto">
+                            <HorizontalStackLayout Spacing="2">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontFamily="Inter"
+                                    FontSize="13"
+                                    Text="Remark "
+                                    TextColor="#475569" />
+
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontFamily="Inter"
+                                    FontSize="14"
+                                    Text="*"
+                                    TextColor="#DC2626" />
+                            </HorizontalStackLayout>
+
+                            <Border
+                                Grid.Row="1"
+                                Margin="0,6,0,0"
+                                BackgroundColor="#F8FAFC"
+                                HeightRequest="54"
+                                Stroke="#E2E8F0"
+                                StrokeShape="RoundRectangle 16">
+                                <Grid ColumnDefinitions="44,*">
+                                    <Image HeightRequest="16" Source="status.png" />
+                                    <local:NoUnderlineEntry
+                                        Grid.Column="1"
+                                        Margin="10,0,0,0"
+                                        FontFamily="Inter"
+                                        FontSize="16"
+                                        Placeholder="Enter Remark"
+                                        PlaceholderColor="#94A3B8"
+                                        TextColor="#020617" />
+                                </Grid>
+                            </Border>
+                        </Grid>
+
+                    </VerticalStackLayout>
+                </Border>-->
+<!--  ========= SUBMIT =========  -->
+<!--
+                <Button
+                    Margin="{OnIdiom Phone='20,24',
+                                     Tablet='180,32'}"
+                    BackgroundColor="#DC2626"
+                    Command="{Binding SubmitCommand}"
+                    CornerRadius="26"
+                    FontAttributes="Bold"
+                    FontFamily="Inter"
+                    FontSize="18"
+                    HeightRequest="56"
+                    Text="Submit"
+                    TextColor="White">
+
+                    <Button.Shadow>
+                        <Shadow
+                            Brush="Black"
+                            Opacity="0.18"
+                            Radius="18"
+                            Offset="0,8" />
+                    </Button.Shadow>
+                </Button>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>-->

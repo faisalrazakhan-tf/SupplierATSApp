@@ -1,0 +1,36 @@
+﻿flowchart TD
+    A[Branch / Group / FSM<br/>Initiates audit]
+    B{Audit}
+    C[Audit complete<br/>No findings]
+    D[Need counter measure<br/>Findings identified]
+    E[Department PIC<br/>Prepares counter measure]
+    F[Branch PIC<br/>Submits for review]
+    G[Group PIC<br/>Reviews submission]
+    H[FSM PIC<br/>Final approval]
+    I[Audit complete<br/>Approved]
+    R[Reject<br/>Returned for rework]
+
+    A --> B
+    B -->|OK| C
+    B -->|Findings| D
+    D --> E
+    E --> F
+    F -->|Send for review| G
+    F -.->|Not OK - back for changes Max 2 iterations| E
+    G -->|OK| H
+    G -->|Not OK / Need assistance| R
+    H -->|OK| I
+    H -->|Not OK| R
+    R -.->|Reinitiate audit| A
+    I -.->|Reinitiate audit| A
+
+    classDef issued fill:#fdebd0,stroke:#b9770e,color:#000
+    classDef review fill:#d6eaf8,stroke:#2874a6,color:#000
+    classDef completed fill:#d5f5e3,stroke:#1e8449,color:#000
+    classDef rejected fill:#fadbd8,stroke:#c0392b,color:#000
+
+    class A issued
+    class D issued
+    class E,F,G,H review
+    class C,I completed
+    class R rejected

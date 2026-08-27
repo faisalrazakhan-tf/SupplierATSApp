@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SupplierATSApp.Views.ProfilePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:SupplierATSApp.Helpers"
+    Title="ProfilePage"
+    BackgroundColor="White">
+    <StackLayout>
+        <AbsoluteLayout
+            Grid.Row="0"
+            Margin="0"
+            BackgroundColor="#EE2024"
+            HeightRequest="60">
+            <ImageButton
+                AbsoluteLayout.LayoutBounds="0.08,0.5,25,25"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
+                BackgroundColor="Transparent"
+                Command="{Binding BackButtonCommand}"
+                Source="back.png" />
+            <Label
+                AbsoluteLayout.LayoutBounds="0.5,0.5,autosize,autosize"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
+                FontAttributes="Bold"
+                FontFamily="Inter"
+                FontSize="20"
+                Text="Profile Information"
+                TextColor="White" />
+
+            <ImageButton
+                AbsoluteLayout.LayoutBounds="0.98,0.5,25,25"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
+                BackgroundColor="Transparent"
+                Source="home.png" />
+        </AbsoluteLayout>
+
+        <ScrollView
+            BackgroundColor="Transparent"
+            HorizontalOptions="FillAndExpand"
+            VerticalOptions="FillAndExpand">
+            <StackLayout Spacing="10">
+
+                <Grid
+                    Margin="5,10,5,0"
+                    BackgroundColor="Transparent"
+                    ColumnDefinitions="100,*"
+                    HeightRequest="90"
+                    RowDefinitions="*,auto">
+                    <Image
+                        Grid.RowSpan="2"
+                        Grid.Column="0"
+                        Source="profileinfo.png" />
+
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Margin="5,7,5,0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="20"
+                        Text="Denso Kirloskar Industries Private Limited"
+                        TextColor="Black" />
+                    <Label
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Margin="5,0,5,10"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="15"
+                        Text="44101D002A"
+                        TextColor="Black" />
+
+                </Grid>
+
+                <Label
+                    Margin="15,5,0,0"
+                    FontAttributes="Bold"
+                    FontFamily="Inter"
+                    FontSize="18"
+                    Text="Profile Details"
+                    TextColor="#EE2024" />
+
+                <Grid
+                    Margin="20,10,20,0"
+                    BackgroundColor="Transparent"
+                    ColumnDefinitions="Auto,*"
+                    RowDefinitions="20,30">
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="14"
+                        Text="Plant Head "
+                        TextColor="#6B6B6B"
+                        VerticalOptions="Center" />
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Margin="5,0,0,0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="17"
+                        Text="*"
+                        TextColor="#EE2024"
+                        VerticalOptions="Center" />
+
+
+                    <Grid
+                        Grid.Row="1"
+                        Grid.ColumnSpan="2"
+                        Margin="0,5,0,0"
+                        BackgroundColor="Transparent"
+                        ColumnDefinitions="25,*,25,*,25,*">
+                        <Image
+                            Grid.Column="0"
+                            Margin="0,0,0,0"
+                            HorizontalOptions="Center"
+                            Source="name.png" />
+
+                        <Label
+                            Grid.Column="1"
+                            Margin="5,0,0,0"
+                            FontAttributes="Bold"
+                            FontFamily="Inter"
+                            FontSize="14"
+                            Text="XYZ"
+                            TextColor="#B8AFB0"
+                            VerticalOptions="Center" />
+
+                        <Image
+                            Grid.Column="2"
+                            Margin="0,0,0,0"
+                            HorizontalOptions="Center"
+                            Source="phonecall.png" />
+
+                        <Label
+                            Grid.Column="3"
+                            Margin="5,0,0,0"
+                            FontAttributes="Bold"
+                            FontFamily="Inter"
+                            FontSize="14"
+                            Text="9901010101"
+                            TextColor="#B8AFB0"
+                            VerticalOptions="Center" />
+
+                        <Image
+                            Grid.Column="4"
+                            Margin="0,0,0,0"
+                            HorizontalOptions="Center"
+                            Source="email.png" />
+
+                        <Label
+                            Grid.Column="5"
+                            Margin="5,0,0,0"
+                            FontAttributes="Bold"
+                            FontFamily="Inter"
+                            FontSize="14"
+                            Text="xyz@abc.com"
+                            TextColor="#B8AFB0"
+                            VerticalOptions="Center" />
+
+                    </Grid>
+
+                </Grid>
+
+                <Grid
+                    Margin="20,20,20,0"
+                    BackgroundColor="Transparent"
+                    ColumnDefinitions="Auto,*"
+                    RowDefinitions="20,30">
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="14"
+                        Text="Asset PIC "
+                        TextColor="#6B6B6B"
+                        VerticalOptions="Center" />
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Margin="5,0,0,0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="17"
+                        Text="*"
+                        TextColor="#EE2024"
+                        VerticalOptions="Center" />
+
+
+                    <Grid
+                        Grid.Row="1"
+                        Grid.ColumnSpan="2"
+                        Margin="0,5,0,0"
+                        BackgroundColor="Transparent"
+                        ColumnDefinitions="25,*,25,*,25,*">
+                        <Image
+                            Grid.Column="0"
+                            Margin="0,0,0,0"
+                            HorizontalOptions="Center"
+                            Source="name.png" />
+
+                        <Label
+                            Grid.Column="1"
+                            Margin="5,0,0,0"
+                            FontAttributes="Bold"
+                            FontFamily="Inter"
+                            FontSize="14"
+                            Text="XYZ"
+                            TextColor="#B8AFB0"
+                            VerticalOptions="Center" />
+
+                        <Image
+                            Grid.Column="2"
+                            Margin="0,0,0,0"
+                            HorizontalOptions="Center"
+                            Source="phonecall.png" />
+
+                        <Label
+                            Grid.Column="3"
+                            Margin="5,0,0,0"
+                            FontAttributes="Bold"
+                            FontFamily="Inter"
+                            FontSize="14"
+                            Text="9901010101"
+                            TextColor="#B8AFB0"
+                            VerticalOptions="Center" />
+
+                        <Image
+                            Grid.Column="4"
+                            Margin="0,0,0,0"
+                            HorizontalOptions="Center"
+                            Source="email.png" />
+
+                        <Label
+                            Grid.Column="5"
+                            Margin="5,0,0,0"
+                            FontAttributes="Bold"
+                            FontFamily="Inter"
+                            FontSize="14"
+                            Text="xyz@abc.com"
+                            TextColor="#B8AFB0"
+                            VerticalOptions="Center" />
+
+                    </Grid>
+
+                </Grid>
+
+                <Grid
+                    Margin="20,20,20,0"
+                    BackgroundColor="Transparent"
+                    ColumnDefinitions="Auto,*"
+                    RowDefinitions="20,30">
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="14"
+                        Text="Asset Supervisor "
+                        TextColor="#6B6B6B"
+                        VerticalOptions="Center" />
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Margin="5,0,0,0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="17"
+                        Text="*"
+                        TextColor="#EE2024"
+                        VerticalOptions="Center" />
+
+
+                    <Grid
+                        Grid.Row="1"
+                        Grid.ColumnSpan="2"
+                        Margin="0,5,0,0"
+                        BackgroundColor="Transparent"
+                        ColumnDefinitions="25,*,25,*,25,*">
+                        <Image
+                            Grid.Column="0"
+                            Margin="0,0,0,0"
+                            HorizontalOptions="Center"
+                            Source="name.png" />
+
+                        <Label
+                            Grid.Column="1"
+                            Margin="5,0,0,0"
+                            FontAttributes="Bold"
+                            FontFamily="Inter"
+                            FontSize="14"
+                            Text="XYZ"
+                            TextColor="#B8AFB0"
+                            VerticalOptions="Center" />
+
+                        <Image
+                            Grid.Column="2"
+                            Margin="0,0,0,0"
+                            HorizontalOptions="Center"
+                            Source="phonecall.png" />
+
+                        <Label
+                            Grid.Column="3"
+                            Margin="5,0,0,0"
+                            FontAttributes="Bold"
+                            FontFamily="Inter"
+                            FontSize="14"
+                            Text="9901010101"
+                            TextColor="#B8AFB0"
+                            VerticalOptions="Center" />
+
+                        <Image
+                            Grid.Column="4"
+                            Margin="0,0,0,0"
+                            HorizontalOptions="Center"
+                            Source="email.png" />
+
+                        <Label
+                            Grid.Column="5"
+                            Margin="5,0,0,0"
+                            FontAttributes="Bold"
+                            FontFamily="Inter"
+                            FontSize="14"
+                            Text="xyz@abc.com"
+                            TextColor="#B8AFB0"
+                            VerticalOptions="Center" />
+
+                    </Grid>
+
+                </Grid>
+
+                <Grid
+                    Margin="20,20,20,0"
+                    BackgroundColor="Transparent"
+                    ColumnDefinitions="Auto,*"
+                    RowDefinitions="20,30">
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="14"
+                        Text="Sales PIC "
+                        TextColor="#6B6B6B"
+                        VerticalOptions="Center" />
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Margin="5,0,0,0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="17"
+                        Text="*"
+                        TextColor="#EE2024"
+                        VerticalOptions="Center" />
+
+
+                    <Grid
+                        Grid.Row="1"
+                        Grid.ColumnSpan="2"
+                        Margin="0,5,0,0"
+                        BackgroundColor="Transparent"
+                        ColumnDefinitions="25,*,25,*,25,*">
+                        <Image
+                            Grid.Column="0"
+                            Margin="0,0,0,0"
+                            HorizontalOptions="Center"
+                            Source="name.png" />
+
+                        <Label
+                            Grid.Column="1"
+                            Margin="5,0,0,0"
+                            FontAttributes="Bold"
+                            FontFamily="Inter"
+                            FontSize="14"
+                            Text="XYZ"
+                            TextColor="#B8AFB0"
+                            VerticalOptions="Center" />
+
+                        <Image
+                            Grid.Column="2"
+                            Margin="0,0,0,0"
+                            HorizontalOptions="Center"
+                            Source="phonecall.png" />
+
+                        <Label
+                            Grid.Column="3"
+                            Margin="5,0,0,0"
+                            FontAttributes="Bold"
+                            FontFamily="Inter"
+                            FontSize="14"
+                            Text="9901010101"
+                            TextColor="#B8AFB0"
+                            VerticalOptions="Center" />
+
+                        <Image
+                            Grid.Column="4"
+                            Margin="0,0,0,0"
+                            HorizontalOptions="Center"
+                            Source="email.png" />
+
+                        <Label
+                            Grid.Column="5"
+                            Margin="5,0,0,0"
+                            FontAttributes="Bold"
+                            FontFamily="Inter"
+                            FontSize="14"
+                            Text="xyz@abc.com"
+                            TextColor="#B8AFB0"
+                            VerticalOptions="Center" />
+
+                    </Grid>
+
+                </Grid>
+
+                <!--  update  -->
+                <Button
+                    Margin="70,30,70,20"
+                    BackgroundColor="#EE2024"
+                    CornerRadius="15"
+                    FontAttributes="Bold"
+                    FontFamily="Inter"
+                    FontSize="22"
+                    HeightRequest="47"
+                    Shadow="{Shadow Brush=Black,
+                                    Opacity=0.3,
+                                    Offset='0,9',
+                                    Radius=15}"
+                    Text="Update Profile"
+                    TextColor="White" />
+
+            </StackLayout>
+        </ScrollView>
+    </StackLayout>
+</ContentPage>

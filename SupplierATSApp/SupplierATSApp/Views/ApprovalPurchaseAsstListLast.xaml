@@ -1,0 +1,828 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SupplierATSApp.Views.ApprovalPurchaseAsstListLast"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:SupplierATSApp.Helpers"
+    Title="ApprovalPurchaseAsstListLast">
+    <Grid BackgroundColor="#F5F5F5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <!--  Header  -->
+            <RowDefinition Height="Auto" />
+            <!--  Summary/Search  -->
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <!--  Expandable Cards  -->
+            <RowDefinition Height="Auto" />
+            <!--  Footer  -->
+        </Grid.RowDefinitions>
+
+
+        <!--  HEADER  -->
+        <Grid Grid.Row="0">
+            <!--  0  -->
+            <AbsoluteLayout
+                Grid.Row="0"
+                Margin="0"
+                BackgroundColor="#EE2024"
+                HeightRequest="60">
+
+                <ImageButton
+                    AbsoluteLayout.LayoutBounds="0.05,0.5,25,25"
+                    AbsoluteLayout.LayoutFlags="PositionProportional"
+                    BackgroundColor="Transparent"
+                    BorderColor="Black"
+                    Command="{Binding BackButtonCommand}"
+                    Source="back.png" />
+
+                <Label
+                    AbsoluteLayout.LayoutBounds="0.5,0.5,autosize,autosize"
+                    AbsoluteLayout.LayoutFlags="PositionProportional"
+                    FontAttributes="Bold"
+                    FontFamily="Inter"
+                    FontSize="15"
+                    Text="Denso Kirloskar Industries"
+                    TextColor="White" />
+
+                <ImageButton
+                    AbsoluteLayout.LayoutBounds="0.98,0.5,25,25"
+                    AbsoluteLayout.LayoutFlags="PositionProportional"
+                    BackgroundColor="Transparent"
+                    Source="home.png" />
+
+            </AbsoluteLayout>
+        </Grid>
+
+        <!--  SUMMARY  -->
+        <Border
+            Grid.Row="1"
+            Margin="10,10,10,5"
+            BackgroundColor="White"
+            Stroke="#E4E4E4"
+            StrokeShape="RoundRectangle 12">
+
+            <VerticalStackLayout Spacing="0">
+
+                <!--  Header  -->
+                <Grid Padding="15,12" ColumnDefinitions="*,Auto">
+
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        Text="Summary"
+                        TextColor="#EE2024" />
+
+                    <ImageButton
+                        Grid.Column="1"
+                        BackgroundColor="Transparent"
+                        Command="{Binding ToggleSummaryCommand}"
+                        HeightRequest="25"
+                        Source="{Binding SummaryToggleIcon}" />
+                </Grid>
+
+                <!--  Summary Content  -->
+                <StackLayout IsVisible="{Binding IsSummaryExpanded}">
+
+                    <!--  Total Audited Assets  -->
+                    <Grid Margin="10,0,10,0">
+                        <Border
+                            BackgroundColor="#F5F5F5"
+                            HeightRequest="72"
+                            Stroke="#E4E4E4"
+                            StrokeShape="RoundRectangle 10">
+
+                            <Grid RowDefinitions="30,*">
+                                <Label
+                                    Grid.Row="0"
+                                    Margin="0,5,0,0"
+                                    FontAttributes="Bold"
+                                    FontSize="20"
+                                    HorizontalOptions="Center"
+                                    Text="Total Audited Assets"
+                                    TextColor="#EE2024" />
+
+                                <Label
+                                    Grid.Row="1"
+                                    FontAttributes="Bold"
+                                    FontSize="18"
+                                    HorizontalOptions="Center"
+                                    Text="{Binding TotalAssets}"
+                                    VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+
+                    <!--  Verified / Pending  -->
+                    <Grid Margin="10,10,10,10" ColumnDefinitions="*,*">
+
+                        <!--  Verified  -->
+                        <Border
+                            Grid.Column="0"
+                            Margin="0,0,5,0"
+                            BackgroundColor="#F5F5F5"
+                            HeightRequest="72"
+                            Stroke="#E4E4E4"
+                            StrokeShape="RoundRectangle 10">
+
+                            <Grid RowDefinitions="30,*">
+                                <Label
+                                    Grid.Row="0"
+                                    HorizontalOptions="Center"
+                                    Text="Verified Assets"
+                                    TextColor="#9A9898" />
+
+                                <Label
+                                    Grid.Row="1"
+                                    FontAttributes="Bold"
+                                    HorizontalOptions="Center"
+                                    Text="{Binding TotalVerifyAsset}"
+                                    TextColor="#45A83C" />
+                            </Grid>
+                        </Border>
+
+                        <!--  Pending  -->
+                        <Border
+                            Grid.Column="1"
+                            Margin="5,0,0,0"
+                            BackgroundColor="#F5F5F5"
+                            HeightRequest="72"
+                            Stroke="#E4E4E4"
+                            StrokeShape="RoundRectangle 10">
+
+                            <Grid RowDefinitions="30,*">
+                                <Label
+                                    Grid.Row="0"
+                                    HorizontalOptions="Center"
+                                    Text="Pending Audits"
+                                    TextColor="#9A9898" />
+
+                                <Label
+                                    Grid.Row="1"
+                                    FontAttributes="Bold"
+                                    HorizontalOptions="Center"
+                                    Text="{Binding TotalPendingAudit}"
+                                    TextColor="#EE2024" />
+                            </Grid>
+                        </Border>
+
+                    </Grid>
+
+                </StackLayout>
+
+            </VerticalStackLayout>
+
+        </Border>
+
+        <!--  ================= SEARCH + SELECT + FILTER (PREMIUM MODERN BAR) =================  -->
+        <Border
+            Grid.Row="2"
+            Margin="{OnIdiom Phone='16,14,16,8',
+                             Tablet='28,20,28,14'}"
+            BackgroundColor="White"
+            HorizontalOptions="Fill"
+            Stroke="#E5E7EB"
+            StrokeShape="RoundRectangle 24"
+            StrokeThickness="1">
+
+            <!--  Soft premium elevation  -->
+            <Border.Shadow>
+                <Shadow
+                    Brush="Black"
+                    Opacity="0.08"
+                    Radius="{OnIdiom Phone=14,
+                                     Tablet=18}"
+                    Offset="0,6" />
+            </Border.Shadow>
+
+            <Grid
+                Padding="{OnIdiom Phone='14,12',
+                                  Tablet='20,14'}"
+                ColumnDefinitions="*,Auto"
+                ColumnSpacing="14"
+                RowDefinitions="Auto, *"
+                VerticalOptions="Center">
+
+                <!--  ===== SEARCH AREA =====  -->
+                <Border
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    BackgroundColor="#F8FAFC"
+                    Stroke="#E5E7EB"
+                    StrokeShape="RoundRectangle 18"
+                    StrokeThickness="1"
+                    VerticalOptions="Center">
+
+                    <HorizontalStackLayout
+                        Padding="12,8"
+                        Spacing="10"
+                        VerticalOptions="Center">
+
+                        <!--  Search icon  -->
+                        <Image
+                            HeightRequest="{OnIdiom Phone=16,
+                                                    Tablet=18}"
+                            Opacity="0.55"
+                            Source="search.png"
+                            VerticalOptions="Center"
+                            WidthRequest="{OnIdiom Phone=16,
+                                                   Tablet=18}" />
+
+                        <!--  Search input  -->
+                        <local:NoUnderlineEntry
+                            FontFamily="Inter"
+                            FontSize="{OnIdiom Phone=14.5,
+                                               Tablet=16}"
+                            HorizontalOptions="FillAndExpand"
+                            Placeholder="Search Asset No"
+                            PlaceholderColor="#94A3B8"
+                            Text="{Binding SearchText}"
+                            TextColor="#020617"
+                            VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!--  ===== FILTER BUTTON =====  -->
+                <Border
+                    Grid.Row="0"
+                    Grid.Column="2"
+                    Padding="8"
+                    BackgroundColor="#EEF2FF"
+                    Stroke="#C7D2FE"
+                    StrokeShape="RoundRectangle 14"
+                    VerticalOptions="Center">
+
+                    <Image
+                        HeightRequest="{OnIdiom Phone=18,
+                                                Tablet=20}"
+                        HorizontalOptions="Center"
+                        Source="filter.png"
+                        VerticalOptions="Center"
+                        WidthRequest="{OnIdiom Phone=18,
+                                               Tablet=20}">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding FilterLegend}" />
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding FilterLegend}" />
+                    </Border.GestureRecognizers>
+                </Border>
+
+                <!--  ===== SELECT ALL =====  -->
+                <HorizontalStackLayout
+                    Grid.Row="1"
+                    Spacing="8"
+                    VerticalOptions="Center">
+
+                    <CheckBox Color="#6366F1" />
+
+                    <Label
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="{OnIdiom Phone=14,
+                                           Tablet=15}"
+                        Text="Select all"
+                        TextColor="#1F2937"
+                        VerticalOptions="Center" />
+                </HorizontalStackLayout>
+
+            </Grid>
+        </Border>
+
+        <!--  ================= COMPLETED LIST (PREMIUM) =================  -->
+        <CollectionView
+            Grid.Row="3"
+            Margin="16,12"
+            BackgroundColor="Transparent"
+            IsVisible="{Binding CompletedList}"
+            ItemsSource="{Binding ReportDataListCompleted}"
+            ItemsUpdatingScrollMode="KeepItemsInView">
+
+            <!--  ===== EMPTY VIEW (PREMIUM) =====  -->
+            <CollectionView.EmptyView>
+                <VerticalStackLayout
+                    Padding="48"
+                    HorizontalOptions="Center"
+                    Spacing="8"
+                    VerticalOptions="Center">
+
+                    <Label
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="18"
+                        HorizontalTextAlignment="Center"
+                        Text="No Data Found"
+                        TextColor="#334155" />
+
+                    <Label
+                        FontFamily="Inter"
+                        FontSize="13"
+                        HorizontalTextAlignment="Center"
+                        Text="Completed records will appear here"
+                        TextColor="#94A3B8" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout ItemSpacing="16" Orientation="Vertical" />
+            </CollectionView.ItemsLayout>
+
+            <!--  ================= ITEM TEMPLATE =================  -->
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <!--  ================= NEXT-GEN MODERN CARD =================  -->
+                    <Border
+                        BackgroundColor="White"
+                        Stroke="#EEF2F7"
+                        StrokeShape="RoundRectangle 22">
+
+                        <!--  Soft Natural Elevation  -->
+                        <Border.Shadow>
+                            <Shadow
+                                Brush="Black"
+                                Opacity="0.07"
+                                Radius="18"
+                                Offset="0,8" />
+                        </Border.Shadow>
+
+                        <VerticalStackLayout Spacing="0">
+
+                            <!--  ================= MODERN HEADER (SUMMARY STRIP) =================  -->
+                            <Grid
+                                Padding="{OnIdiom Phone=12,
+                                                  Tablet=16}"
+                                ColumnDefinitions="Auto,*,Auto"
+                                MinimumHeightRequest="{OnIdiom Phone=72,
+                                                               Tablet=90}">
+
+                                <!--  Subtle Premium Background  -->
+                                <Grid.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Offset="0.0" Color="#F8FAFC" />
+                                        <GradientStop Offset="1.0" Color="#FFFFFF" />
+                                    </LinearGradientBrush>
+                                </Grid.Background>
+
+                                <!--  LEFT: CHECK + ASSET INFO  -->
+                                <HorizontalStackLayout Spacing="{OnIdiom Phone=10, Tablet=14}" VerticalOptions="Center">
+
+                                    <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay}" Color="#22C55E" />
+
+
+                                    <VerticalStackLayout Spacing="2">
+                                        <Label
+                                            FontFamily="Inter"
+                                            FontSize="{OnIdiom Phone=10,
+                                                               Tablet=11}"
+                                            Text="Asset No"
+                                            TextColor="#94A3B8" />
+
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontFamily="Inter"
+                                            FontSize="{OnIdiom Phone=15,
+                                                               Tablet=16}"
+                                            LineBreakMode="TailTruncation"
+                                            Text="{Binding AssetNumber}"
+                                            TextColor="#020617" />
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+
+                                <!--  RIGHT: STATUS + TOGGLE  -->
+                                <HorizontalStackLayout
+                                    Grid.Column="2"
+                                    Spacing="{OnIdiom Phone=8,
+                                                      Tablet=10}"
+                                    VerticalOptions="Center">
+
+                                    <!--  STATUS BADGE  -->
+                                    <Border
+                                        Padding="{OnIdiom Phone='10,3',
+                                                          Tablet='12,4'}"
+                                        BackgroundColor="{Binding VerificationColor}"
+                                        StrokeShape="RoundRectangle 18">
+
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontFamily="Inter"
+                                            FontSize="{OnIdiom Phone=11,
+                                                               Tablet=12}"
+                                            Text="{Binding VerificationText}"
+                                            TextColor="White" />
+                                    </Border>
+
+                                    <!--  TOGGLE BUTTON (CAPSULE)  -->
+                                    <Border
+                                        BackgroundColor="#F1F5F9"
+                                        HeightRequest="{OnIdiom Phone=30,
+                                                                Tablet=32}"
+                                        Stroke="#E2E8F0"
+                                        StrokeShape="RoundRectangle 12"
+                                        WidthRequest="{OnIdiom Phone=30,
+                                                               Tablet=32}">
+
+                                        <ImageButton
+                                            BackgroundColor="Transparent"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ToggleCommand}"
+                                            CommandParameter="{Binding .}"
+                                            HeightRequest="{OnIdiom Phone=16,
+                                                                    Tablet=18}"
+                                            Opacity="0.65"
+                                            Source="{Binding ToggleIcon}"
+                                            WidthRequest="{OnIdiom Phone=16,
+                                                                   Tablet=18}" />
+                                    </Border>
+                                </HorizontalStackLayout>
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ToggleCommand}" CommandParameter="{Binding .}" />
+                                </Grid.GestureRecognizers>
+                            </Grid>
+
+                            <!--  ================= CONTENT =================  -->
+                            <StackLayout
+                                Padding="16"
+                                IsVisible="{Binding IsExpanded}"
+                                Spacing="14">
+
+                                <!--  FIELD BLOCK  -->
+                                <Grid ColumnDefinitions="140,*">
+                                    <Label
+                                        FontSize="12.5"
+                                        Text="Asset Tag No"
+                                        TextColor="#94A3B8" />
+                                    <Label
+                                        Grid.Column="1"
+                                        FontSize="14"
+                                        Text="{Binding AssetNumber}"
+                                        TextColor="#020617" />
+                                </Grid>
+
+                                <Grid ColumnDefinitions="140,*">
+                                    <Label
+                                        FontSize="12.5"
+                                        Text="Product Code"
+                                        TextColor="#94A3B8" />
+                                    <Label
+                                        Grid.Column="1"
+                                        FontSize="14"
+                                        Text="{Binding ProductCodeName}"
+                                        TextColor="#020617" />
+                                </Grid>
+
+                                <Grid ColumnDefinitions="140,*">
+                                    <Label
+                                        FontSize="12.5"
+                                        Text="Part Number"
+                                        TextColor="#94A3B8" />
+                                    <Label
+                                        Grid.Column="1"
+                                        FontSize="14"
+                                        Text="{Binding PartNumber}"
+                                        TextColor="#020617" />
+                                </Grid>
+
+                                <Grid ColumnDefinitions="140,*">
+                                    <Label
+                                        FontSize="12.5"
+                                        Text="Service Part No"
+                                        TextColor="#94A3B8" />
+                                    <Label
+                                        Grid.Column="1"
+                                        FontSize="14"
+                                        Text="{Binding ServicePartNumber}"
+                                        TextColor="#020617" />
+                                </Grid>
+
+                                <Grid ColumnDefinitions="140,*">
+                                    <Label
+                                        FontSize="12.5"
+                                        Text="Description"
+                                        TextColor="#94A3B8" />
+                                    <Label
+                                        Grid.Column="1"
+                                        FontSize="14"
+                                        LineBreakMode="WordWrap"
+                                        Text="{Binding Description}"
+                                        TextColor="#020617" />
+                                </Grid>
+
+                                <!--  SUBTLE SEPARATOR  -->
+                                <BoxView BackgroundColor="#EEF2F7" HeightRequest="1" />
+
+                                <Grid ColumnDefinitions="140,*">
+                                    <Label
+                                        FontSize="12.5"
+                                        Text="Asset Status"
+                                        TextColor="#94A3B8" />
+                                    <Label
+                                        Grid.Column="1"
+                                        FontSize="14"
+                                        Text="{Binding Asset_Exist}"
+                                        TextColor="#020617" />
+                                </Grid>
+
+                                <Grid ColumnDefinitions="140,*">
+                                    <Label
+                                        FontSize="12.5"
+                                        Text="In Use"
+                                        TextColor="#94A3B8" />
+                                    <Label
+                                        Grid.Column="1"
+                                        FontSize="14"
+                                        Text="{Binding Asset_in_Use}"
+                                        TextColor="#020617" />
+                                </Grid>
+
+                                <Grid ColumnDefinitions="140,*">
+                                    <Label
+                                        FontSize="12.5"
+                                        Text="Plate Status"
+                                        TextColor="#94A3B8" />
+                                    <Label
+                                        Grid.Column="1"
+                                        FontSize="14"
+                                        Text="{Binding Asset_plate_Attached}"
+                                        TextColor="#020617" />
+                                </Grid>
+
+                                <!--  REMARKS  -->
+                                <Grid ColumnDefinitions="140,*">
+                                    <Label
+                                        FontSize="12.5"
+                                        Text="Remarks"
+                                        TextColor="#94A3B8" />
+                                    <Label
+                                        Grid.Column="1"
+                                        FontSize="14"
+                                        Text="{Binding SupplierRemark}"
+                                        TextColor="#020617" />
+                                </Grid>
+
+                                <!--  IMAGE FEATURE  -->
+                                <Border
+                                    Margin="0,12,0,0"
+                                    BackgroundColor="#F8FAFC"
+                                    HeightRequest="190"
+                                    Stroke="#E5E7EB"
+                                    StrokeShape="RoundRectangle 20">
+
+                                    <Image Aspect="AspectFill" Source="{Binding CapturedImage}" />
+                                </Border>
+
+                                <!--  CONFIRMATION CHIP  -->
+                                <HorizontalStackLayout HorizontalOptions="End">
+                                    <Border
+                                        Padding="14,6"
+                                        BackgroundColor="#DCFCE7"
+                                        StrokeShape="RoundRectangle 20">
+
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontFamily="Inter"
+                                            FontSize="12"
+                                            Text="Verified by Supplier"
+                                            TextColor="#15803D" />
+                                    </Border>
+                                </HorizontalStackLayout>
+
+                            </StackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Border
+            Grid.Row="4"
+            BackgroundColor="White"
+            Stroke="#E5E7EB">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+
+                </Grid.RowDefinitions>
+                <!--  ================= REMARK (NEXT-GEN INPUT) =================  -->
+                <Border
+                    Grid.Row="0"
+                    Margin="{OnIdiom Phone='16,0,16,0',
+                                     Tablet='28,0,28,0'}"
+                    BackgroundColor="#FFFFFF"
+                    Stroke="#E5E7EB"
+                    StrokeShape="RoundRectangle 16">
+                    <Grid RowDefinitions="Auto,*">
+
+                        <!--  TITLE  -->
+                        <Label
+                            Margin="10,10,10,4"
+                            BackgroundColor="#FFFFFF"
+                            FontAttributes="Bold"
+                            FontFamily="Inter"
+                            FontSize="{OnIdiom Phone=12.5,
+                                               Tablet=14}"
+                            Text="Remark"
+                            TextColor="#64748B" />
+
+                        <!--  INPUT CARD  -->
+                        <Border
+                            Grid.Row="1"
+                            BackgroundColor="White"
+                            Stroke="Transparent"
+                            StrokeShape="RoundRectangle 16">
+
+                            <!--  Soft Surface Elevation  -->
+                            <Border.Shadow>
+                                <Shadow
+                                    Brush="Black"
+                                    Opacity="0.06"
+                                    Radius="{OnIdiom Phone=12,
+                                                     Tablet=16}"
+                                    Offset="0,6" />
+                            </Border.Shadow>
+
+                            <Grid ColumnDefinitions="Auto,*" VerticalOptions="Center">
+
+                                <!--  ICON (SUBTLE)  -->
+                                <Image
+                                    HeightRequest="{OnIdiom Phone=18,
+                                                            Tablet=20}"
+                                    Opacity="0.55"
+                                    Source="status.png"
+                                    VerticalOptions="Center"
+                                    WidthRequest="{OnIdiom Phone=18,
+                                                           Tablet=20}" />
+
+                                <!--  ENTRY  -->
+                                <local:NoUnderlineEntry
+                                    Grid.Column="1"
+                                    Margin="12,0,0,0"
+                                    FontFamily="Inter"
+                                    FontSize="{OnIdiom Phone=14.5,
+                                                       Tablet=16}"
+                                    Placeholder="Add your remark here…"
+                                    PlaceholderColor="#94A3B8"
+                                    Text="{Binding AuditRemark}"
+                                    TextColor="#020617"
+                                    VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!--  ================= ACTION BAR (MODERN CTA) =================  -->
+                <Grid
+                    Grid.Row="1"
+                    Margin="{OnIdiom Phone='16,12,16,16',
+                                     Tablet='30,14,30,20'}"
+                    ColumnDefinitions="*,*"
+                    HorizontalOptions="FillAndExpand"
+                    IsVisible="{Binding isVisibleForPurches}"
+                    RowDefinitions="{OnIdiom Phone=48,
+                                             Tablet=56}">
+
+                    <!--  CONFIRM (PRIMARY)  -->
+                    <Border
+                        Grid.Column="0"
+                        Margin="0,0,10,0"
+                        BackgroundColor="#22C55E"
+                        StrokeShape="RoundRectangle 16">
+
+                        <Border.Shadow>
+                            <Shadow
+                                Brush="Black"
+                                Opacity="0.18"
+                                Radius="12"
+                                Offset="0,6" />
+                        </Border.Shadow>
+
+                        <Label
+                            FontAttributes="Bold"
+                            FontFamily="Inter"
+                            FontSize="{OnIdiom Phone=14,
+                                               Tablet=15}"
+                            HorizontalTextAlignment="Center"
+                            Text="Confirm"
+                            TextColor="White"
+                            VerticalTextAlignment="Center">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ApprovalByPurchase}" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Border>
+
+                    <!--  RETURN (DANGER)  -->
+                    <Border
+                        Grid.Column="1"
+                        Margin="10,0,0,0"
+                        BackgroundColor="#EF4444"
+                        StrokeShape="RoundRectangle 16">
+
+                        <Border.Shadow>
+                            <Shadow
+                                Brush="Black"
+                                Opacity="0.16"
+                                Radius="12"
+                                Offset="0,6" />
+                        </Border.Shadow>
+
+                        <Label
+                            FontAttributes="Bold"
+                            FontFamily="Inter"
+                            FontSize="{OnIdiom Phone=14,
+                                               Tablet=15}"
+                            HorizontalTextAlignment="Center"
+                            Text="Return to Supplier"
+                            TextColor="White"
+                            VerticalTextAlignment="Center">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding RejectByPurchase}" />
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Border>
+
+                </Grid>
+
+                <!--  ================= FINANCE ACTION BAR =================  -->
+                <Grid
+                    Grid.Row="1"
+                    Margin="{OnIdiom Phone='20,12,20,20',
+                                     Tablet='40,16,40,28'}"
+                    ColumnDefinitions="*,*"
+                    ColumnSpacing="16"
+                    HorizontalOptions="FillAndExpand"
+                    IsVisible="{Binding isVisibleForFinace}">
+
+                    <!--  ===== REJECT (SECONDARY / DESTRUCTIVE) =====  -->
+                    <Border
+                        Grid.Column="0"
+                        BackgroundColor="#FEF2F2"
+                        HeightRequest="{OnIdiom Phone=48,
+                                                Tablet=56}"
+                        Stroke="#FCA5A5"
+                        StrokeShape="RoundRectangle 20"
+                        StrokeThickness="1">
+
+                        <Border.Shadow>
+                            <Shadow
+                                Brush="Black"
+                                Opacity="0.08"
+                                Radius="10"
+                                Offset="0,4" />
+                        </Border.Shadow>
+
+                        <Button
+                            BackgroundColor="Transparent"
+                            Command="{Binding RejectByPurchase}"
+                            FontAttributes="Bold"
+                            FontFamily="Inter"
+                            FontSize="{OnIdiom Phone=14,
+                                               Tablet=16}"
+                            HorizontalOptions="FillAndExpand"
+                            Text="Reject"
+                            TextColor="#B91C1C"
+                            VerticalOptions="FillAndExpand" />
+                    </Border>
+
+                    <!--  ===== APPROVE (PRIMARY CTA) =====  -->
+                    <Border
+                        Grid.Column="1"
+                        BackgroundColor="#16A34A"
+                        HeightRequest="{OnIdiom Phone=48,
+                                                Tablet=56}"
+                        Stroke="#15803D"
+                        StrokeShape="RoundRectangle 20"
+                        StrokeThickness="1">
+
+                        <Border.Shadow>
+                            <Shadow
+                                Brush="Black"
+                                Opacity="0.12"
+                                Radius="12"
+                                Offset="0,5" />
+                        </Border.Shadow>
+
+                        <Button
+                            BackgroundColor="Transparent"
+                            Command="{Binding ApprovalByPurchase}"
+                            FontAttributes="Bold"
+                            FontFamily="Inter"
+                            FontSize="{OnIdiom Phone=14,
+                                               Tablet=16}"
+                            HorizontalOptions="FillAndExpand"
+                            Text="Approve"
+                            TextColor="White"
+                            VerticalOptions="FillAndExpand" />
+                    </Border>
+
+                </Grid>
+
+            </Grid>
+
+        </Border>
+
+
+    </Grid>
+</ContentPage>

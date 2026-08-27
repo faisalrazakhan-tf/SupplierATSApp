@@ -1,0 +1,842 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SupplierATSApp.Views.AssetDetailsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:SupplierATSApp.Helpers"
+    Title="AssetDetailsPage"
+    BackgroundColor="White">
+    <Grid RowDefinitions="Auto,*">
+        <!--  ================= MODERN HEADER =================  -->
+
+        <Border
+            Grid.Row="0"
+            Padding="{OnIdiom Phone='14,12',
+                              Tablet='20,16'}"
+            BackgroundColor="#DC2626"
+            Stroke="#EF4444"
+            StrokeShape="RoundRectangle 0"
+            StrokeThickness="0.6">
+            <!--  Soft elevation  -->
+
+            <Border.Shadow>
+                <Shadow
+                    Brush="Black"
+                    Opacity="0.12"
+                    Radius="18"
+                    Offset="0,6" />
+            </Border.Shadow>
+
+            <Grid
+                ColumnDefinitions="Auto,*,Auto"
+                ColumnSpacing="12"
+                VerticalOptions="Center">
+                <!--  Back  -->
+
+                <Border
+                    BackgroundColor="#B91C1C"
+                    HeightRequest="38"
+                    Stroke="#FCA5A5"
+                    StrokeShape="RoundRectangle 14"
+                    StrokeThickness="0.8"
+                    WidthRequest="38">
+
+                    <Image
+                        HeightRequest="18"
+                        HorizontalOptions="Center"
+                        Source="back.png"
+                        VerticalOptions="Center"
+                        WidthRequest="18" />
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding BackButtonCommand}" />
+                    </Border.GestureRecognizers>
+                </Border>
+                <!--  Title  -->
+
+                <Label
+                    Grid.Column="1"
+                    FontAttributes="Bold"
+                    FontFamily="Inter"
+                    FontSize="{OnIdiom Phone=18,
+                                       Tablet=22}"
+                    HorizontalOptions="Center"
+                    Text="Asset Audit"
+                    TextColor="White"
+                    VerticalOptions="Center" />
+                <!--  Home  -->
+
+                <Border
+                    Grid.Column="2"
+                    BackgroundColor="#B91C1C"
+                    HeightRequest="38"
+                    Stroke="#FCA5A5"
+                    StrokeShape="RoundRectangle 14"
+                    StrokeThickness="0.8"
+                    WidthRequest="38">
+
+                    <Image
+                        HeightRequest="18"
+                        HorizontalOptions="Center"
+                        Source="home.png"
+                        VerticalOptions="Center"
+                        WidthRequest="18" />
+                </Border>
+
+            </Grid>
+        </Border>
+        <!--  ================= CONTENT =================  -->
+
+        <ScrollView Grid.Row="1" BackgroundColor="#F8FAFC">
+
+            <VerticalStackLayout Padding="{OnIdiom Phone='14,16', Tablet='28,24'}" Spacing="22">
+                <!--  ================= ASSET INFORMATION =================  -->
+
+                <Border
+                    Padding="18"
+                    BackgroundColor="White"
+                    Stroke="#E5E7EB"
+                    StrokeShape="RoundRectangle 22"
+                    StrokeThickness="0.8">
+
+                    <Border.Shadow>
+                        <Shadow
+                            Brush="Black"
+                            Opacity="0.06"
+                            Radius="14"
+                            Offset="0,4" />
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="18">
+                        <!--  Section title  -->
+
+                        <Label
+                            FontAttributes="Bold"
+                            FontFamily="Inter"
+                            FontSize="16"
+                            Text="Asset Information"
+                            TextColor="#020617" />
+                        <!--  Row 1  -->
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+
+                            <VerticalStackLayout Grid.Column="0" Spacing="6">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="12.5"
+                                    Text="Asset Tag Number"
+                                    TextColor="#475569" />
+                                <Border
+                                    BackgroundColor="#F9FAFB"
+                                    HeightRequest="48"
+                                    Stroke="#E5E7EB"
+                                    StrokeShape="RoundRectangle 14">
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontFamily="Inter"
+                                        FontSize="15"
+                                        HorizontalOptions="Center"
+                                        Text="{Binding AssetTagNumber}"
+                                        TextColor="#020617"
+                                        VerticalOptions="Center" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="12.5"
+                                    Text="Product Code"
+                                    TextColor="#475569" />
+                                <Border
+                                    BackgroundColor="#F9FAFB"
+                                    HeightRequest="48"
+                                    Stroke="#E5E7EB"
+                                    StrokeShape="RoundRectangle 14">
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontFamily="Inter"
+                                        FontSize="15"
+                                        HorizontalOptions="Center"
+                                        Text="{Binding productCode}"
+                                        TextColor="#020617"
+                                        VerticalOptions="Center" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                        </Grid>
+                        <!--  Row 2  -->
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+
+                            <VerticalStackLayout Spacing="6">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="12.5"
+                                    Text="Part Number"
+                                    TextColor="#475569" />
+                                <Border
+                                    BackgroundColor="#F9FAFB"
+                                    HeightRequest="48"
+                                    Stroke="#E5E7EB"
+                                    StrokeShape="RoundRectangle 14">
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontFamily="Inter"
+                                        FontSize="15"
+                                        HorizontalOptions="Center"
+                                        Text="{Binding PartNumber}"
+                                        TextColor="#020617"
+                                        VerticalOptions="Center" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="12.5"
+                                    Text="Service Part Number"
+                                    TextColor="#475569" />
+
+                                <Border
+                                    Padding="12,0"
+                                    BackgroundColor="#F9FAFB"
+                                    HeightRequest="68"
+                                    Stroke="#E5E7EB"
+                                    StrokeShape="RoundRectangle 14">
+
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontFamily="Inter"
+                                        FontSize="15"
+                                        HorizontalOptions="FillAndExpand"
+                                        LineBreakMode="TailTruncation"
+                                        MaxLines="5"
+                                        Text="{Binding ServicePartNumber}"
+                                        TextColor="#020617"
+                                        VerticalOptions="Center" />
+                                </Border>
+                            </VerticalStackLayout>
+
+
+                        </Grid>
+                        <!--  Description  -->
+
+                        <VerticalStackLayout Spacing="6">
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="12.5"
+                                Text="Asset Description"
+                                TextColor="#475569" />
+                            <Border
+                                BackgroundColor="#F9FAFB"
+                                HeightRequest="52"
+                                Stroke="#E5E7EB"
+                                StrokeShape="RoundRectangle 14">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontFamily="Inter"
+                                    FontSize="15"
+                                    HorizontalOptions="Center"
+                                    Text="{Binding Description}"
+                                    TextColor="#020617"
+                                    VerticalOptions="Center" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+                </Border>
+                <!--  ================= LOCATION & STATUS =================  -->
+
+                <Border
+                    Padding="18"
+                    BackgroundColor="White"
+                    Stroke="#E5E7EB"
+                    StrokeShape="RoundRectangle 22"
+                    StrokeThickness="0.8">
+
+                    <Border.Shadow>
+                        <Shadow
+                            Brush="Black"
+                            Opacity="0.06"
+                            Radius="14"
+                            Offset="0,4" />
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="18">
+
+                        <Label
+                            FontAttributes="Bold"
+                            FontFamily="Inter"
+                            FontSize="16"
+                            Text="Location &amp; Status"
+                            TextColor="#020617" />
+                        <!--  Rack  -->
+
+                        <VerticalStackLayout Spacing="6">
+                            <HorizontalStackLayout Spacing="4">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="12.5"
+                                    Text="Rack Number"
+                                    TextColor="#475569" />
+                                <Label Text="*" TextColor="#DC2626" />
+                            </HorizontalStackLayout>
+
+                            <Border
+                                BackgroundColor="White"
+                                HeightRequest="50"
+                                Stroke="#E5E7EB"
+                                StrokeShape="RoundRectangle 14">
+
+                                <local:NoUnderlineEntry
+                                    Margin="12,0"
+                                    FontFamily="Inter"
+                                    FontSize="14.5"
+                                    Placeholder="Enter Rack Number"
+                                    PlaceholderColor="Silver"
+                                    Text="{Binding RackNumber}"
+                                    TextColor="#020617"
+                                    VerticalOptions="Center" />
+                            </Border>
+                        </VerticalStackLayout>
+                        <!--  Location  -->
+
+                        <VerticalStackLayout Spacing="6">
+                            <HorizontalStackLayout Spacing="4">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="12.5"
+                                    Text="Asset Location"
+                                    TextColor="#475569" />
+                                <Label Text="*" TextColor="#DC2626" />
+                            </HorizontalStackLayout>
+
+                            <Border
+                                BackgroundColor="White"
+                                HeightRequest="50"
+                                Stroke="#E5E7EB"
+                                StrokeShape="RoundRectangle 14">
+
+                                <Grid Padding="12,0" ColumnDefinitions="*,Auto">
+                                    <local:NoUnderLinePicker
+                                        Title="Select Location"
+                                        FontFamily="Inter"
+                                        FontSize="14.5"
+                                        ItemDisplayBinding="{Binding SupplierAddress}"
+                                        ItemsSource="{Binding LocationModels}"
+                                        SelectedItem="{Binding LocationModels.SupplierAddress}"
+                                        TextColor="#020617"
+                                        TitleColor="Silver"
+                                        VerticalOptions="Center" />
+                                    <Image
+                                        Grid.Column="1"
+                                        HeightRequest="14"
+                                        HorizontalOptions="End"
+                                        Opacity="0.6"
+                                        Source="down.png"
+                                        VerticalOptions="Center" />
+                                </Grid>
+                            </Border>
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+                </Border>
+                <!--  ================= Sub Supplier Data =================  -->
+
+                <Border
+                    Padding="18"
+                    BackgroundColor="White"
+                    Stroke="#E5E7EB"
+                    StrokeShape="RoundRectangle 22"
+                    StrokeThickness="0.8">
+
+                    <Border.Shadow>
+                        <Shadow
+                            Brush="Black"
+                            Opacity="0.06"
+                            Radius="14"
+                            Offset="0,4" />
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="18">
+
+                        <Label
+                            FontAttributes="Bold"
+                            FontFamily="Inter"
+                            FontSize="16"
+                            Text="Sub Supplier"
+                            TextColor="#020617" />
+                        <!--  Rack  -->
+
+                        <VerticalStackLayout Spacing="6">
+                            <HorizontalStackLayout Spacing="4">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="12.5"
+                                    Text="Sub-Supplier Name:"
+                                    TextColor="#475569" />
+                            </HorizontalStackLayout>
+
+                            <Border
+                                Padding="12,0"
+                                BackgroundColor="White"
+                                HeightRequest="50"
+                                Stroke="#E5E7EB"
+                                StrokeShape="RoundRectangle 14">
+
+                                <local:NoUnderlineEntry
+                                    FontFamily="Inter"
+                                    FontSize="15"
+                                    Placeholder="Enter Name"
+                                    PlaceholderColor="Silver"
+                                    Text="{Binding SubSupplierName}"
+                                    TextColor="#6B6B6B" />
+                            </Border>
+                        </VerticalStackLayout>
+                        <!--  Location  -->
+
+                        <VerticalStackLayout Spacing="6">
+                            <HorizontalStackLayout Spacing="4">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="12.5"
+                                    Text="Sub-Supplier Code:"
+                                    TextColor="#475569" />
+                            </HorizontalStackLayout>
+
+                            <Border
+                                BackgroundColor="White"
+                                HeightRequest="50"
+                                Stroke="#E5E7EB"
+                                StrokeShape="RoundRectangle 14">
+
+                                <Grid Padding="12,0" ColumnDefinitions="*,Auto">
+                                    <local:NoUnderlineEntry
+                                        FontFamily="Inter"
+                                        FontSize="15"
+                                        Placeholder="Enter Code"
+                                        PlaceholderColor="Silver"
+                                        Text="{Binding SubSupplierCode}"
+                                        TextColor="#6B6B6B" />
+                                </Grid>
+                            </Border>
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+                </Border>
+                <!--  ================= EXAMINATION =================  -->
+
+                <Border
+                    Padding="20"
+                    BackgroundColor="White"
+                    Stroke="#E5E7EB"
+                    StrokeShape="RoundRectangle 24"
+                    StrokeThickness="0.8">
+                    <!--  Soft elevation  -->
+
+                    <Border.Shadow>
+                        <Shadow
+                            Brush="Black"
+                            Opacity="0.06"
+                            Radius="16"
+                            Offset="0,6" />
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="22">
+                        <!--  Title  -->
+
+                        <Label
+                            FontAttributes="Bold"
+                            FontFamily="Inter"
+                            FontSize="17"
+                            Text="Examination"
+                            TextColor="#020617" />
+                        <!--  ================= YES / NO QUESTIONS =================  -->
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                            <!--  Asset Exist  -->
+
+                            <VerticalStackLayout Spacing="6">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="12.5"
+                                    Text="Asset Exist (Y / N)"
+                                    TextColor="#475569" />
+
+                                <Border
+                                    BackgroundColor="White"
+                                    HeightRequest="50"
+                                    Stroke="#E5E7EB"
+                                    StrokeShape="RoundRectangle 16">
+
+                                    <Grid Padding="12,0" ColumnDefinitions="Auto,*">
+                                        <local:NoUnderLinePicker
+                                            Title="Select"
+                                            Grid.Column="0"
+                                            FontFamily="Inter"
+                                            FontSize="14.5"
+                                            ItemsSource="{Binding ItemsExist}"
+                                            SelectedItem="{Binding SelectedItemExist}"
+                                            TextColor="#020617"
+                                            TitleColor="Silver"
+                                            VerticalOptions="Center" />
+
+                                        <Image
+                                            Grid.Column="1"
+                                            HeightRequest="14"
+                                            HorizontalOptions="End"
+                                            Opacity="0.6"
+                                            Source="down.png"
+                                            VerticalOptions="Center" />
+                                    </Grid>
+                                </Border>
+                            </VerticalStackLayout>
+                            <!--  Asset In Use  -->
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="12.5"
+                                    Text="Asset In Use (Y / N)"
+                                    TextColor="#475569" />
+
+                                <Border
+                                    BackgroundColor="White"
+                                    HeightRequest="50"
+                                    Stroke="#E5E7EB"
+                                    StrokeShape="RoundRectangle 16">
+
+                                    <Grid Padding="12,0" ColumnDefinitions="*,Auto">
+                                        <local:NoUnderLinePicker
+                                            Title="Select"
+                                            FontFamily="Inter"
+                                            FontSize="14.5"
+                                            ItemsSource="{Binding ItemsUse}"
+                                            SelectedItem="{Binding SelectedItemUse}"
+                                            TextColor="#020617"
+                                            TitleColor="Silver"
+                                            VerticalOptions="Center" />
+
+                                        <Image
+                                            Grid.Column="1"
+                                            HeightRequest="14"
+                                            HorizontalOptions="End"
+                                            Opacity="0.6"
+                                            Source="down.png"
+                                            VerticalOptions="Center" />
+                                    </Grid>
+                                </Border>
+                            </VerticalStackLayout>
+
+                        </Grid>
+                        <!--  ================= PLATE INFO =================  -->
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                            <!--  Plate Available  -->
+
+                            <VerticalStackLayout Spacing="6">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="12.5"
+                                    Text="Plate Available (Y / N)"
+                                    TextColor="#475569" />
+
+                                <Border
+                                    BackgroundColor="White"
+                                    HeightRequest="50"
+                                    Stroke="#E5E7EB"
+                                    StrokeShape="RoundRectangle 16">
+
+                                    <Grid Padding="12,0" ColumnDefinitions="*,Auto">
+                                        <local:NoUnderLinePicker
+                                            Title="Select"
+                                            FontFamily="Inter"
+                                            FontSize="14.5"
+                                            ItemsSource="{Binding ItemsPlateAval}"
+                                            SelectedItem="{Binding SelectedItemsPlateAval}"
+                                            TextColor="#020617"
+                                            TitleColor="Silver"
+                                            VerticalOptions="Center" />
+
+                                        <Image
+                                            Grid.Column="1"
+                                            HeightRequest="14"
+                                            HorizontalOptions="End"
+                                            Opacity="0.6"
+                                            Source="down.png"
+                                            VerticalOptions="Center" />
+                                    </Grid>
+                                </Border>
+                            </VerticalStackLayout>
+                            <!--  Plate Attached  -->
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="12.5"
+                                    Text="Plate Attached (Y / N)"
+                                    TextColor="#475569" />
+
+                                <Border
+                                    BackgroundColor="White"
+                                    HeightRequest="50"
+                                    Stroke="#E5E7EB"
+                                    StrokeShape="RoundRectangle 16">
+
+                                    <Grid Padding="12,0" ColumnDefinitions="*,Auto">
+                                        <local:NoUnderLinePicker
+                                            Title="Select"
+                                            FontFamily="Inter"
+                                            FontSize="14.5"
+                                            ItemsSource="{Binding ItemsPlateAttc}"
+                                            SelectedItem="{Binding SelectedItemsPlateAttc}"
+                                            TextColor="#020617"
+                                            TitleColor="Silver"
+                                            VerticalOptions="Center" />
+
+                                        <Image
+                                            Grid.Column="1"
+                                            HeightRequest="14"
+                                            HorizontalOptions="End"
+                                            Opacity="0.6"
+                                            Source="down.png"
+                                            VerticalOptions="Center" />
+                                    </Grid>
+                                </Border>
+                            </VerticalStackLayout>
+
+                        </Grid>
+                        <!--  ================= RETURN TO TKM =================  -->
+
+                        <Border
+                            Padding="12"
+                            BackgroundColor="#FEF2F2"
+                            IsVisible="{Binding IsReturnToTKM}"
+                            Stroke="#FCA5A5"
+                            StrokeShape="RoundRectangle 16">
+
+                            <HorizontalStackLayout Spacing="12">
+                                <CheckBox Color="#DC2626" />
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontFamily="Inter"
+                                    FontSize="13.5"
+                                    Text="Return Asset to TKM *"
+                                    TextColor="#B91C1C"
+                                    VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+                        <!--  ================= DIMENSIONS =================  -->
+
+                        <Grid
+                            ColumnDefinitions="*,*"
+                            ColumnSpacing="16"
+                            IsVisible="{Binding IsReturnToTKM}">
+                            <!--  Length  -->
+
+                            <VerticalStackLayout Spacing="6">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="12.5"
+                                    Text="Length *"
+                                    TextColor="#475569" />
+                                <Border
+                                    HeightRequest="50"
+                                    Stroke="#E5E7EB"
+                                    StrokeShape="RoundRectangle 16">
+                                    <local:NoUnderlineEntry
+                                        Margin="12,0"
+                                        FontSize="14.5"
+                                        Placeholder="Enter length"
+                                        PlaceholderColor="Silver"
+                                        Text="{Binding AssetLenght}"
+                                        TextColor="#020617"
+                                        VerticalOptions="Center" />
+                                </Border>
+                            </VerticalStackLayout>
+                            <!--  Height  -->
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="12.5"
+                                    Text="Height *"
+                                    TextColor="#475569" />
+                                <Border
+                                    HeightRequest="50"
+                                    Stroke="#E5E7EB"
+                                    StrokeShape="RoundRectangle 16">
+                                    <local:NoUnderlineEntry
+                                        Margin="12,0"
+                                        FontSize="14.5"
+                                        Placeholder="Enter height"
+                                        PlaceholderColor="Silver"
+                                        Text="{Binding AssetHeight}"
+                                        TextColor="#020617"
+                                        VerticalOptions="Center" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                        </Grid>
+
+                        <Grid
+                            ColumnDefinitions="*,*"
+                            ColumnSpacing="16"
+                            IsVisible="{Binding IsReturnToTKM}">
+                            <!--  Width  -->
+
+                            <VerticalStackLayout Spacing="6">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="12.5"
+                                    Text="Width *"
+                                    TextColor="#475569" />
+                                <Border
+                                    HeightRequest="50"
+                                    Stroke="#E5E7EB"
+                                    StrokeShape="RoundRectangle 16">
+                                    <local:NoUnderlineEntry
+                                        Margin="12,0"
+                                        FontSize="14.5"
+                                        Placeholder="Enter width"
+                                        PlaceholderColor="Silver"
+                                        Text="{Binding AssetWidth}"
+                                        TextColor="#020617"
+                                        VerticalOptions="Center" />
+                                </Border>
+                            </VerticalStackLayout>
+                            <!--  Weight  -->
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="12.5"
+                                    Text="Weight *"
+                                    TextColor="#475569" />
+                                <Border
+                                    HeightRequest="50"
+                                    Stroke="#E5E7EB"
+                                    StrokeShape="RoundRectangle 16">
+                                    <local:NoUnderlineEntry
+                                        Margin="12,0"
+                                        FontSize="14.5"
+                                        Placeholder="Enter weight"
+                                        PlaceholderColor="Silver"
+                                        Text="{Binding AssetWeight}"
+                                        TextColor="#020617"
+                                        VerticalOptions="Center" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                        </Grid>
+
+                    </VerticalStackLayout>
+                </Border>
+                <!--  ================= REMARK =================  -->
+
+                <Border
+                    Padding="18"
+                    BackgroundColor="White"
+                    Stroke="#E5E7EB"
+                    StrokeShape="RoundRectangle 22"
+                    StrokeThickness="0.8">
+
+                    <VerticalStackLayout Spacing="12">
+                        <Label
+                            FontAttributes="Bold"
+                            FontFamily="Inter"
+                            FontSize="16"
+                            Text="Supplier Remark"
+                            TextColor="#020617" />
+
+                        <Border
+                            BackgroundColor="White"
+                            HeightRequest="60"
+                            Stroke="#E5E7EB"
+                            StrokeShape="RoundRectangle 14">
+
+                            <local:NoUnderlineEntry
+                                Margin="12,0"
+                                FontFamily="Inter"
+                                FontSize="14.5"
+                                Placeholder="Enter remark"
+                                PlaceholderColor="Silver"
+                                Text="{Binding CorrectedRemark}"
+                                TextColor="#020617"
+                                VerticalOptions="Center" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+                <!--  ================= IMAGE =================  -->
+
+                <Border
+                    BackgroundColor="White"
+                    HeightRequest="220"
+                    Stroke="#E5E7EB"
+                    StrokeShape="RoundRectangle 22">
+
+                    <Border.Shadow>
+                        <Shadow
+                            Brush="Black"
+                            Opacity="0.06"
+                            Radius="14"
+                            Offset="0,4" />
+                    </Border.Shadow>
+
+                    <AbsoluteLayout>
+
+                        <Image
+                            AbsoluteLayout.LayoutBounds="0,0,1,1"
+                            AbsoluteLayout.LayoutFlags="All"
+                            Aspect="AspectFill"
+                            Source="{Binding CapturedImage}" />
+
+                        <Border
+                            AbsoluteLayout.LayoutBounds="0.94,0.94,52,52"
+                            AbsoluteLayout.LayoutFlags="PositionProportional"
+                            HeightRequest="52"
+                            StrokeShape="RoundRectangle 18"
+                            WidthRequest="52">
+
+                            <ImageButton
+                                BackgroundColor="Transparent"
+                                Command="{Binding CaptureImageCommand}"
+                                HeightRequest="24"
+                                Source="camera.png" />
+                        </Border>
+
+                    </AbsoluteLayout>
+                </Border>
+                <!--  ================= SUBMIT =================  -->
+
+                <Border
+                    Margin="{OnIdiom Phone='40,20',
+                                     Tablet='200,30'}"
+                    BackgroundColor="#DC2626"
+                    HeightRequest="56"
+                    Stroke="#B91C1C"
+                    StrokeShape="RoundRectangle 28">
+
+                    <Border.Shadow>
+                        <Shadow
+                            Brush="Black"
+                            Opacity="0.18"
+                            Radius="20"
+                            Offset="0,8" />
+                    </Border.Shadow>
+
+                    <Button
+                        BackgroundColor="Transparent"
+                        Command="{Binding SubmitCommand}"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="18"
+                        Text="Verify"
+                        TextColor="White" />
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>

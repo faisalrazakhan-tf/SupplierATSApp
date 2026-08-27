@@ -1,0 +1,6 @@
+﻿<maui:MauiWinUIApplication
+    x:Class="SupplierATSApp.WinUI.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SupplierATSApp.WinUI"
+    xmlns:maui="using:Microsoft.Maui" />

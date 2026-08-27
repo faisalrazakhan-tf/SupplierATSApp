@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+  <domain-config cleartextTrafficPermitted="true">
+    <domain includeSubdomains="true">192.168.242.116:50</domain>
+    <domain includeSubdomains="true">192.168.242.116</domain>
+    <domain includeSubdomains="true">172.28.192.1</domain>
+    <domain includeSubdomains="true">172.21.64.1</domain>
+    <domain includeSubdomains="true">172.19.96.1</domain>
+    <domain includeSubdomains="true">135.13.11.58:6565</domain>
+    <domain includeSubdomains="true">135.13.11.58</domain>
+    <domain includeSubdomains="true">172.26.80.1</domain>
+    <domain includeSubdomains="true">tkmapi-test.tkm.co.in</domain>
+    <domain includeSubdomains="true">172.17.0.1:80</domain>
+    <domain includeSubdomains="true">192.168.16.1</domain>
+    <domain includeSubdomains="true">172.18.0.1</domain>
+    <domain includeSubdomains="true">10.10.7.14:8443</domain>
+    <domain includeSubdomains="true">10.10.7.14</domain>
+    
+    </domain-config>
+</network-security-config>

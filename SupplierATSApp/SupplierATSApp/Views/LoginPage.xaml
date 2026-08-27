@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SupplierATSApp.Views.LoginPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:SupplierATSApp.Helpers"
+    xmlns:xct="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    Background="#F5F6FA">
+    <Grid BackgroundColor="#F5F6FA" RowDefinitions="Auto,*">
+
+        <!--  ============  TOP RED GRADIENT HERO  ============  -->
+        <Grid Grid.Row="0" HeightRequest="{OnIdiom Phone=190, Tablet=240, Default=190}">
+
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Offset="0.0" Color="#FF3B3F" />
+                    <GradientStop Offset="1.0" Color="#C4161A" />
+                </LinearGradientBrush>
+            </Grid.Background>
+
+            <!--  Decorative soft circle accents  -->
+            <Ellipse
+                Margin="-70,-70,0,0"
+                Fill="#FFFFFF"
+                HeightRequest="150"
+                HorizontalOptions="Start"
+                InputTransparent="True"
+                Opacity="0.08"
+                VerticalOptions="Start"
+                WidthRequest="150" />
+            <Ellipse
+                Margin="0,-50,-70,0"
+                Fill="#FFFFFF"
+                HeightRequest="170"
+                HorizontalOptions="End"
+                InputTransparent="True"
+                Opacity="0.08"
+                VerticalOptions="Start"
+                WidthRequest="170" />
+            <Ellipse
+                Margin="0,0,100,0"
+                Fill="#FFFFFF"
+                HeightRequest="170"
+                HorizontalOptions="End"
+                InputTransparent="True"
+                Opacity="0.08"
+                VerticalOptions="Start"
+                WidthRequest="170" />
+
+            <!--  Logo + brand text  -->
+            <VerticalStackLayout
+                Margin="0,24,0,0"
+                HorizontalOptions="Center"
+                Spacing="4"
+                VerticalOptions="Start">
+                <Image
+                    Aspect="AspectFit"
+                    HeightRequest="{OnIdiom Phone=50,
+                                            Tablet=76,
+                                            Default=50}"
+                    Source="tyotalogowhite.png" />
+                <Label
+                    FontSize="12"
+                    HorizontalOptions="Center"
+                    Opacity="0.9"
+                    Text="Let's Go Places"
+                    TextColor="White" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <!--  ============  SCROLLABLE BODY (starts clean below hero, no overlap)  ============  -->
+        <ScrollView Grid.Row="1" BackgroundColor="#F5F6FA">
+            <VerticalStackLayout
+                Padding="{OnIdiom Phone='22,18,22,20',
+                                  Tablet='60,24,60,30'}"
+                HorizontalOptions="Center"
+                Spacing="0">
+
+                <!--  ============  WHITE CARD (plain positive spacing, sits fully below hero)  ============  -->
+                <Border
+                    Padding="22,26"
+                    BackgroundColor="White"
+                    StrokeShape="RoundRectangle 22"
+                    StrokeThickness="0"
+                    WidthRequest="350">
+                    <Border.Shadow>
+                        <Shadow
+                            Brush="#40000000"
+                            Opacity="0.18"
+                            Radius="24"
+                            Offset="0,10" />
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="16">
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="21"
+                                HorizontalTextAlignment="Center"
+                                Text="Welcome Back"
+                                TextColor="#1A1A1A" />
+                            <Label
+                                FontSize="13"
+                                HorizontalTextAlignment="Center"
+                                Text="Supplier Asset Tracking System"
+                                TextColor="#9A9AA0" />
+                        </VerticalStackLayout>
+
+                        <BoxView
+                            Margin="0,4"
+                            BackgroundColor="#EFEFF2"
+                            HeightRequest="1"
+                            HorizontalOptions="Fill" />
+
+                        <!--  ============  EMAIL PANEL  ============  -->
+                        <VerticalStackLayout IsVisible="{Binding Visable_Email_Panel}" Spacing="14">
+
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="14"
+                                Text="Email Address"
+                                TextColor="#3A3A3C" />
+
+                            <Border
+                                BackgroundColor="#F7F7F9"
+                                HeightRequest="54"
+                                Stroke="#E7E7EB"
+                                StrokeShape="RoundRectangle 14"
+                                StrokeThickness="1.2">
+                                <Grid ColumnDefinitions="46,*" HorizontalOptions="Fill">
+                                    <Image
+                                        Margin="14,0"
+                                        Aspect="AspectFit"
+                                        HeightRequest="19"
+                                        Source="user.png"
+                                        WidthRequest="19">
+                                        <Image.Behaviors>
+                                            <xct:IconTintColorBehavior TintColor="#EE2024" />
+                                        </Image.Behaviors>
+                                    </Image>
+
+                                    <local:NoUnderlineEntry
+                                        Grid.Column="1"
+                                        FontSize="16"
+                                        Keyboard="Email"
+                                        Placeholder="you@company.com"
+                                        PlaceholderColor="#B4B4BA"
+                                        Text="{Binding Emailid}"
+                                        TextColor="#1A1A1A"
+                                        VerticalOptions="Center" />
+                                </Grid>
+                            </Border>
+
+                            <Button
+                                Margin="0,6,0,0"
+                                BackgroundColor="#EE2024"
+                                Command="{Binding Send_OTP_Command}"
+                                CornerRadius="14"
+                                FontAttributes="Bold"
+                                FontSize="16"
+                                HeightRequest="54"
+                                Text="Send OTP"
+                                TextColor="White">
+                                <Button.Shadow>
+                                    <Shadow
+                                        Brush="#EE2024"
+                                        Opacity="0.32"
+                                        Radius="16"
+                                        Offset="0,8" />
+                                </Button.Shadow>
+                            </Button>
+
+                        </VerticalStackLayout>
+
+                        <!--  ============  OTP PANEL  ============  -->
+                        <VerticalStackLayout IsVisible="{Binding Visable_Otp_Panel}" Spacing="16">
+
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="14"
+                                HorizontalTextAlignment="Center"
+                                Text="Verification Code"
+                                TextColor="#3A3A3C" />
+
+                            <Label
+                                FontSize="12.5"
+                                HorizontalTextAlignment="Center"
+                                Text="Enter the 6-digit code sent to your email"
+                                TextColor="#9A9AA0" />
+
+                            <Grid
+                                ColumnDefinitions="*,*,*,*,*,*"
+                                ColumnSpacing="7"
+                                HorizontalOptions="Center"
+                                MaximumWidthRequest="330">
+
+                                <Border
+                                    Grid.Column="0"
+                                    BackgroundColor="#F7F7F9"
+                                    HeightRequest="48"
+                                    Stroke="#E7E7EB"
+                                    StrokeShape="RoundRectangle 12"
+                                    StrokeThickness="1.2">
+                                    <local:NoUnderlineEntry
+                                        x:Name="Otp1"
+                                        FontAttributes="Bold"
+                                        FontSize="18"
+                                        HorizontalTextAlignment="Center"
+                                        Keyboard="Numeric"
+                                        MaxLength="1"
+                                        Placeholder="0"
+                                        PlaceholderColor="#C7C7CC"
+                                        Text="{Binding First_Otp_Number}"
+                                        TextChanged="Otp1_TextChanged"
+                                        TextColor="#EE2024"
+                                        VerticalTextAlignment="Center" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="1"
+                                    BackgroundColor="#F7F7F9"
+                                    HeightRequest="48"
+                                    Stroke="#E7E7EB"
+                                    StrokeShape="RoundRectangle 12"
+                                    StrokeThickness="1.2">
+                                    <local:NoUnderlineEntry
+                                        x:Name="Otp2"
+                                        FontAttributes="Bold"
+                                        FontSize="18"
+                                        HorizontalTextAlignment="Center"
+                                        Keyboard="Numeric"
+                                        MaxLength="1"
+                                        Placeholder="0"
+                                        PlaceholderColor="#C7C7CC"
+                                        Text="{Binding Second_Otp_Number}"
+                                        TextChanged="Otp2_TextChanged"
+                                        TextColor="#EE2024"
+                                        VerticalTextAlignment="Center" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="2"
+                                    BackgroundColor="#F7F7F9"
+                                    HeightRequest="48"
+                                    Stroke="#E7E7EB"
+                                    StrokeShape="RoundRectangle 12"
+                                    StrokeThickness="1.2">
+                                    <local:NoUnderlineEntry
+                                        x:Name="Otp3"
+                                        FontAttributes="Bold"
+                                        FontSize="18"
+                                        HorizontalTextAlignment="Center"
+                                        Keyboard="Numeric"
+                                        MaxLength="1"
+                                        Placeholder="0"
+                                        PlaceholderColor="#C7C7CC"
+                                        Text="{Binding Third_Otp_Number}"
+                                        TextChanged="Otp3_TextChanged"
+                                        TextColor="#EE2024"
+                                        VerticalTextAlignment="Center" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="3"
+                                    BackgroundColor="#F7F7F9"
+                                    HeightRequest="48"
+                                    Stroke="#E7E7EB"
+                                    StrokeShape="RoundRectangle 12"
+                                    StrokeThickness="1.2">
+                                    <local:NoUnderlineEntry
+                                        x:Name="Otp4"
+                                        FontAttributes="Bold"
+                                        FontSize="18"
+                                        HorizontalTextAlignment="Center"
+                                        Keyboard="Numeric"
+                                        MaxLength="1"
+                                        Placeholder="0"
+                                        PlaceholderColor="#C7C7CC"
+                                        Text="{Binding Fourth_Otp_Number}"
+                                        TextChanged="Otp4_TextChanged"
+                                        TextColor="#EE2024"
+                                        VerticalTextAlignment="Center" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="4"
+                                    BackgroundColor="#F7F7F9"
+                                    HeightRequest="48"
+                                    Stroke="#E7E7EB"
+                                    StrokeShape="RoundRectangle 12"
+                                    StrokeThickness="1.2">
+                                    <local:NoUnderlineEntry
+                                        x:Name="Otp5"
+                                        FontAttributes="Bold"
+                                        FontSize="18"
+                                        HorizontalTextAlignment="Center"
+                                        Keyboard="Numeric"
+                                        MaxLength="1"
+                                        Placeholder="0"
+                                        PlaceholderColor="#C7C7CC"
+                                        Text="{Binding Fiveth_Otp_Number}"
+                                        TextChanged="Otp5_TextChanged"
+                                        TextColor="#EE2024"
+                                        VerticalTextAlignment="Center" />
+                                </Border>
+
+                                <Border
+                                    Grid.Column="5"
+                                    BackgroundColor="#F7F7F9"
+                                    HeightRequest="48"
+                                    Stroke="#E7E7EB"
+                                    StrokeShape="RoundRectangle 12"
+                                    StrokeThickness="1.2">
+                                    <local:NoUnderlineEntry
+                                        x:Name="Otp6"
+                                        FontAttributes="Bold"
+                                        FontSize="18"
+                                        HorizontalTextAlignment="Center"
+                                        Keyboard="Numeric"
+                                        MaxLength="1"
+                                        Placeholder="0"
+                                        PlaceholderColor="#C7C7CC"
+                                        Text="{Binding Sixth_Otp_Number}"
+                                        TextColor="#EE2024"
+                                        VerticalTextAlignment="Center" />
+                                </Border>
+
+                            </Grid>
+
+                            <!--  RESEND OTP  -->
+                            <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
+                                <Label
+                                    FontSize="12.5"
+                                    Text="Didn't receive the code?"
+                                    TextColor="#9A9AA0" />
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="12.5"
+                                    TextColor="#EE2024">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Resend_OTP_Command}" />
+                                    </Label.GestureRecognizers>
+                                    <Label.Text>Resend</Label.Text>
+                                </Label>
+                            </HorizontalStackLayout>
+
+                            <Button
+                                Margin="0,4,0,0"
+                                BackgroundColor="#EE2024"
+                                Command="{Binding LoginCommand}"
+                                CornerRadius="14"
+                                FontAttributes="Bold"
+                                FontSize="16"
+                                HeightRequest="54"
+                                Text="Verify &amp; Continue"
+                                TextColor="White">
+                                <Button.Shadow>
+                                    <Shadow
+                                        Brush="#EE2024"
+                                        Opacity="0.32"
+                                        Radius="16"
+                                        Offset="0,8" />
+                                </Button.Shadow>
+                            </Button>
+
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!--  ============  FOOTER  ============  -->
+                <Frame
+                    Margin="0,20,0,0"
+                    Padding="10"
+                    BackgroundColor="White"
+                    BorderColor="WhiteSmoke"
+                    HasShadow="True"
+                    HorizontalOptions="CenterAndExpand"
+                    VerticalOptions="Center">
+
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="8">
+                        <Image
+                            Aspect="AspectFit"
+                            HeightRequest="16"
+                            Opacity="0.55"
+                            Source="update.png"
+                            WidthRequest="16" />
+                        <Label
+                            FontSize="11.5"
+                            HorizontalOptions="Center"
+                            Text="Check for updates"
+                            TextColor="#AFAFB6"
+                            VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </Frame>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>
+

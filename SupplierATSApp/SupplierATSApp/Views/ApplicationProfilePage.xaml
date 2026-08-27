@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SupplierATSApp.Views.ApplicationProfilePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="ApplicationProfilePage"
+    BackgroundColor="White">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!--  Header  -->
+        <Grid
+            Padding="15"
+            BackgroundColor="#EE2024"
+            Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Label
+                Grid.Column="0"
+                FontAttributes="Bold"
+                FontFamily="Inter"
+                FontSize="16"
+                HorizontalOptions="Center"
+                LineBreakMode="TailTruncation"
+                Text="{Binding CompanyName}"
+                TextColor="White"
+                VerticalOptions="Center" />
+
+            <ImageButton
+                Grid.Column="1"
+                BackgroundColor="Transparent"
+                HeightRequest="25"
+                Source="notification.png"
+                VerticalOptions="Center"
+                WidthRequest="25" />
+
+            <ImageButton
+                x:Name="ProfileButton"
+                Grid.Column="2"
+                BackgroundColor="Transparent"
+                Clicked="ProfileButton_Clicked"
+                HeightRequest="25"
+                Source="userprofile.png"
+                VerticalOptions="Center"
+                WidthRequest="25" />
+        </Grid>
+
+        <!--  Main Content  -->
+        <ScrollView Grid.Row="1" Padding="15,10">
+            <StackLayout Spacing="20" VerticalOptions="CenterAndExpand">
+
+                <Frame
+                    Padding="20"
+                    BackgroundColor="#F5F5F5"
+                    BorderColor="#E4E4E4"
+                    CornerRadius="12"
+                    HasShadow="True">
+
+                    <StackLayout HorizontalOptions="Center" Spacing="15">
+
+                        <!--  Welcome Text  -->
+                        <Grid ColumnDefinitions="Auto,*">
+                            <Label
+                                Grid.Column="0"
+                                FontAttributes="Bold"
+                                FontFamily="Inter"
+                                FontSize="17"
+                                Text="Welcome "
+                                TextColor="Black" />
+                            <Label
+                                Grid.Column="1"
+                                FontAttributes="Bold"
+                                FontFamily="Inter"
+                                FontSize="17"
+                                LineBreakMode="TailTruncation"
+                                Text="{Binding CompanyName}"
+                                TextColor="#EE2024" />
+                        </Grid>
+
+                        <!--  Image  -->
+                        <Image
+                            Aspect="AspectFit"
+                            HeightRequest="180"
+                            HorizontalOptions="Center"
+                            Source="updateprofile.png"
+                            WidthRequest="180" />
+
+                        <!--  Heading  -->
+                        <Label
+                            FontAttributes="Bold"
+                            FontFamily="Inter"
+                            FontSize="20"
+                            HorizontalOptions="Center"
+                            Text="Update your Profile"
+                            TextColor="#EE2024" />
+
+                        <!--  Description  -->
+                        <Label
+                            FontFamily="Inter"
+                            FontSize="16"
+                            HorizontalOptions="Center"
+                            HorizontalTextAlignment="Center"
+                            LineBreakMode="WordWrap"
+                            Text="To continue with the App, update your profile information."
+                            TextColor="#6B6B6B" />
+
+                        <!--  Button  -->
+                        <Button
+                            Margin="0,10"
+                            BackgroundColor="#EE2024"
+                            Command="{Binding UpdateCommand}"
+                            CornerRadius="15"
+                            FontAttributes="Bold"
+                            FontFamily="Inter"
+                            FontSize="18"
+                            HeightRequest="45"
+                            HorizontalOptions="FillAndExpand"
+                            Shadow="{Shadow Brush=Black,
+                                            Opacity=0.3,
+                                            Offset='0,5',
+                                            Radius=10}"
+                            Text="Update Now"
+                            TextColor="White" />
+                    </StackLayout>
+                </Frame>
+            </StackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

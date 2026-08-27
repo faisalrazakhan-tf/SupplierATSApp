@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SupplierATSApp.Views.SupplierListPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:SupplierATSApp.Helpers"
+    xmlns:toolkit="clr-namespace:CommunityToolkit.Maui.Behaviors;assembly=CommunityToolkit.Maui"
+    x:Name="SupplierListPageRoot"
+    Title="SupplierListPage"
+    BackgroundColor="White">
+
+    <Grid RowDefinitions="60,30,auto,auto,auto,*,auto">
+
+        <!--  Header  -->
+        <AbsoluteLayout
+            Grid.Row="0"
+            Margin="0"
+            BackgroundColor="{AppThemeBinding Light='#EE2024',
+                                              Dark='#FF4C4C'}"
+            HeightRequest="60">
+
+            <ImageButton
+                AbsoluteLayout.LayoutBounds="0.05,0.5,25,25"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
+                BackgroundColor="Transparent"
+                Command="{Binding BackButtonCommand}"
+                Source="back.png" />
+
+            <Label
+                AbsoluteLayout.LayoutBounds="0.5,0.5,autosize,autosize"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
+                FontAttributes="Bold"
+                FontFamily="Inter"
+                FontSize="20"
+                Text="Asset Audit Approval"
+                TextColor="{AppThemeBinding Light='White',
+                                            Dark='White'}" />
+
+            <ImageButton
+                AbsoluteLayout.LayoutBounds="0.98,0.5,25,25"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
+                BackgroundColor="Transparent"
+                Source="home.png" />
+        </AbsoluteLayout>
+
+        <!--  Supplier Count  -->
+        <Grid
+            Grid.Row="1"
+            Margin="10,5,10,0"
+            BackgroundColor="Transparent"
+            ColumnDefinitions="Auto,*,30,Auto"
+            HorizontalOptions="Fill"
+            RowDefinitions="25">
+            <Label
+                Grid.Column="0"
+                FontAttributes="Bold"
+                FontFamily="Inter"
+                FontSize="17"
+                Text="Total Suppliers : "
+                TextColor="{AppThemeBinding Light='#EE2024',
+                                            Dark='#FF4C4C'}"
+                VerticalOptions="Center" />
+            <Label
+                Grid.Column="1"
+                FontAttributes="Bold"
+                FontFamily="Inter"
+                FontSize="17"
+                Text="{Binding TotalSupplierCount}"
+                TextColor="Black"
+                VerticalOptions="Center" />
+        </Grid>
+
+        <!--  Search + Approve (Fully Responsive Action Bar)  -->
+        <Border
+            Grid.Row="2"
+            Margin="12"
+            Padding="8"
+            BackgroundColor="{AppThemeBinding Light='White',
+                                              Dark='White'}"
+            HorizontalOptions="FillAndExpand"
+            Stroke="WhiteSmoke"
+            StrokeShape="RoundRectangle 22"
+            StrokeThickness="1"
+            VerticalOptions="Center">
+
+            <!--  Soft Elevation  -->
+            <Border.Shadow>
+                <Shadow
+                    Brush="Black"
+                    Opacity="0.2"
+                    Radius="8"
+                    Offset="0,2" />
+            </Border.Shadow>
+
+            <!--  IMPORTANT: 3 Columns (Icon | Search | Button)  -->
+            <Grid
+                Padding="8,4"
+                ColumnDefinitions="Auto,*,Auto"
+                VerticalOptions="Center">
+
+                <!--  Search Icon  -->
+                <Image
+                    HeightRequest="18"
+                    Opacity="0.6"
+                    Source="search.png"
+                    VerticalOptions="Center"
+                    WidthRequest="18" />
+
+                <!--  Search Entry  -->
+                <local:NoUnderlineEntry
+                    Grid.Column="1"
+                    Margin="8,0"
+                    FontAttributes="Bold"
+                    FontFamily="Inter"
+                    FontSize="{OnIdiom Phone=14,
+                                       Tablet=16}"
+                    HorizontalOptions="FillAndExpand"
+                    Placeholder="Search supplier"
+                    PlaceholderColor="{AppThemeBinding Light='#94A3B8',
+                                                       Dark='#9CA3AF'}"
+                    Text="{Binding SearchText, Mode=TwoWay}"
+                    TextColor="{AppThemeBinding Light='#0F172A',
+                                                Dark='White'}"
+                    VerticalOptions="Center" />
+
+                <!--  Approve Button  -->
+                <Button
+                    Grid.Column="2"
+                    Margin="6,0,0,0"
+                    Padding="14,8"
+                    BackgroundColor="{AppThemeBinding Light='#22C55E',
+                                                      Dark='#16A34A'}"
+                    Command="{Binding BulkApprove}"
+                    CornerRadius="14"
+                    FontAttributes="Bold"
+                    FontFamily="Inter"
+                    FontSize="{OnIdiom Phone=13,
+                                       Tablet=15}"
+                    MinimumWidthRequest="{OnIdiom Phone=90,
+                                                  Tablet=120}"
+                    Text="Approve"
+                    TextColor="White"
+                    VerticalOptions="Center" />
+            </Grid>
+        </Border>
+
+        <!--  Select All (Fully Responsive & Dark-Mode Safe)  -->
+        <Border
+            Grid.Row="4"
+            Margin="12,8"
+            Padding="12"
+            BackgroundColor="White"
+            HorizontalOptions="FillAndExpand"
+            Stroke="WhiteSmoke"
+            StrokeShape="RoundRectangle 14"
+            StrokeThickness="1">
+
+            <!--  Soft Elevation  -->
+            <Border.Shadow>
+                <Shadow
+                    Brush="Black"
+                    Opacity="0.2"
+                    Radius="8"
+                    Offset="0,2" />
+            </Border.Shadow>
+
+            <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto">
+
+                <!--  Select All Row  -->
+                <HorizontalStackLayout
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    Spacing="10"
+                    VerticalOptions="Center">
+
+                    <CheckBox
+                        IsChecked="{Binding IsAllSelected, Mode=TwoWay}"
+                        VerticalOptions="Center"
+                        Color="{AppThemeBinding Light='#94A3B8',
+                                                Dark='#9CA3AF'}" />
+
+                    <Label
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="{OnIdiom Phone=14,
+                                           Tablet=16}"
+                        Text="Select All"
+                        TextColor="Black"
+                        VerticalOptions="Center" />
+                </HorizontalStackLayout>
+
+                <!--  Rank Icon Badge  -->
+                <Border
+                    Grid.Row="0"
+                    Grid.Column="2"
+                    Padding="6"
+                    BackgroundColor="White"
+                    Stroke="{AppThemeBinding Light='#E5E7EB',
+                                             Dark='#3A3A3A'}"
+                    StrokeShape="RoundRectangle 5"
+                    VerticalOptions="Center">
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ToggleCommand}" />
+                    </Border.GestureRecognizers>
+
+                    <Image
+                        HeightRequest="20"
+                        HorizontalOptions="Center"
+                        Source="{Binding ToggleIcon}"
+                        VerticalOptions="Center"
+                        WidthRequest="20">
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ToggleCommand}" />
+                        </Image.GestureRecognizers>
+                        <Image.Behaviors>
+                            <toolkit:IconTintColorBehavior TintColor="#EF4444" />
+                        </Image.Behaviors>
+                    </Image>
+                </Border>
+
+                <!--  Status List (Responsive)  -->
+                <VerticalStackLayout
+                    Grid.Row="1"
+                    Grid.ColumnSpan="3"
+                    Margin="0,10,0,0"
+                    IsVisible="{Binding ToggleVisable}"
+                    Spacing="8">
+
+                    <!--  Status: Pending (Green)  -->
+                    <Border
+                        Padding="10"
+                        BackgroundColor="Green"
+                        Stroke="WhiteSmoke"
+                        StrokeShape="RoundRectangle 10">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            Text="Pending with PUD"
+                            TextColor="White" />
+                    </Border>
+
+                    <!--  Status: Warning (Amber)  -->
+                    <Border
+                        Padding="10"
+                        BackgroundColor="Yellow"
+                        Stroke="WhiteSmoke"
+                        StrokeShape="RoundRectangle 10">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            Text="Confirmed by PUD"
+                            TextColor="Black" />
+                    </Border>
+
+                    <!--  Status: Critical (Red)  -->
+                    <Border
+                        Padding="10"
+                        BackgroundColor="Red"
+                        Stroke="WhiteSmoke"
+                        StrokeShape="RoundRectangle 10">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            Text="Pending with Supplier"
+                            TextColor="White" />
+                    </Border>
+
+                </VerticalStackLayout>
+
+            </Grid>
+        </Border>
+
+        <!--  ================= SUPPLIER LIST (ULTRA PREMIUM) =================  -->
+        <CollectionView
+            x:Name="listviewmain"
+            Grid.Row="5"
+            Margin="0,10"
+            BackgroundColor="Transparent"
+            ItemsSource="{Binding FilteredSupplier}"
+            SelectionMode="None">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Grid Margin="18,8" ColumnDefinitions="Auto,*">
+
+                        <!--  ===== CHECKBOX =====  -->
+                        <CheckBox
+                            Grid.Column="0"
+                            Margin="0,0,14,0"
+                            IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                            VerticalOptions="Center"
+                            Color="{AppThemeBinding Light='#CBD5E1',
+                                                    Dark='#9CA3AF'}" />
+
+                        <!--  ===== PREMIUM CARD =====  -->
+                        <Border
+                            Grid.Column="1"
+                            BackgroundColor="White"
+                            Stroke="#E6EAF0"
+                            StrokeShape="RoundRectangle 18"
+                            StrokeThickness="1">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding BindingContext.ListTappedCommand, Source={x:Reference SupplierListPageRoot}}" CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+
+                            <Grid Padding="16" ColumnDefinitions="8,*,Auto">
+
+                                <!--  ===== STATUS STRIP =====  -->
+                                <Border
+                                    Grid.Column="0"
+                                    BackgroundColor="{Binding Statuscolor}"
+                                    StrokeShape="RoundRectangle 8"
+                                    VerticalOptions="Fill" />
+
+                                <!--  ===== SUPPLIER INFO =====  -->
+                                <VerticalStackLayout
+                                    Grid.Column="1"
+                                    Margin="14,0"
+                                    Spacing="6"
+                                    VerticalOptions="Center">
+
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontFamily="Inter"
+                                        FontSize="15"
+                                        LineBreakMode="TailTruncation"
+                                        Text="{Binding SupplierName}"
+                                        TextColor="#020617" />
+
+                                    <Label
+                                        FontFamily="Inter"
+                                        FontSize="12.5"
+                                        Text="{Binding SupplierCode}"
+                                        TextColor="#64748B" />
+                                </VerticalStackLayout>
+
+                                <!--  ===== ARROW CAPSULE =====  -->
+                                <Border
+                                    Grid.Column="2"
+                                    BackgroundColor="#F1F5F9"
+                                    HeightRequest="36"
+                                    Stroke="#E2E8F0"
+                                    StrokeShape="RoundRectangle 12"
+                                    VerticalOptions="Center"
+                                    WidthRequest="36">
+
+                                    <Image
+                                        HeightRequest="16"
+                                        HorizontalOptions="Center"
+                                        Opacity="0.7"
+                                        Source="next.png"
+                                        VerticalOptions="Center"
+                                        WidthRequest="16" />
+                                </Border>
+
+                            </Grid>
+                        </Border>
+
+                    </Grid>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

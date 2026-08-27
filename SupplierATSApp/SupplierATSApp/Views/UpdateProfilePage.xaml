@@ -1,0 +1,907 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SupplierATSApp.Views.UpdateProfilePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:SupplierATSApp.Helpers"
+    Title="UpdateProfilePage"
+    BackgroundColor="White">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <!--  Responsive spacing values  -->
+            <OnIdiom x:Key="HeaderHeight" x:TypeArguments="x:Double">
+                <OnIdiom.Phone>60</OnIdiom.Phone>
+                <OnIdiom.Tablet>80</OnIdiom.Tablet>
+                <OnIdiom.Desktop>80</OnIdiom.Desktop>
+            </OnIdiom>
+
+            <OnIdiom x:Key="HorizontalMargin" x:TypeArguments="Thickness">
+                <OnIdiom.Phone>15,0</OnIdiom.Phone>
+                <OnIdiom.Tablet>40,0</OnIdiom.Tablet>
+                <OnIdiom.Desktop>60,0</OnIdiom.Desktop>
+            </OnIdiom>
+
+            <OnIdiom x:Key="ContentPadding" x:TypeArguments="Thickness">
+                <OnIdiom.Phone>15</OnIdiom.Phone>
+                <OnIdiom.Tablet>30</OnIdiom.Tablet>
+                <OnIdiom.Desktop>40</OnIdiom.Desktop>
+            </OnIdiom>
+
+            <OnIdiom x:Key="TitleFontSize" x:TypeArguments="x:Double">
+                <OnIdiom.Phone>20</OnIdiom.Phone>
+                <OnIdiom.Tablet>24</OnIdiom.Tablet>
+                <OnIdiom.Desktop>26</OnIdiom.Desktop>
+            </OnIdiom>
+
+            <OnIdiom x:Key="SectionHeaderSize" x:TypeArguments="x:Double">
+                <OnIdiom.Phone>22</OnIdiom.Phone>
+                <OnIdiom.Tablet>26</OnIdiom.Tablet>
+                <OnIdiom.Desktop>28</OnIdiom.Desktop>
+            </OnIdiom>
+
+            <OnIdiom x:Key="InputHeight" x:TypeArguments="x:Double">
+                <OnIdiom.Phone>55</OnIdiom.Phone>
+                <OnIdiom.Tablet>65</OnIdiom.Tablet>
+                <OnIdiom.Desktop>70</OnIdiom.Desktop>
+            </OnIdiom>
+
+            <OnIdiom x:Key="IconSize" x:TypeArguments="x:Double">
+                <OnIdiom.Phone>55</OnIdiom.Phone>
+                <OnIdiom.Tablet>65</OnIdiom.Tablet>
+                <OnIdiom.Desktop>70</OnIdiom.Desktop>
+            </OnIdiom>
+
+            <OnIdiom x:Key="ButtonMargin" x:TypeArguments="Thickness">
+                <OnIdiom.Phone>50,30,50,20</OnIdiom.Phone>
+                <OnIdiom.Tablet>100,40,100,30</OnIdiom.Tablet>
+                <OnIdiom.Desktop>150,40,150,30</OnIdiom.Desktop>
+            </OnIdiom>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*">
+        <!--  Header  -->
+        <AbsoluteLayout
+            Grid.Row="0"
+            BackgroundColor="#EE2024"
+            HeightRequest="{StaticResource HeaderHeight}">
+            <ImageButton
+                AbsoluteLayout.LayoutBounds="0.08,0.5,25,25"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
+                BackgroundColor="Transparent"
+                Command="{Binding BackButtonCommand}"
+                Source="back.png" />
+            <Label
+                AbsoluteLayout.LayoutBounds="0.5,0.5,autosize,autosize"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
+                FontAttributes="Bold"
+                FontFamily="Inter"
+                FontSize="{StaticResource TitleFontSize}"
+                Text="Update Profile"
+                TextColor="White" />
+            <ImageButton
+                AbsoluteLayout.LayoutBounds="0.92,0.5,25,25"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
+                BackgroundColor="Transparent"
+                Source="home.png" />
+        </AbsoluteLayout>
+
+        <!--  Scrollable Content  -->
+        <ScrollView
+            Grid.Row="1"
+            BackgroundColor="Transparent"
+            HorizontalOptions="FillAndExpand"
+            VerticalOptions="FillAndExpand">
+            <StackLayout Padding="{StaticResource ContentPadding}" Spacing="15">
+
+                <!--  Plant Head Section  -->
+                <Label
+                    FontAttributes="Bold"
+                    FontFamily="Inter"
+                    FontSize="{StaticResource SectionHeaderSize}"
+                    Text="Plant Head"
+                    TextColor="#EE2024" />
+
+                <!--  Name Field  -->
+                <Grid
+                    ColumnDefinitions="Auto,*"
+                    RowDefinitions="Auto,Auto"
+                    RowSpacing="5">
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="14"
+                        Text="Name "
+                        TextColor="#6B6B6B"
+                        VerticalOptions="Center" />
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Margin="5,0,0,0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="17"
+                        Text="*"
+                        TextColor="#EE2024"
+                        VerticalOptions="Center" />
+                    <Border
+                        Grid.Row="1"
+                        Grid.ColumnSpan="2"
+                        BackgroundColor="#F5F5F5"
+                        HeightRequest="{StaticResource InputHeight}"
+                        Shadow="{Shadow Brush=Black,
+                                        Opacity=0.3,
+                                        Offset='0,2',
+                                        Radius=5}"
+                        Stroke="#E4E4E4"
+                        StrokeShape="RoundRectangle 10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="{StaticResource IconSize}" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Image
+                                Grid.Column="0"
+                                Margin="10,0,0,0"
+                                HorizontalOptions="Center"
+                                Source="name.png"
+                                VerticalOptions="Center" />
+                            <local:NoUnderlineEntry
+                                Grid.Column="1"
+                                Margin="10,0,10,0"
+                                FontAttributes="Bold"
+                                FontFamily="Inter"
+                                FontSize="18"
+                                Placeholder="Enter Name"
+                                PlaceholderColor="#B8AFB0"
+                                Text="{Binding PlantHeadName}"
+                                TextColor="Black"
+                                VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <!--  Phone Number Field  -->
+                <Grid
+                    ColumnDefinitions="Auto,*"
+                    RowDefinitions="Auto,Auto"
+                    RowSpacing="5">
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="14"
+                        Text="Phone Number "
+                        TextColor="#6B6B6B"
+                        VerticalOptions="Center" />
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Margin="5,0,0,0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="17"
+                        Text="*"
+                        TextColor="#EE2024"
+                        VerticalOptions="Center" />
+                    <Border
+                        Grid.Row="1"
+                        Grid.ColumnSpan="2"
+                        BackgroundColor="#F5F5F5"
+                        HeightRequest="{StaticResource InputHeight}"
+                        Shadow="{Shadow Brush=Black,
+                                        Opacity=0.3,
+                                        Offset='0,2',
+                                        Radius=5}"
+                        Stroke="#E4E4E4"
+                        StrokeShape="RoundRectangle 10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="{StaticResource IconSize}" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Image
+                                Grid.Column="0"
+                                Margin="10,0,0,0"
+                                HorizontalOptions="Center"
+                                Source="phonecall.png"
+                                VerticalOptions="Center" />
+                            <local:NoUnderlineEntry
+                                Grid.Column="1"
+                                Margin="10,0,10,0"
+                                FontAttributes="Bold"
+                                FontFamily="Inter"
+                                FontSize="18"
+                                Keyboard="Telephone"
+                                Placeholder="Enter Phone Number"
+                                PlaceholderColor="#B8AFB0"
+                                Text="{Binding PlantHeadPhone}"
+                                TextColor="Black"
+                                VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <!--  Email Address Field  -->
+                <Grid
+                    ColumnDefinitions="Auto,*"
+                    RowDefinitions="Auto,Auto"
+                    RowSpacing="5">
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="14"
+                        Text="Email Address "
+                        TextColor="#6B6B6B"
+                        VerticalOptions="Center" />
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Margin="5,0,0,0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="17"
+                        Text="*"
+                        TextColor="#EE2024"
+                        VerticalOptions="Center" />
+                    <Border
+                        Grid.Row="1"
+                        Grid.ColumnSpan="2"
+                        BackgroundColor="#F5F5F5"
+                        HeightRequest="{StaticResource InputHeight}"
+                        Shadow="{Shadow Brush=Black,
+                                        Opacity=0.3,
+                                        Offset='0,2',
+                                        Radius=5}"
+                        Stroke="#E4E4E4"
+                        StrokeShape="RoundRectangle 10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="{StaticResource IconSize}" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Image
+                                Grid.Column="0"
+                                Margin="10,0,0,0"
+                                HorizontalOptions="Center"
+                                Source="email.png"
+                                VerticalOptions="Center" />
+                            <local:NoUnderlineEntry
+                                Grid.Column="1"
+                                Margin="10,0,10,0"
+                                FontAttributes="Bold"
+                                FontFamily="Inter"
+                                FontSize="18"
+                                Keyboard="Email"
+                                Placeholder="Enter Email Address"
+                                PlaceholderColor="#B8AFB0"
+                                Text="{Binding PlantHeadEmail}"
+                                TextColor="Black"
+                                VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <!--  Divider  -->
+                <BoxView
+                    Margin="0,10"
+                    HeightRequest="1"
+                    Color="#DCDCDC" />
+
+                <!--  Asset PIC Section  -->
+                <Label
+                    FontAttributes="Bold"
+                    FontFamily="Inter"
+                    FontSize="{StaticResource SectionHeaderSize}"
+                    Text="Asset PIC"
+                    TextColor="#EE2024" />
+
+                <!--  Name Field  -->
+                <Grid
+                    ColumnDefinitions="Auto,*"
+                    RowDefinitions="Auto,Auto"
+                    RowSpacing="5">
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="14"
+                        Text="Name "
+                        TextColor="#6B6B6B"
+                        VerticalOptions="Center" />
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Margin="5,0,0,0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="17"
+                        Text="*"
+                        TextColor="#EE2024"
+                        VerticalOptions="Center" />
+                    <Border
+                        Grid.Row="1"
+                        Grid.ColumnSpan="2"
+                        BackgroundColor="#F5F5F5"
+                        HeightRequest="{StaticResource InputHeight}"
+                        Shadow="{Shadow Brush=Black,
+                                        Opacity=0.3,
+                                        Offset='0,2',
+                                        Radius=5}"
+                        Stroke="#E4E4E4"
+                        StrokeShape="RoundRectangle 10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="{StaticResource IconSize}" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Image
+                                Grid.Column="0"
+                                Margin="10,0,0,0"
+                                HorizontalOptions="Center"
+                                Source="name.png"
+                                VerticalOptions="Center" />
+                            <local:NoUnderlineEntry
+                                Grid.Column="1"
+                                Margin="10,0,10,0"
+                                FontAttributes="Bold"
+                                FontFamily="Inter"
+                                FontSize="18"
+                                Placeholder="Enter Name"
+                                PlaceholderColor="#B8AFB0"
+                                Text="{Binding AssetPICName}"
+                                TextColor="Black"
+                                VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <!--  Phone Number Field  -->
+                <Grid
+                    ColumnDefinitions="Auto,*"
+                    RowDefinitions="Auto,Auto"
+                    RowSpacing="5">
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="14"
+                        Text="Phone Number "
+                        TextColor="#6B6B6B"
+                        VerticalOptions="Center" />
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Margin="5,0,0,0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="17"
+                        Text="*"
+                        TextColor="#EE2024"
+                        VerticalOptions="Center" />
+                    <Border
+                        Grid.Row="1"
+                        Grid.ColumnSpan="2"
+                        BackgroundColor="#F5F5F5"
+                        HeightRequest="{StaticResource InputHeight}"
+                        Shadow="{Shadow Brush=Black,
+                                        Opacity=0.3,
+                                        Offset='0,2',
+                                        Radius=5}"
+                        Stroke="#E4E4E4"
+                        StrokeShape="RoundRectangle 10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="{StaticResource IconSize}" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Image
+                                Grid.Column="0"
+                                Margin="10,0,0,0"
+                                HorizontalOptions="Center"
+                                Source="phonecall.png"
+                                VerticalOptions="Center" />
+                            <local:NoUnderlineEntry
+                                Grid.Column="1"
+                                Margin="10,0,10,0"
+                                FontAttributes="Bold"
+                                FontFamily="Inter"
+                                FontSize="18"
+                                Keyboard="Telephone"
+                                Placeholder="Enter Phone Number"
+                                PlaceholderColor="#B8AFB0"
+                                Text="{Binding AssetPICPhone}"
+                                TextColor="Black"
+                                VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <!--  Email Address Field  -->
+                <Grid
+                    ColumnDefinitions="Auto,*"
+                    RowDefinitions="Auto,Auto"
+                    RowSpacing="5">
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="14"
+                        Text="Email Address "
+                        TextColor="#6B6B6B"
+                        VerticalOptions="Center" />
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Margin="5,0,0,0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="17"
+                        Text="*"
+                        TextColor="#EE2024"
+                        VerticalOptions="Center" />
+                    <Border
+                        Grid.Row="1"
+                        Grid.ColumnSpan="2"
+                        BackgroundColor="#F5F5F5"
+                        HeightRequest="{StaticResource InputHeight}"
+                        Shadow="{Shadow Brush=Black,
+                                        Opacity=0.3,
+                                        Offset='0,2',
+                                        Radius=5}"
+                        Stroke="#E4E4E4"
+                        StrokeShape="RoundRectangle 10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="{StaticResource IconSize}" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Image
+                                Grid.Column="0"
+                                Margin="10,0,0,0"
+                                HorizontalOptions="Center"
+                                Source="email.png"
+                                VerticalOptions="Center" />
+                            <local:NoUnderlineEntry
+                                Grid.Column="1"
+                                Margin="10,0,10,0"
+                                FontAttributes="Bold"
+                                FontFamily="Inter"
+                                FontSize="18"
+                                Keyboard="Email"
+                                Placeholder="Enter Email Address"
+                                PlaceholderColor="#B8AFB0"
+                                Text="{Binding AssetPICEmail}"
+                                TextColor="Black"
+                                VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <!--  Divider  -->
+                <BoxView
+                    Margin="0,10"
+                    HeightRequest="1"
+                    Color="#DCDCDC" />
+
+                <!--  Asset Supervisor Section  -->
+                <Label
+                    FontAttributes="Bold"
+                    FontFamily="Inter"
+                    FontSize="{StaticResource SectionHeaderSize}"
+                    Text="Asset Supervisor"
+                    TextColor="#EE2024" />
+
+                <!--  Name Field  -->
+                <Grid
+                    ColumnDefinitions="Auto,*"
+                    RowDefinitions="Auto,Auto"
+                    RowSpacing="5">
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="14"
+                        Text="Name "
+                        TextColor="#6B6B6B"
+                        VerticalOptions="Center" />
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Margin="5,0,0,0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="17"
+                        Text="*"
+                        TextColor="#EE2024"
+                        VerticalOptions="Center" />
+                    <Border
+                        Grid.Row="1"
+                        Grid.ColumnSpan="2"
+                        BackgroundColor="#F5F5F5"
+                        HeightRequest="{StaticResource InputHeight}"
+                        Shadow="{Shadow Brush=Black,
+                                        Opacity=0.3,
+                                        Offset='0,2',
+                                        Radius=5}"
+                        Stroke="#E4E4E4"
+                        StrokeShape="RoundRectangle 10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="{StaticResource IconSize}" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Image
+                                Grid.Column="0"
+                                Margin="10,0,0,0"
+                                HorizontalOptions="Center"
+                                Source="name.png"
+                                VerticalOptions="Center" />
+                            <local:NoUnderlineEntry
+                                Grid.Column="1"
+                                Margin="10,0,10,0"
+                                FontAttributes="Bold"
+                                FontFamily="Inter"
+                                FontSize="18"
+                                Placeholder="Enter Name"
+                                PlaceholderColor="#B8AFB0"
+                                Text="{Binding AssetSupervisorName}"
+                                TextColor="Black"
+                                VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <!--  Phone Number Field  -->
+                <Grid
+                    ColumnDefinitions="Auto,*"
+                    RowDefinitions="Auto,Auto"
+                    RowSpacing="5">
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="14"
+                        Text="Phone Number "
+                        TextColor="#6B6B6B"
+                        VerticalOptions="Center" />
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Margin="5,0,0,0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="17"
+                        Text="*"
+                        TextColor="#EE2024"
+                        VerticalOptions="Center" />
+                    <Border
+                        Grid.Row="1"
+                        Grid.ColumnSpan="2"
+                        BackgroundColor="#F5F5F5"
+                        HeightRequest="{StaticResource InputHeight}"
+                        Shadow="{Shadow Brush=Black,
+                                        Opacity=0.3,
+                                        Offset='0,2',
+                                        Radius=5}"
+                        Stroke="#E4E4E4"
+                        StrokeShape="RoundRectangle 10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="{StaticResource IconSize}" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Image
+                                Grid.Column="0"
+                                Margin="10,0,0,0"
+                                HorizontalOptions="Center"
+                                Source="phonecall.png"
+                                VerticalOptions="Center" />
+                            <local:NoUnderlineEntry
+                                Grid.Column="1"
+                                Margin="10,0,10,0"
+                                FontAttributes="Bold"
+                                FontFamily="Inter"
+                                FontSize="18"
+                                Keyboard="Telephone"
+                                Placeholder="Enter Phone Number"
+                                PlaceholderColor="#B8AFB0"
+                                Text="{Binding AssetSupervisorPhone}"
+                                TextColor="Black"
+                                VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <!--  Email Address Field  -->
+                <Grid
+                    ColumnDefinitions="Auto,*"
+                    RowDefinitions="Auto,Auto"
+                    RowSpacing="5">
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="14"
+                        Text="Email Address "
+                        TextColor="#6B6B6B"
+                        VerticalOptions="Center" />
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Margin="5,0,0,0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="17"
+                        Text="*"
+                        TextColor="#EE2024"
+                        VerticalOptions="Center" />
+                    <Border
+                        Grid.Row="1"
+                        Grid.ColumnSpan="2"
+                        BackgroundColor="#F5F5F5"
+                        HeightRequest="{StaticResource InputHeight}"
+                        Shadow="{Shadow Brush=Black,
+                                        Opacity=0.3,
+                                        Offset='0,2',
+                                        Radius=5}"
+                        Stroke="#E4E4E4"
+                        StrokeShape="RoundRectangle 10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="{StaticResource IconSize}" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Image
+                                Grid.Column="0"
+                                Margin="10,0,0,0"
+                                HorizontalOptions="Center"
+                                Source="email.png"
+                                VerticalOptions="Center" />
+                            <local:NoUnderlineEntry
+                                Grid.Column="1"
+                                Margin="10,0,10,0"
+                                FontAttributes="Bold"
+                                FontFamily="Inter"
+                                FontSize="18"
+                                Keyboard="Email"
+                                Placeholder="Enter Email Address"
+                                PlaceholderColor="#B8AFB0"
+                                Text="{Binding AssetSupervisorEmail}"
+                                TextColor="Black"
+                                VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <!--  Divider  -->
+                <BoxView
+                    Margin="0,10"
+                    HeightRequest="1"
+                    Color="#DCDCDC" />
+
+                <!--  Sales Section  -->
+                <Label
+                    FontAttributes="Bold"
+                    FontFamily="Inter"
+                    FontSize="{StaticResource SectionHeaderSize}"
+                    Text="Sale PIC"
+                    TextColor="#EE2024" />
+
+                <!--  Name Field  -->
+                <Grid
+                    ColumnDefinitions="Auto,*"
+                    RowDefinitions="Auto,Auto"
+                    RowSpacing="5">
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="14"
+                        Text="Name "
+                        TextColor="#6B6B6B"
+                        VerticalOptions="Center" />
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Margin="5,0,0,0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="17"
+                        Text="*"
+                        TextColor="#EE2024"
+                        VerticalOptions="Center" />
+                    <Border
+                        Grid.Row="1"
+                        Grid.ColumnSpan="2"
+                        BackgroundColor="#F5F5F5"
+                        HeightRequest="{StaticResource InputHeight}"
+                        Shadow="{Shadow Brush=Black,
+                                        Opacity=0.3,
+                                        Offset='0,2',
+                                        Radius=5}"
+                        Stroke="#E4E4E4"
+                        StrokeShape="RoundRectangle 10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="{StaticResource IconSize}" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Image
+                                Grid.Column="0"
+                                Margin="10,0,0,0"
+                                HorizontalOptions="Center"
+                                Source="name.png"
+                                VerticalOptions="Center" />
+                            <local:NoUnderlineEntry
+                                Grid.Column="1"
+                                Margin="10,0,10,0"
+                                FontAttributes="Bold"
+                                FontFamily="Inter"
+                                FontSize="18"
+                                Placeholder="Enter Name"
+                                PlaceholderColor="#B8AFB0"
+                                Text="{Binding SaleName}"
+                                TextColor="Black"
+                                VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <!--  Phone Number Field  -->
+                <Grid
+                    ColumnDefinitions="Auto,*"
+                    RowDefinitions="Auto,Auto"
+                    RowSpacing="5">
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="14"
+                        Text="Phone Number "
+                        TextColor="#6B6B6B"
+                        VerticalOptions="Center" />
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Margin="5,0,0,0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="17"
+                        Text="*"
+                        TextColor="#EE2024"
+                        VerticalOptions="Center" />
+                    <Border
+                        Grid.Row="1"
+                        Grid.ColumnSpan="2"
+                        BackgroundColor="#F5F5F5"
+                        HeightRequest="{StaticResource InputHeight}"
+                        Shadow="{Shadow Brush=Black,
+                                        Opacity=0.3,
+                                        Offset='0,2',
+                                        Radius=5}"
+                        Stroke="#E4E4E4"
+                        StrokeShape="RoundRectangle 10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="{StaticResource IconSize}" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Image
+                                Grid.Column="0"
+                                Margin="10,0,0,0"
+                                HorizontalOptions="Center"
+                                Source="phonecall.png"
+                                VerticalOptions="Center" />
+                            <local:NoUnderlineEntry
+                                Grid.Column="1"
+                                Margin="10,0,10,0"
+                                FontAttributes="Bold"
+                                FontFamily="Inter"
+                                FontSize="18"
+                                Keyboard="Telephone"
+                                Placeholder="Enter Phone Number"
+                                PlaceholderColor="#B8AFB0"
+                                Text="{Binding SalePhone}"
+                                TextColor="Black"
+                                VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <!--  Email Address Field  -->
+                <Grid
+                    ColumnDefinitions="Auto,*"
+                    RowDefinitions="Auto,Auto"
+                    RowSpacing="5">
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="14"
+                        Text="Email Address "
+                        TextColor="#6B6B6B"
+                        VerticalOptions="Center" />
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Margin="5,0,0,0"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="17"
+                        Text="*"
+                        TextColor="#EE2024"
+                        VerticalOptions="Center" />
+                    <Border
+                        Grid.Row="1"
+                        Grid.ColumnSpan="2"
+                        BackgroundColor="#F5F5F5"
+                        HeightRequest="{StaticResource InputHeight}"
+                        Shadow="{Shadow Brush=Black,
+                                        Opacity=0.3,
+                                        Offset='0,2',
+                                        Radius=5}"
+                        Stroke="#E4E4E4"
+                        StrokeShape="RoundRectangle 10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="{StaticResource IconSize}" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Image
+                                Grid.Column="0"
+                                Margin="10,0,0,0"
+                                HorizontalOptions="Center"
+                                Source="email.png"
+                                VerticalOptions="Center" />
+                            <local:NoUnderlineEntry
+                                Grid.Column="1"
+                                Margin="10,0,10,0"
+                                FontAttributes="Bold"
+                                FontFamily="Inter"
+                                FontSize="18"
+                                Keyboard="Email"
+                                Placeholder="Enter Email Address"
+                                PlaceholderColor="#B8AFB0"
+                                Text="{Binding SaleEmail}"
+                                TextColor="Black"
+                                VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <!--  Submit Button  -->
+                <Button
+                    Margin="{StaticResource ButtonMargin}"
+                    BackgroundColor="#EE2024"
+                    Command="{Binding UpdateProfile}"
+                    CornerRadius="15"
+                    FontAttributes="Bold"
+                    FontFamily="Inter"
+                    FontSize="22"
+                    HeightRequest="50"
+                    Shadow="{Shadow Brush=Black,
+                                    Opacity=0.3,
+                                    Offset='0,9',
+                                    Radius=15}"
+                    Text="Update"
+                    TextColor="White" />
+            </StackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

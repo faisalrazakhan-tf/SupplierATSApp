@@ -1,0 +1,2007 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="SupplierATSApp.Views.ReportPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Name="ReportPageRoot"
+    BackgroundColor="#F8FAFC"
+    NavigationPage.HasNavigationBar="False">
+
+    <ContentPage.Resources>
+
+        <!--  =================================================  -->
+        <!--  COLORS  -->
+        <!--  =================================================  -->
+
+        <Color x:Key="Primary">#DC2626</Color>
+        <Color x:Key="PrimaryDark">#B91C1C</Color>
+
+        <Color x:Key="Background">#F8FAFC</Color>
+        <Color x:Key="CardBackground">#FFFFFF</Color>
+
+        <Color x:Key="TextPrimary">#0F172A</Color>
+        <Color x:Key="TextSecondary">#64748B</Color>
+        <Color x:Key="TextMuted">#94A3B8</Color>
+
+        <Color x:Key="Border">#E2E8F0</Color>
+
+        <Color x:Key="Success">#16A34A</Color>
+        <Color x:Key="SuccessLight">#F0FDF4</Color>
+
+        <Color x:Key="Warning">#D97706</Color>
+        <Color x:Key="WarningLight">#FFFBEB</Color>
+
+        <Color x:Key="Danger">#DC2626</Color>
+        <Color x:Key="DangerLight">#FEF2F2</Color>
+
+    </ContentPage.Resources>
+
+
+    <!--  =====================================================  -->
+    <!--  ROOT  -->
+    <!--  =====================================================  -->
+
+    <Grid BackgroundColor="{StaticResource Background}" RowDefinitions="Auto,*">
+
+
+        <!--  =================================================  -->
+        <!--  HEADER  -->
+        <!--  =================================================  -->
+
+        <Border
+            Grid.Row="0"
+            BackgroundColor="{StaticResource Primary}"
+            StrokeThickness="0">
+
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="0,0,24,24" />
+            </Border.StrokeShape>
+
+            <Border.Shadow>
+                <Shadow
+                    Brush="Black"
+                    Opacity="0.16"
+                    Radius="16"
+                    Offset="0,5" />
+            </Border.Shadow>
+
+
+            <Grid
+                Padding="16,14,16,20"
+                ColumnDefinitions="Auto,*,Auto"
+                ColumnSpacing="12">
+
+
+                <!--  BACK  -->
+
+                <Border
+                    Grid.Column="0"
+                    BackgroundColor="#25FFFFFF"
+                    HeightRequest="44"
+                    Stroke="#45FFFFFF"
+                    StrokeThickness="1"
+                    WidthRequest="44">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="14" />
+                    </Border.StrokeShape>
+
+                    <Image
+                        Margin="11"
+                        Aspect="AspectFit"
+                        Source="back.png" />
+
+                    <Border.GestureRecognizers>
+
+                        <TapGestureRecognizer Command="{Binding BackButtonCommand}" />
+
+                    </Border.GestureRecognizers>
+
+                </Border>
+
+
+                <!--  TITLE  -->
+
+                <VerticalStackLayout
+                    Grid.Column="1"
+                    Spacing="2"
+                    VerticalOptions="Center">
+
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="20"
+                        HorizontalTextAlignment="Center"
+                        Text="Audit Report"
+                        TextColor="White" />
+
+                    <Label
+                        FontSize="11"
+                        HorizontalTextAlignment="Center"
+                        Text="Asset audit history"
+                        TextColor="#FFE4E6" />
+
+                </VerticalStackLayout>
+
+
+                <!--  HOME  -->
+
+                <Border
+                    Grid.Column="2"
+                    BackgroundColor="#25FFFFFF"
+                    HeightRequest="44"
+                    Stroke="#45FFFFFF"
+                    StrokeThickness="1"
+                    WidthRequest="44">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="14" />
+                    </Border.StrokeShape>
+
+                    <Image
+                        Margin="10"
+                        Aspect="AspectFit"
+                        Source="home.png" />
+
+                </Border>
+
+            </Grid>
+
+        </Border>
+
+
+        <!--  =================================================  -->
+        <!--  BODY  -->
+        <!--  =================================================  -->
+
+        <ScrollView Grid.Row="1" VerticalScrollBarVisibility="Never">
+
+            <VerticalStackLayout Padding="14,18,14,30" Spacing="16">
+
+
+                <!--  =================================================  -->
+                <!--  FILTER CARD  -->
+                <!--  =================================================  -->
+
+                <Border
+                    Padding="18"
+                    BackgroundColor="{StaticResource CardBackground}"
+                    Stroke="{StaticResource Border}"
+                    StrokeThickness="1">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="20" />
+                    </Border.StrokeShape>
+
+                    <Border.Shadow>
+                        <Shadow
+                            Brush="Black"
+                            Opacity="0.055"
+                            Radius="12"
+                            Offset="0,4" />
+                    </Border.Shadow>
+
+
+                    <VerticalStackLayout Spacing="14">
+
+
+                        <!--  HEADER  -->
+
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+
+                            <Border
+                                BackgroundColor="{StaticResource DangerLight}"
+                                HeightRequest="42"
+                                StrokeThickness="0"
+                                WidthRequest="42">
+
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="13" />
+                                </Border.StrokeShape>
+
+                                <Label
+                                    FontSize="20"
+                                    HorizontalTextAlignment="Center"
+                                    Text="☷"
+                                    TextColor="{StaticResource Primary}"
+                                    VerticalTextAlignment="Center" />
+
+                            </Border>
+
+
+                            <VerticalStackLayout
+                                Grid.Column="1"
+                                Spacing="2"
+                                VerticalOptions="Center">
+
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="18"
+                                    Text="Report Filters"
+                                    TextColor="{StaticResource TextPrimary}" />
+
+                                <Label
+                                    FontSize="11"
+                                    Text="Select period and audit status"
+                                    TextColor="{StaticResource TextSecondary}" />
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+
+
+                        <!--  =================================================  -->
+                        <!--  FILTERS  -->
+                        <!--  =================================================  -->
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+
+
+                            <!--  TIME PERIOD  -->
+
+                            <VerticalStackLayout Grid.Column="0" Spacing="6">
+
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="12.5"
+                                    Text="Time Period"
+                                    TextColor="{StaticResource TextSecondary}" />
+
+                                <Border
+                                    BackgroundColor="#F8FAFC"
+                                    HeightRequest="52"
+                                    Stroke="{StaticResource Border}"
+                                    StrokeThickness="1">
+
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="14" />
+                                    </Border.StrokeShape>
+
+                                    <Picker
+                                        Title="Select period"
+                                        Margin="10,0"
+                                        ItemsSource="{Binding TimePeriodList}"
+                                        SelectedItem="{Binding TimePeriod, Mode=TwoWay}"
+                                        TextColor="{StaticResource TextPrimary}"
+                                        TitleColor="{StaticResource TextMuted}"
+                                        VerticalOptions="Center" />
+
+                                </Border>
+
+                            </VerticalStackLayout>
+
+
+                            <!--  STATUS  -->
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="6">
+
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="12.5"
+                                    Text="Status"
+                                    TextColor="{StaticResource TextSecondary}" />
+
+                                <Border
+                                    BackgroundColor="#F8FAFC"
+                                    HeightRequest="52"
+                                    Stroke="{StaticResource Border}"
+                                    StrokeThickness="1">
+
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="14" />
+                                    </Border.StrokeShape>
+
+                                    <Picker
+                                        Title="Select status"
+                                        Margin="10,0"
+                                        ItemsSource="{Binding StatusList}"
+                                        SelectedItem="{Binding Status, Mode=TwoWay}"
+                                        TextColor="{StaticResource TextPrimary}"
+                                        TitleColor="{StaticResource TextMuted}"
+                                        VerticalOptions="Center" />
+
+                                </Border>
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+
+
+                        <!--  =================================================  -->
+                        <!--  APPLY  -->
+                        <!--  =================================================  -->
+
+                        <Button
+                            BackgroundColor="{StaticResource Primary}"
+                            Command="{Binding SubmitButtonCommand}"
+                            CornerRadius="15"
+                            FontAttributes="Bold"
+                            FontSize="15"
+                            HeightRequest="52"
+                            Text="Apply Filters"
+                            TextColor="White" />
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+
+                <!--  =================================================  -->
+                <!--  SUMMARY  -->
+                <!--  =================================================  -->
+
+                <Border
+                    Padding="18"
+                    BackgroundColor="{StaticResource CardBackground}"
+                    Stroke="{StaticResource Border}"
+                    StrokeThickness="1">
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="20" />
+                    </Border.StrokeShape>
+
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="15">
+
+
+                        <VerticalStackLayout Spacing="3">
+
+                            <Label
+                                FontSize="11"
+                                Text="TOTAL AUDITS"
+                                TextColor="{StaticResource TextMuted}" />
+
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="27"
+                                Text="{Binding TotalAudits}"
+                                TextColor="{StaticResource TextPrimary}" />
+
+                        </VerticalStackLayout>
+
+
+                        <Border
+                            Grid.Column="1"
+                            BackgroundColor="{StaticResource DangerLight}"
+                            HeightRequest="52"
+                            StrokeThickness="0"
+                            WidthRequest="52">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="16" />
+                            </Border.StrokeShape>
+
+                            <Label
+                                FontSize="22"
+                                HorizontalTextAlignment="Center"
+                                Text="✓"
+                                TextColor="{StaticResource Primary}"
+                                VerticalTextAlignment="Center" />
+
+                        </Border>
+
+                    </Grid>
+
+                </Border>
+
+
+                <!--  =================================================  -->
+                <!--  PENDING  -->
+                <!--  =================================================  -->
+
+                <CollectionView
+                    BackgroundColor="Transparent"
+                    IsVisible="{Binding PendingList}"
+                    ItemsSource="{Binding ReportDataListPending}"
+                    SelectionMode="None">
+
+                    <CollectionView.EmptyView>
+
+                        <Border
+                            Padding="30"
+                            BackgroundColor="{StaticResource CardBackground}"
+                            Stroke="{StaticResource Border}">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="20" />
+                            </Border.StrokeShape>
+
+                            <VerticalStackLayout HorizontalOptions="Center" Spacing="8">
+
+                                <Label
+                                    FontSize="36"
+                                    HorizontalTextAlignment="Center"
+                                    Text="📋" />
+
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="16"
+                                    HorizontalTextAlignment="Center"
+                                    Text="No Pending Audits"
+                                    TextColor="{StaticResource TextPrimary}" />
+
+                                <Label
+                                    FontSize="12"
+                                    HorizontalTextAlignment="Center"
+                                    Text="There are no pending assets for this period."
+                                    TextColor="{StaticResource TextSecondary}" />
+
+                            </VerticalStackLayout>
+
+                        </Border>
+
+                    </CollectionView.EmptyView>
+
+
+                    <CollectionView.ItemsLayout>
+
+                        <LinearItemsLayout ItemSpacing="12" Orientation="Vertical" />
+
+                    </CollectionView.ItemsLayout>
+
+
+                    <CollectionView.ItemTemplate>
+
+                        <DataTemplate>
+
+                            <Border
+                                BackgroundColor="{StaticResource CardBackground}"
+                                Stroke="{StaticResource Border}"
+                                StrokeThickness="1">
+
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="18" />
+                                </Border.StrokeShape>
+
+
+                                <VerticalStackLayout>
+
+
+                                    <!--  =================================================  -->
+                                    <!--  PENDING HEADER  -->
+                                    <!--  =================================================  -->
+
+                                    <Grid
+                                        Padding="15"
+                                        ColumnDefinitions="6,*,Auto"
+                                        ColumnSpacing="12">
+
+
+                                        <Border
+                                            Grid.Column="0"
+                                            BackgroundColor="{StaticResource Danger}"
+                                            StrokeThickness="0" />
+
+                                        <VerticalStackLayout Grid.Column="1" Spacing="3">
+
+                                            <Label
+                                                FontAttributes="Bold"
+                                                FontSize="15"
+                                                Text="{Binding AssetNumber}"
+                                                TextColor="{StaticResource TextPrimary}" />
+
+                                            <Label
+                                                FontSize="11"
+                                                Text="Pending Audit"
+                                                TextColor="{StaticResource Danger}" />
+
+                                        </VerticalStackLayout>
+
+
+                                        <Border
+                                            Grid.Column="2"
+                                            BackgroundColor="{StaticResource DangerLight}"
+                                            HeightRequest="38"
+                                            StrokeThickness="0"
+                                            WidthRequest="38">
+
+                                            <Border.StrokeShape>
+                                                <RoundRectangle CornerRadius="12" />
+                                            </Border.StrokeShape>
+
+                                            <Image Margin="9" Source="down.png" />
+
+                                        </Border>
+
+                                    </Grid>
+
+
+                                </VerticalStackLayout>
+
+                            </Border>
+
+                        </DataTemplate>
+
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+
+
+                <!--  =================================================  -->
+                <!--  COMPLETED  -->
+                <!--  =================================================  -->
+
+                <CollectionView
+                    BackgroundColor="Transparent"
+                    IsVisible="{Binding CompletedList}"
+                    ItemsSource="{Binding ReportDataListCompleted}"
+                    SelectionMode="None">
+
+                    <CollectionView.EmptyView>
+
+                        <Border
+                            Padding="30"
+                            BackgroundColor="{StaticResource CardBackground}"
+                            Stroke="{StaticResource Border}">
+
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="20" />
+                            </Border.StrokeShape>
+
+                            <VerticalStackLayout HorizontalOptions="Center" Spacing="8">
+
+                                <Label
+                                    FontSize="36"
+                                    HorizontalTextAlignment="Center"
+                                    Text="✓" />
+
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="16"
+                                    HorizontalTextAlignment="Center"
+                                    Text="No Completed Audits"
+                                    TextColor="{StaticResource TextPrimary}" />
+
+                                <Label
+                                    FontSize="12"
+                                    HorizontalTextAlignment="Center"
+                                    Text="No completed audits were found."
+                                    TextColor="{StaticResource TextSecondary}" />
+
+                            </VerticalStackLayout>
+
+                        </Border>
+
+                    </CollectionView.EmptyView>
+
+
+                    <CollectionView.ItemsLayout>
+
+                        <LinearItemsLayout ItemSpacing="12" Orientation="Vertical" />
+
+                    </CollectionView.ItemsLayout>
+
+
+                    <CollectionView.ItemTemplate>
+
+                        <DataTemplate>
+
+                            <Border
+                                BackgroundColor="{StaticResource CardBackground}"
+                                Stroke="{StaticResource Border}"
+                                StrokeThickness="1">
+
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="18" />
+                                </Border.StrokeShape>
+
+
+                                <VerticalStackLayout>
+
+
+                                    <!--  =================================================  -->
+                                    <!--  COMPLETED HEADER  -->
+                                    <!--  =================================================  -->
+
+                                    <Grid
+                                        Padding="15"
+                                        ColumnDefinitions="6,*,Auto"
+                                        ColumnSpacing="12">
+
+
+                                        <Border
+                                            Grid.Column="0"
+                                            BackgroundColor="{StaticResource Success}"
+                                            StrokeThickness="0" />
+
+
+                                        <VerticalStackLayout Grid.Column="1" Spacing="3">
+
+                                            <Label
+                                                FontAttributes="Bold"
+                                                FontSize="15"
+                                                Text="{Binding AssetNo}"
+                                                TextColor="{StaticResource TextPrimary}" />
+
+                                            <Label
+                                                FontSize="11"
+                                                Text="Audit Completed"
+                                                TextColor="{StaticResource Success}" />
+
+                                        </VerticalStackLayout>
+
+
+                                        <Border
+                                            Grid.Column="2"
+                                            BackgroundColor="{StaticResource SuccessLight}"
+                                            HeightRequest="38"
+                                            StrokeThickness="0"
+                                            WidthRequest="38">
+
+                                            <Border.StrokeShape>
+                                                <RoundRectangle CornerRadius="12" />
+                                            </Border.StrokeShape>
+
+                                            <Image Margin="9" Source="{Binding ToggleImage}" />
+
+                                            <Border.GestureRecognizers>
+
+                                                <TapGestureRecognizer Command="{Binding BindingContext.ToggleCardCommand, Source={x:Reference ReportPageRoot}}" CommandParameter="{Binding .}" />
+
+                                            </Border.GestureRecognizers>
+
+                                        </Border>
+
+                                    </Grid>
+
+
+                                    <!--  =================================================  -->
+                                    <!--  DETAILS  -->
+                                    <!--  =================================================  -->
+
+                                    <VerticalStackLayout
+                                        Padding="15,0,15,15"
+                                        IsVisible="{Binding IsExpanded}"
+                                        Spacing="10">
+
+
+                                        <!--  DIVIDER  -->
+
+                                        <BoxView BackgroundColor="{StaticResource Border}" HeightRequest="1" />
+
+
+                                        <!--  ASSET TAG  -->
+
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+
+                                            <Label
+                                                FontSize="12"
+                                                Text="Asset Tag Number"
+                                                TextColor="{StaticResource TextSecondary}" />
+
+                                            <Label
+                                                Grid.Column="1"
+                                                FontAttributes="Bold"
+                                                FontSize="13"
+                                                HorizontalTextAlignment="End"
+                                                Text="{Binding AssetNo}"
+                                                TextColor="{StaticResource TextPrimary}" />
+
+                                        </Grid>
+
+
+                                        <!--  PRODUCT CODE  -->
+
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+
+                                            <Label
+                                                FontSize="12"
+                                                Text="Product Code"
+                                                TextColor="{StaticResource TextSecondary}" />
+
+                                            <Label
+                                                Grid.Column="1"
+                                                FontAttributes="Bold"
+                                                FontSize="13"
+                                                HorizontalTextAlignment="End"
+                                                Text="{Binding ProductCode}"
+                                                TextColor="{StaticResource TextPrimary}" />
+
+                                        </Grid>
+
+
+                                        <!--  PART NUMBER  -->
+
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+
+                                            <Label
+                                                FontSize="12"
+                                                Text="Part Number"
+                                                TextColor="{StaticResource TextSecondary}" />
+
+                                            <Label
+                                                Grid.Column="1"
+                                                FontAttributes="Bold"
+                                                FontSize="13"
+                                                HorizontalTextAlignment="End"
+                                                Text="{Binding PartNumber}"
+                                                TextColor="{StaticResource TextPrimary}" />
+
+                                        </Grid>
+
+
+                                        <!--  SERVICE PART  -->
+
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+
+                                            <Label
+                                                FontSize="12"
+                                                Text="Service Part Number"
+                                                TextColor="{StaticResource TextSecondary}" />
+
+                                            <Label
+                                                Grid.Column="1"
+                                                FontAttributes="Bold"
+                                                FontSize="13"
+                                                HorizontalTextAlignment="End"
+                                                LineBreakMode="WordWrap"
+                                                Text="{Binding ServicePartNumber}"
+                                                TextColor="{StaticResource TextPrimary}" />
+
+                                        </Grid>
+
+
+                                        <!--  DESCRIPTION  -->
+
+                                        <VerticalStackLayout Spacing="4">
+
+                                            <Label
+                                                FontSize="12"
+                                                Text="Asset Description"
+                                                TextColor="{StaticResource TextSecondary}" />
+
+                                            <Border
+                                                Padding="10"
+                                                BackgroundColor="#F8FAFC"
+                                                Stroke="{StaticResource Border}"
+                                                StrokeThickness="1">
+
+                                                <Border.StrokeShape>
+                                                    <RoundRectangle CornerRadius="10" />
+                                                </Border.StrokeShape>
+
+                                                <Label
+                                                    FontAttributes="Bold"
+                                                    FontSize="13"
+                                                    LineBreakMode="WordWrap"
+                                                    Text="{Binding Description}"
+                                                    TextColor="{StaticResource TextPrimary}" />
+
+                                            </Border>
+
+                                        </VerticalStackLayout>
+
+
+                                        <!--  STATUS  -->
+
+                                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+
+
+                                            <VerticalStackLayout Spacing="4">
+
+                                                <Label
+                                                    FontSize="11"
+                                                    Text="Asset Exist"
+                                                    TextColor="{StaticResource TextSecondary}" />
+
+                                                <Border
+                                                    Padding="10,7"
+                                                    BackgroundColor="{StaticResource SuccessLight}"
+                                                    StrokeThickness="0">
+
+                                                    <Border.StrokeShape>
+                                                        <RoundRectangle CornerRadius="10" />
+                                                    </Border.StrokeShape>
+
+                                                    <Label
+                                                        FontAttributes="Bold"
+                                                        FontSize="12"
+                                                        HorizontalTextAlignment="Center"
+                                                        Text="{Binding Asset_Exist}"
+                                                        TextColor="{StaticResource Success}" />
+
+                                                </Border>
+
+                                            </VerticalStackLayout>
+
+
+                                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+
+                                                <Label
+                                                    FontSize="11"
+                                                    Text="Asset In Use"
+                                                    TextColor="{StaticResource TextSecondary}" />
+
+                                                <Border
+                                                    Padding="10,7"
+                                                    BackgroundColor="{StaticResource SuccessLight}"
+                                                    StrokeThickness="0">
+
+                                                    <Border.StrokeShape>
+                                                        <RoundRectangle CornerRadius="10" />
+                                                    </Border.StrokeShape>
+
+                                                    <Label
+                                                        FontAttributes="Bold"
+                                                        FontSize="12"
+                                                        HorizontalTextAlignment="Center"
+                                                        Text="{Binding Asset_in_Use}"
+                                                        TextColor="{StaticResource Success}" />
+
+                                                </Border>
+
+                                            </VerticalStackLayout>
+
+                                        </Grid>
+
+
+                                        <!--  PLATE  -->
+
+                                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+
+
+                                            <VerticalStackLayout Spacing="4">
+
+                                                <Label
+                                                    FontSize="11"
+                                                    Text="Plate Available"
+                                                    TextColor="{StaticResource TextSecondary}" />
+
+                                                <Border
+                                                    Padding="10,7"
+                                                    BackgroundColor="#F8FAFC"
+                                                    Stroke="{StaticResource Border}"
+                                                    StrokeThickness="1">
+
+                                                    <Border.StrokeShape>
+                                                        <RoundRectangle CornerRadius="10" />
+                                                    </Border.StrokeShape>
+
+                                                    <Label
+                                                        FontAttributes="Bold"
+                                                        FontSize="12"
+                                                        HorizontalTextAlignment="Center"
+                                                        Text="{Binding Asset_plate_Avaiable}"
+                                                        TextColor="{StaticResource TextPrimary}" />
+
+                                                </Border>
+
+                                            </VerticalStackLayout>
+
+
+                                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+
+                                                <Label
+                                                    FontSize="11"
+                                                    Text="Plate Attached"
+                                                    TextColor="{StaticResource TextSecondary}" />
+
+                                                <Border
+                                                    Padding="10,7"
+                                                    BackgroundColor="#F8FAFC"
+                                                    Stroke="{StaticResource Border}"
+                                                    StrokeThickness="1">
+
+                                                    <Border.StrokeShape>
+                                                        <RoundRectangle CornerRadius="10" />
+                                                    </Border.StrokeShape>
+
+                                                    <Label
+                                                        FontAttributes="Bold"
+                                                        FontSize="12"
+                                                        HorizontalTextAlignment="Center"
+                                                        Text="{Binding Asset_plate_Attached}"
+                                                        TextColor="{StaticResource TextPrimary}" />
+
+                                                </Border>
+
+                                            </VerticalStackLayout>
+
+                                        </Grid>
+
+
+                                        <!--  PROGRESS  -->
+
+                                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+
+                                            <Label
+                                                FontSize="12"
+                                                Text="Status"
+                                                TextColor="{StaticResource TextSecondary}" />
+
+                                            <Label
+                                                Grid.Column="1"
+                                                FontAttributes="Bold"
+                                                FontSize="12"
+                                                HorizontalTextAlignment="End"
+                                                Text="{Binding ProgressStatus}"
+                                                TextColor="{StaticResource Success}" />
+
+                                        </Grid>
+
+
+                                        <!--  REMARK  -->
+
+                                        <VerticalStackLayout Spacing="4">
+
+                                            <Label
+                                                FontSize="12"
+                                                Text="Supplier Remark"
+                                                TextColor="{StaticResource TextSecondary}" />
+
+                                            <Border
+                                                Padding="10"
+                                                BackgroundColor="#F8FAFC"
+                                                Stroke="{StaticResource Border}"
+                                                StrokeThickness="1">
+
+                                                <Border.StrokeShape>
+                                                    <RoundRectangle CornerRadius="10" />
+                                                </Border.StrokeShape>
+
+                                                <Label
+                                                    FontAttributes="Bold"
+                                                    FontSize="13"
+                                                    LineBreakMode="WordWrap"
+                                                    Text="{Binding SupplierRemark}"
+                                                    TextColor="{StaticResource TextPrimary}" />
+
+                                            </Border>
+
+                                        </VerticalStackLayout>
+
+
+                                        <!--  AUDIT DATE  -->
+
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+
+                                            <Label
+                                                FontSize="12"
+                                                Text="Audited Date"
+                                                TextColor="{StaticResource TextSecondary}" />
+
+                                            <Label
+                                                Grid.Column="1"
+                                                FontAttributes="Bold"
+                                                FontSize="12"
+                                                Text="{Binding AuditedDate, StringFormat='{0:dd MMM yyyy, hh:mm tt}'}"
+                                                TextColor="{StaticResource TextPrimary}" />
+
+                                        </Grid>
+
+
+                                        <!--  IMAGE  -->
+
+                                        <Border
+                                            BackgroundColor="#F8FAFC"
+                                            HeightRequest="220"
+                                            Stroke="{StaticResource Border}"
+                                            StrokeThickness="1">
+
+                                            <Border.StrokeShape>
+                                                <RoundRectangle CornerRadius="14" />
+                                            </Border.StrokeShape>
+
+                                            <Image Aspect="AspectFit" Source="{Binding CapturedImage}" />
+
+                                        </Border>
+
+                                    </VerticalStackLayout>
+
+                                </VerticalStackLayout>
+
+                            </Border>
+
+                        </DataTemplate>
+
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+
+
+                <!--  =================================================  -->
+                <!--  FOOTER  -->
+                <!--  =================================================  -->
+
+                <Label
+                    Margin="0,4,0,0"
+                    FontSize="10.5"
+                    HorizontalTextAlignment="Center"
+                    Text="Supplier ATS • Audit Report"
+                    TextColor="{StaticResource TextMuted}" />
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+    </Grid>
+
+</ContentPage>
+
+<!--<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SupplierATSApp.Views.ReportPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Name="ReportPageRoot"
+    Title="ReportPage">
+    <Grid BackgroundColor="#F5F5F5" RowDefinitions="60,auto,*">
+
+        <AbsoluteLayout
+            Grid.Row="0"
+            Margin="0"
+            BackgroundColor="#EE2024"
+            HeightRequest="60">
+
+            <ImageButton
+                AbsoluteLayout.LayoutBounds="0.05,0.5,25,25"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
+                BackgroundColor="Transparent"
+                BorderColor="Black"
+                Command="{Binding BackButtonCommand}"
+                Source="back.png" />
+
+            <Label
+                AbsoluteLayout.LayoutBounds="0.5,0.5,autosize,autosize"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
+                FontAttributes="Bold"
+                FontFamily="Inter"
+                FontSize="20"
+                Text="Audit Report"
+                TextColor="White" />
+
+            <ImageButton
+                AbsoluteLayout.LayoutBounds="0.98,0.5,25,25"
+                AbsoluteLayout.LayoutFlags="PositionProportional"
+                BackgroundColor="Transparent"
+                Source="home.png" />
+
+        </AbsoluteLayout>
+
+        <StackLayout Grid.Row="1" BackgroundColor="Transparent">
+
+            <Grid
+                Grid.Row="1"
+                Margin="15,10,15,0"
+                ColumnDefinitions="*,*"
+                ColumnSpacing="10"
+                RowDefinitions="Auto">
+
+-->
+<!--  Time Period  -->
+<!--
+                <VerticalStackLayout Grid.Column="0">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="15"
+                        Text="Time Period :"
+                        TextColor="#EE2024" />
+
+                    <Border
+                        BackgroundColor="#FFFAFA"
+                        HeightRequest="50"
+                        Stroke="Silver"
+                        StrokeShape="RoundRectangle 5"
+                        StrokeThickness="0.5">
+
+                        <Grid>
+                            <Picker
+                                Title="Select Time Period"
+                                Margin="5,0,0,0"
+                                HorizontalOptions="FillAndExpand"
+                                ItemsSource="{Binding TimePeriodList}"
+                                SelectedItem="{Binding TimePeriod}"
+                                TextColor="Black"
+                                TitleColor="#6B6B6B"
+                                VerticalOptions="Center" />
+
+                            <Image
+                                Margin="0,0,10,0"
+                                HeightRequest="20"
+                                HorizontalOptions="End"
+                                Source="down.png"
+                                VerticalOptions="Center"
+                                WidthRequest="20" />
+                        </Grid>
+
+                    </Border>
+                </VerticalStackLayout>
+
+-->
+<!--  Status  -->
+<!--
+                <VerticalStackLayout Grid.Column="1">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="15"
+                        Text="Status :"
+                        TextColor="#EE2024" />
+
+                    <Border
+                        BackgroundColor="#FFFAFA"
+                        HeightRequest="50"
+                        Stroke="Silver"
+                        StrokeShape="RoundRectangle 5"
+                        StrokeThickness="0.5">
+
+                        <Grid>
+                            <Picker
+                                Title="Select Status"
+                                Margin="5,0,0,0"
+                                FontAttributes="Bold"
+                                HorizontalOptions="FillAndExpand"
+                                ItemsSource="{Binding StatusList}"
+                                SelectedItem="{Binding Status}"
+                                TextColor="Black"
+                                TitleColor="#6B6B6B"
+                                VerticalOptions="Center" />
+
+                            <Image
+                                Margin="0,0,10,0"
+                                HeightRequest="20"
+                                HorizontalOptions="End"
+                                Source="down.png"
+                                VerticalOptions="Center"
+                                WidthRequest="20" />
+                        </Grid>
+
+                    </Border>
+                </VerticalStackLayout>
+
+            </Grid>
+
+-->
+<!--  submit  -->
+<!--
+            <Grid
+                Margin="70,10,70,20"
+                BackgroundColor="Transparent"
+                ColumnDefinitions="*"
+                HorizontalOptions="FillAndExpand"
+                RowDefinitions="40">
+
+                <StackLayout
+                    Grid.Column="0"
+                    Margin="10,0,20,0"
+                    BackgroundColor="Transparent">
+
+                    <Button
+                        BackgroundColor="#EE2024"
+                        Command="{Binding SubmitButtonCommand}"
+                        CornerRadius="12"
+                        FontAttributes="Bold"
+                        FontFamily="Inter"
+                        FontSize="15"
+                        HorizontalOptions="FillAndExpand"
+                        Shadow="{Shadow Brush=Black,
+                                        Opacity=0.3,
+                                        Offset='5,10',
+                                        Radius=10}"
+                        Text="Submit"
+                        TextColor="White"
+                        VerticalOptions="FillAndExpand" />
+                </StackLayout>
+
+            </Grid>
+
+-->
+<!--  total asset  -->
+<!--
+            <Grid
+                Margin="10,0,20,10"
+                BackgroundColor="Transparent"
+                ColumnDefinitions="Auto,Auto,30"
+                HorizontalOptions="Start"
+                RowDefinitions="25"
+                WidthRequest="140">
+                <Label
+                    Grid.Column="0"
+                    FontAttributes="Bold"
+                    FontFamily="Inter"
+                    FontSize="17"
+                    Text="Total Audit : "
+                    TextColor="#EE2024"
+                    VerticalOptions="Center" />
+                <Label
+                    Grid.Column="1"
+                    FontAttributes="Bold"
+                    FontFamily="Inter"
+                    FontSize="17"
+                    Text="{Binding TotalAudits}"
+                    TextColor="Black"
+                    VerticalOptions="Center" />
+            </Grid>
+
+        </StackLayout>
+
+-->
+<!--  pending  -->
+<!--
+        <CollectionView
+            Grid.Row="2"
+            Margin="15,0,15,0"
+            BackgroundColor="Transparent"
+            IsVisible="{Binding PendingList}"
+            ItemsSource="{Binding ReportDataListPending}"
+            ItemsUpdatingScrollMode="KeepItemsInView">
+            <CollectionView.EmptyView>
+                <StackLayout Spacing="10">
+                    <Label
+                        FontSize="Large"
+                        HorizontalOptions="CenterAndExpand"
+                        HorizontalTextAlignment="Center"
+                        Text="Data Not Found!!"
+                        TextColor="Gray"
+                        VerticalOptions="EndAndExpand" />
+
+                </StackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" VerticalItemSpacing="10" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <StackLayout Margin="0,0,0,5" Spacing="0">
+                        <Frame
+                            Padding="0"
+                            BackgroundColor="#F5F5F5"
+                            BorderColor="#E4E4E4"
+                            CornerRadius="5"
+                            HasShadow="False">
+                            <Grid ColumnDefinitions="11,85*,40" RowDefinitions="57">
+                                <Frame
+                                    Grid.Column="0"
+                                    Padding="-10,40"
+                                    BackgroundColor="#EE2024"
+                                    VerticalOptions="FillAndExpand" />
+                                <Label
+                                    Grid.Column="1"
+                                    FontAttributes="Bold"
+                                    FontFamily="Inter"
+                                    HorizontalOptions="Center"
+                                    HorizontalTextAlignment="Center"
+                                    Text="{Binding AssetNumber}"
+                                    TextColor="Black"
+                                    TextTransform="Uppercase"
+                                    VerticalOptions="CenterAndExpand" />
+                                <ImageButton
+                                    x:Name="dropDownPending"
+                                    Grid.Column="2"
+                                    Margin="0,0,15,0"
+                                    BackgroundColor="Transparent"
+                                    Clicked="dropDownPending_Clicked"
+                                    Source="down.png" />
+                            </Grid>
+                        </Frame>
+                        <Frame
+                            x:Name="contentFrame"
+                            Margin="0"
+                            Padding="0"
+                            BackgroundColor="#F5F5F5"
+                            BorderColor="#E4E4E4"
+                            CornerRadius="5"
+                            HasShadow="False"
+                            IsVisible="false">
+                            <StackLayout Margin="0,10,0,0">
+
+                                <Grid
+                                    Margin="10,0,0,0"
+                                    BackgroundColor="Transparent"
+                                    ColumnDefinitions="150,*"
+                                    HeightRequest="25">
+                                    <Label
+                                        Grid.Column="0"
+                                        FontAttributes="Bold"
+                                        FontFamily="Inter"
+                                        HorizontalOptions="End"
+                                        Text="Asset Tag Number : "
+                                        TextColor="#B8AFB0"
+                                        VerticalOptions="Center" />
+                                    <Border
+                                        Grid.Column="1"
+                                        Margin="0,0,5,0"
+                                        BackgroundColor="#FFFAFA"
+                                        HorizontalOptions="FillAndExpand"
+                                        Stroke="Silver"
+                                        StrokeShape="RoundRectangle 5"
+                                        StrokeThickness="0.5"
+                                        VerticalOptions="FillAndExpand">
+
+                                        <Label
+                                            Grid.Column="1"
+                                            FontAttributes="Bold"
+                                            FontFamily="Inter"
+                                            HorizontalOptions="Center"
+                                            Text="{Binding ASSETTAGNUMBER}"
+                                            TextColor="#6B6B6B"
+                                            VerticalOptions="Center" />
+
+                                    </Border>
+
+                                </Grid>
+
+                                <Grid
+                                    Margin="10,5,0,0"
+                                    BackgroundColor="Transparent"
+                                    ColumnDefinitions="150,*"
+                                    HeightRequest="25">
+                                    <Label
+                                        Grid.Column="0"
+                                        FontAttributes="Bold"
+                                        FontFamily="Inter"
+                                        HorizontalOptions="End"
+                                        Text="Product Code : "
+                                        TextColor="#B8AFB0"
+                                        VerticalOptions="Center" />
+                                    <Border
+                                        Grid.Column="1"
+                                        Margin="0,0,5,0"
+                                        BackgroundColor="#FFFAFA"
+                                        HorizontalOptions="FillAndExpand"
+                                        Stroke="Silver"
+                                        StrokeShape="RoundRectangle 5"
+                                        StrokeThickness="0.5"
+                                        VerticalOptions="FillAndExpand">
+
+                                        <Label
+                                            Grid.Column="1"
+                                            FontAttributes="Bold"
+                                            FontFamily="Inter"
+                                            HorizontalOptions="Center"
+                                            Text="{Binding PRODUCTCODE}"
+                                            TextColor="#6B6B6B"
+                                            VerticalOptions="Center" />
+
+                                    </Border>
+
+                                </Grid>
+
+                                <Grid
+                                    Margin="10,5,0,0"
+                                    BackgroundColor="Transparent"
+                                    ColumnDefinitions="150,*"
+                                    HeightRequest="25">
+                                    <Label
+                                        Grid.Column="0"
+                                        FontAttributes="Bold"
+                                        FontFamily="Inter"
+                                        HorizontalOptions="End"
+                                        Text=" Part Number : "
+                                        TextColor="#B8AFB0"
+                                        VerticalOptions="Center" />
+                                    <Border
+                                        Grid.Column="1"
+                                        Margin="0,0,5,0"
+                                        BackgroundColor="#FFFAFA"
+                                        HorizontalOptions="FillAndExpand"
+                                        Stroke="Silver"
+                                        StrokeShape="RoundRectangle 5"
+                                        StrokeThickness="0.5"
+                                        VerticalOptions="FillAndExpand">
+
+                                        <Label
+                                            Grid.Column="1"
+                                            FontAttributes="Bold"
+                                            FontFamily="Inter"
+                                            HorizontalOptions="Center"
+                                            Text="{Binding PARTNUMBER}"
+                                            TextColor="#6B6B6B"
+                                            VerticalOptions="Center" />
+
+                                    </Border>
+
+                                </Grid>
+
+                                <Grid
+                                    Margin="10,5,0,0"
+                                    BackgroundColor="Transparent"
+                                    ColumnDefinitions="150,*"
+                                    HeightRequest="25">
+                                    <Label
+                                        Grid.Column="0"
+                                        FontAttributes="Bold"
+                                        FontFamily="Inter"
+                                        HorizontalOptions="End"
+                                        Text="Service Part Number : "
+                                        TextColor="#B8AFB0"
+                                        VerticalOptions="Center" />
+                                    <Border
+                                        Grid.Column="1"
+                                        Margin="0,0,5,0"
+                                        BackgroundColor="#FFFAFA"
+                                        HorizontalOptions="FillAndExpand"
+                                        Stroke="Silver"
+                                        StrokeShape="RoundRectangle 5"
+                                        StrokeThickness="0.5"
+                                        VerticalOptions="FillAndExpand">
+
+                                        <Label
+                                            Grid.Column="1"
+                                            FontAttributes="Bold"
+                                            FontFamily="Inter"
+                                            HorizontalOptions="Center"
+                                            Text="{Binding SERVICEPARTNUMBER}"
+                                            TextColor="#6B6B6B"
+                                            VerticalOptions="Center" />
+
+                                    </Border>
+
+                                </Grid>
+
+                                <Grid
+                                    Margin="10,5,0,0"
+                                    BackgroundColor="Transparent"
+                                    ColumnDefinitions="150,*"
+                                    HeightRequest="50">
+                                    <Label
+                                        Grid.Column="0"
+                                        FontAttributes="Bold"
+                                        FontFamily="Inter"
+                                        HorizontalOptions="End"
+                                        Text="Asset Description : "
+                                        TextColor="#B8AFB0"
+                                        VerticalOptions="Center" />
+                                    <Border
+                                        Grid.Column="1"
+                                        Margin="0,0,5,0"
+                                        BackgroundColor="#FFFAFA"
+                                        HorizontalOptions="FillAndExpand"
+                                        Stroke="Silver"
+                                        StrokeShape="RoundRectangle 5"
+                                        StrokeThickness="0.5"
+                                        VerticalOptions="FillAndExpand">
+
+                                        <Label
+                                            Grid.Column="1"
+                                            FontAttributes="Bold"
+                                            FontFamily="Inter"
+                                            HorizontalOptions="Center"
+                                            HorizontalTextAlignment="Center"
+                                            Text="{Binding ASSETDESCRIPTION}"
+                                            TextColor="#6B6B6B"
+                                            VerticalOptions="Center" />
+
+                                    </Border>
+
+                                </Grid>
+
+-->
+<!--  submit  -->
+<!--
+                                <Grid
+                                    Margin="70,10,70,20"
+                                    BackgroundColor="Transparent"
+                                    ColumnDefinitions="*"
+                                    HorizontalOptions="FillAndExpand"
+                                    RowDefinitions="40">
+
+                                    <StackLayout
+                                        Grid.Column="0"
+                                        Margin="10,0,20,0"
+                                        BackgroundColor="Transparent">
+
+                                        <Button
+                                            BackgroundColor="#EE2024"
+                                            CornerRadius="12"
+                                            FontAttributes="Bold"
+                                            FontFamily="Inter"
+                                            FontSize="16"
+                                            HorizontalOptions="FillAndExpand"
+                                            Shadow="{Shadow Brush=Black,
+                                                            Opacity=0.3,
+                                                            Offset='5,10',
+                                                            Radius=10}"
+                                            Text="Verify"
+                                            TextColor="White"
+                                            VerticalOptions="FillAndExpand" />
+                                    </StackLayout>
+
+                                </Grid>
+
+                            </StackLayout>
+                        </Frame>
+                    </StackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+-->
+<!--  completed  -->
+<!--
+        <CollectionView
+            Grid.Row="2"
+            Margin="15,0,15,0"
+            BackgroundColor="Transparent"
+            IsVisible="{Binding CompletedList}"
+            ItemsSource="{Binding ReportDataListCompleted}"
+            ItemsUpdatingScrollMode="KeepItemsInView">
+            <CollectionView.EmptyView>
+                <StackLayout Spacing="10">
+                    <Label
+                        FontSize="Large"
+                        HorizontalOptions="CenterAndExpand"
+                        HorizontalTextAlignment="Center"
+                        Text="Data Not Found!!"
+                        TextColor="Gray"
+                        VerticalOptions="EndAndExpand" />
+                </StackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" VerticalItemSpacing="10" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <StackLayout Margin="0,0,0,5" Spacing="0">
+-->
+<!--  BoxColor - Asset NO - Down Arrow  -->
+<!--
+                        <Frame
+                            Padding="0"
+                            BackgroundColor="#F5F5F5"
+                            BorderColor="#E4E4E4"
+                            CornerRadius="5"
+                            HasShadow="False">
+                            <Grid ColumnDefinitions="11,85*,40" RowDefinitions="57">
+                                <Frame
+                                    Grid.Column="0"
+                                    Padding="-10,40"
+                                    BackgroundColor="#45A83C"
+                                    VerticalOptions="FillAndExpand" />
+                                <Label
+                                    Grid.Column="1"
+                                    FontAttributes="Bold"
+                                    FontFamily="Inter"
+                                    HorizontalOptions="Center"
+                                    HorizontalTextAlignment="Center"
+                                    Text="{Binding AssetNo}"
+                                    TextColor="Black"
+                                    TextTransform="Uppercase"
+                                    VerticalOptions="CenterAndExpand" />
+
+                                <Image
+                                    Grid.Column="2"
+                                    Margin="0,0,15,0"
+                                    BackgroundColor="Transparent"
+                                    Source="{Binding ToggleImage}">
+                                    <Image.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding BindingContext.ToggleCardCommand, Source={x:Reference ReportPageRoot}}" CommandParameter="{Binding .}" />
+                                    </Image.GestureRecognizers>
+                                </Image>
+                            </Grid>
+                        </Frame>
+-->
+<!--  Inside of data in toggle  -->
+<!--
+                        <Frame
+                            Margin="0"
+                            Padding="0"
+                            BackgroundColor="#F5F5F5"
+                            BorderColor="#E4E4E4"
+                            CornerRadius="5"
+                            HasShadow="False"
+                            IsVisible="{Binding IsExpanded}">
+                            <StackLayout Margin="0,10,0,0">
+
+-->
+<!--  Asset Number  -->
+<!--
+                                <Grid
+                                    Margin="10,0,0,0"
+                                    BackgroundColor="Transparent"
+                                    ColumnDefinitions="150,*"
+                                    HeightRequest="25">
+                                    <Label
+                                        Grid.Column="0"
+                                        FontAttributes="Bold"
+                                        FontFamily="Inter"
+                                        HorizontalOptions="End"
+                                        Text="Asset Tag Number : "
+                                        TextColor="#B8AFB0"
+                                        VerticalOptions="Center" />
+                                    <Border
+                                        Grid.Column="1"
+                                        Margin="0,0,5,0"
+                                        BackgroundColor="#FFFAFA"
+                                        HorizontalOptions="FillAndExpand"
+                                        Stroke="Silver"
+                                        StrokeShape="RoundRectangle 5"
+                                        StrokeThickness="0.5"
+                                        VerticalOptions="FillAndExpand">
+
+                                        <Label
+                                            Grid.Column="1"
+                                            FontAttributes="Bold"
+                                            FontFamily="Inter"
+                                            HorizontalOptions="Center"
+                                            Text="{Binding AssetNo}"
+                                            TextColor="#6B6B6B"
+                                            VerticalOptions="Center" />
+
+                                    </Border>
+
+                                </Grid>
+
+-->
+<!--  Product Code  -->
+<!--
+                                <Grid
+                                    Margin="10,5,0,0"
+                                    BackgroundColor="Transparent"
+                                    ColumnDefinitions="150,*"
+                                    HeightRequest="25">
+                                    <Label
+                                        Grid.Column="0"
+                                        FontAttributes="Bold"
+                                        FontFamily="Inter"
+                                        HorizontalOptions="End"
+                                        Text="Product Code :  "
+                                        TextColor="#B8AFB0"
+                                        VerticalOptions="Center" />
+                                    <Border
+                                        Grid.Column="1"
+                                        Margin="0,0,5,0"
+                                        BackgroundColor="#FFFAFA"
+                                        HorizontalOptions="FillAndExpand"
+                                        Stroke="Silver"
+                                        StrokeShape="RoundRectangle 5"
+                                        StrokeThickness="0.5"
+                                        VerticalOptions="FillAndExpand">
+
+                                        <Label
+                                            Grid.Column="1"
+                                            FontAttributes="Bold"
+                                            FontFamily="Inter"
+                                            HorizontalOptions="Center"
+                                            Text="{Binding ProductCode}"
+                                            TextColor="#6B6B6B"
+                                            VerticalOptions="Center" />
+
+                                    </Border>
+
+                                </Grid>
+
+-->
+<!--  Part Number  -->
+<!--
+                                <Grid
+                                    Margin="10,5,0,0"
+                                    BackgroundColor="Transparent"
+                                    ColumnDefinitions="150,*"
+                                    HeightRequest="25">
+                                    <Label
+                                        Grid.Column="0"
+                                        FontAttributes="Bold"
+                                        FontFamily="Inter"
+                                        HorizontalOptions="End"
+                                        Text="Part Number : "
+                                        TextColor="#B8AFB0"
+                                        VerticalOptions="Center" />
+                                    <Border
+                                        Grid.Column="1"
+                                        Margin="0,0,5,0"
+                                        BackgroundColor="#FFFAFA"
+                                        HorizontalOptions="FillAndExpand"
+                                        Stroke="Silver"
+                                        StrokeShape="RoundRectangle 5"
+                                        StrokeThickness="0.5"
+                                        VerticalOptions="FillAndExpand">
+
+                                        <Label
+                                            Grid.Column="1"
+                                            FontAttributes="Bold"
+                                            FontFamily="Inter"
+                                            HorizontalOptions="Center"
+                                            Text="{Binding PartNumber}"
+                                            TextColor="#6B6B6B"
+                                            VerticalOptions="Center" />
+
+                                    </Border>
+
+                                </Grid>
+
+-->
+<!--  Service Part Number  -->
+<!--
+                                <Grid
+                                    Margin="10,5,0,0"
+                                    BackgroundColor="Transparent"
+                                    ColumnDefinitions="150,*"
+                                    HeightRequest="25">
+                                    <Label
+                                        Grid.Column="0"
+                                        FontAttributes="Bold"
+                                        FontFamily="Inter"
+                                        HorizontalOptions="End"
+                                        Text="Service Part Number : "
+                                        TextColor="#B8AFB0"
+                                        VerticalOptions="Center" />
+                                    <Border
+                                        Grid.Column="1"
+                                        Margin="0,0,5,0"
+                                        BackgroundColor="#FFFAFA"
+                                        HorizontalOptions="FillAndExpand"
+                                        Stroke="Silver"
+                                        StrokeShape="RoundRectangle 5"
+                                        StrokeThickness="0.5"
+                                        VerticalOptions="FillAndExpand">
+
+                                        <Label
+                                            Grid.Column="1"
+                                            FontAttributes="Bold"
+                                            FontFamily="Inter"
+                                            HorizontalOptions="Center"
+                                            Text="{Binding ServicePartNumber}"
+                                            TextColor="#6B6B6B"
+                                            VerticalOptions="Center" />
+
+                                    </Border>
+
+                                </Grid>
+
+-->
+<!--  Asset Description  -->
+<!--
+                                <Grid
+                                    Margin="10,5,0,0"
+                                    BackgroundColor="Transparent"
+                                    ColumnDefinitions="150,*"
+                                    HeightRequest="50">
+                                    <Label
+                                        Grid.Column="0"
+                                        FontAttributes="Bold"
+                                        FontFamily="Inter"
+                                        HorizontalOptions="End"
+                                        Text="Asset Description : "
+                                        TextColor="#B8AFB0"
+                                        VerticalOptions="Center" />
+                                    <Border
+                                        Grid.Column="1"
+                                        Margin="0,0,5,0"
+                                        BackgroundColor="#FFFAFA"
+                                        HorizontalOptions="FillAndExpand"
+                                        Stroke="Silver"
+                                        StrokeShape="RoundRectangle 5"
+                                        StrokeThickness="0.5"
+                                        VerticalOptions="FillAndExpand">
+
+                                        <Label
+                                            Grid.Column="1"
+                                            FontAttributes="Bold"
+                                            FontFamily="Inter"
+                                            HorizontalOptions="Center"
+                                            HorizontalTextAlignment="Center"
+                                            Text="{Binding Description}"
+                                            TextColor="#6B6B6B"
+                                            VerticalOptions="Center" />
+
+                                    </Border>
+
+                                </Grid>
+
+-->
+<!--  Asset Exist  -->
+<!--
+                                <Grid
+                                    Margin="10,5,0,0"
+                                    BackgroundColor="Transparent"
+                                    ColumnDefinitions="150,*"
+                                    HeightRequest="25">
+                                    <Label
+                                        Grid.Column="0"
+                                        FontAttributes="Bold"
+                                        FontFamily="Inter"
+                                        HorizontalOptions="End"
+                                        Text="Asset Exist :  "
+                                        TextColor="#B8AFB0"
+                                        VerticalOptions="Center" />
+                                    <Border
+                                        Grid.Column="1"
+                                        Margin="0,0,5,0"
+                                        BackgroundColor="#FFFAFA"
+                                        HorizontalOptions="FillAndExpand"
+                                        Stroke="Silver"
+                                        StrokeShape="RoundRectangle 5"
+                                        StrokeThickness="0.5"
+                                        VerticalOptions="FillAndExpand">
+
+                                        <Label
+                                            Grid.Column="1"
+                                            FontAttributes="Bold"
+                                            FontFamily="Inter"
+                                            HorizontalOptions="Center"
+                                            Text="{Binding Asset_Exist}"
+                                            TextColor="#6B6B6B"
+                                            VerticalOptions="Center" />
+
+                                    </Border>
+
+                                </Grid>
+
+-->
+<!--  Asset in Use  -->
+<!--
+                                <Grid
+                                    Margin="10,5,0,0"
+                                    BackgroundColor="Transparent"
+                                    ColumnDefinitions="150,*"
+                                    HeightRequest="25">
+                                    <Label
+                                        Grid.Column="0"
+                                        FontAttributes="Bold"
+                                        FontFamily="Inter"
+                                        HorizontalOptions="End"
+                                        Text="Asset in use : "
+                                        TextColor="#B8AFB0"
+                                        VerticalOptions="Center" />
+                                    <Border
+                                        Grid.Column="1"
+                                        Margin="0,0,5,0"
+                                        BackgroundColor="#FFFAFA"
+                                        HorizontalOptions="FillAndExpand"
+                                        Stroke="Silver"
+                                        StrokeShape="RoundRectangle 5"
+                                        StrokeThickness="0.5"
+                                        VerticalOptions="FillAndExpand">
+
+                                        <Label
+                                            Grid.Column="1"
+                                            FontAttributes="Bold"
+                                            FontFamily="Inter"
+                                            HorizontalOptions="Center"
+                                            Text="{Binding Asset_in_Use}"
+                                            TextColor="#6B6B6B"
+                                            VerticalOptions="Center" />
+
+                                    </Border>
+
+                                </Grid>
+
+-->
+<!--  Assey Plate Avaiable  -->
+<!--
+                                <Grid
+                                    Margin="10,5,0,0"
+                                    BackgroundColor="Transparent"
+                                    ColumnDefinitions="150,*"
+                                    HeightRequest="25">
+                                    <Label
+                                        Grid.Column="0"
+                                        FontAttributes="Bold"
+                                        FontFamily="Inter"
+                                        HorizontalOptions="End"
+                                        Text="Asset Plate available : "
+                                        TextColor="#B8AFB0"
+                                        VerticalOptions="Center" />
+                                    <Border
+                                        Grid.Column="1"
+                                        Margin="0,0,5,0"
+                                        BackgroundColor="#FFFAFA"
+                                        HorizontalOptions="FillAndExpand"
+                                        Stroke="Silver"
+                                        StrokeShape="RoundRectangle 5"
+                                        StrokeThickness="0.5"
+                                        VerticalOptions="FillAndExpand">
+
+                                        <Label
+                                            Grid.Column="1"
+                                            FontAttributes="Bold"
+                                            FontFamily="Inter"
+                                            HorizontalOptions="Center"
+                                            Text="{Binding Asset_plate_Avaiable}"
+                                            TextColor="#6B6B6B"
+                                            VerticalOptions="Center" />
+
+                                    </Border>
+
+                                </Grid>
+
+-->
+<!--  Assey Plate Attached  -->
+<!--
+                                <Grid
+                                    Margin="10,5,0,0"
+                                    BackgroundColor="Transparent"
+                                    ColumnDefinitions="150,*"
+                                    HeightRequest="25">
+                                    <Label
+                                        Grid.Column="0"
+                                        FontAttributes="Bold"
+                                        FontFamily="Inter"
+                                        HorizontalOptions="End"
+                                        Text="Asset Plate attached : "
+                                        TextColor="#B8AFB0"
+                                        VerticalOptions="Center" />
+                                    <Border
+                                        Grid.Column="1"
+                                        Margin="0,0,5,0"
+                                        BackgroundColor="#FFFAFA"
+                                        HorizontalOptions="FillAndExpand"
+                                        Stroke="Silver"
+                                        StrokeShape="RoundRectangle 5"
+                                        StrokeThickness="0.5"
+                                        VerticalOptions="FillAndExpand">
+
+                                        <Label
+                                            Grid.Column="1"
+                                            FontAttributes="Bold"
+                                            FontFamily="Inter"
+                                            HorizontalOptions="Center"
+                                            Text="{Binding Asset_plate_Attached}"
+                                            TextColor="#6B6B6B"
+                                            VerticalOptions="Center" />
+
+                                    </Border>
+
+                                </Grid>
+
+-->
+<!--  Remark  -->
+<!--
+                                <Grid
+                                    Margin="10,5,0,0"
+                                    BackgroundColor="Transparent"
+                                    ColumnDefinitions="150,*"
+                                    HeightRequest="25">
+                                    <Label
+                                        Grid.Column="0"
+                                        FontAttributes="Bold"
+                                        FontFamily="Inter"
+                                        HorizontalOptions="End"
+                                        Text="Remarks : "
+                                        TextColor="#B8AFB0"
+                                        VerticalOptions="Center" />
+                                    <Border
+                                        Grid.Column="1"
+                                        Margin="0,0,5,0"
+                                        BackgroundColor="#FFFAFA"
+                                        HorizontalOptions="FillAndExpand"
+                                        Stroke="Silver"
+                                        StrokeShape="RoundRectangle 5"
+                                        StrokeThickness="0.5"
+                                        VerticalOptions="FillAndExpand">
+
+                                        <Label
+                                            Grid.Column="1"
+                                            FontAttributes="Bold"
+                                            FontFamily="Inter"
+                                            HorizontalOptions="Center"
+                                            Text="{Binding SupplierRemark}"
+                                            TextColor="#6B6B6B"
+                                            VerticalOptions="Center" />
+
+                                    </Border>
+
+                                </Grid>
+
+-->
+<!--  Image  -->
+<!--
+                                <Border
+                                    Margin="40,10,40,10"
+                                    BackgroundColor="#FFFAFA"
+                                    HeightRequest="150"
+                                    HorizontalOptions="FillAndExpand"
+                                    Shadow="{Shadow Brush=Black,
+                                                    Opacity=0.3,
+                                                    Offset='0,5',
+                                                    Radius=10}"
+                                    Stroke="Silver"
+                                    StrokeShape="RoundRectangle 0"
+                                    StrokeThickness="0.5"
+                                    VerticalOptions="FillAndExpand">
+
+                                    <Image
+                                        Aspect="AspectFit"
+                                        Source="{Binding CapturedImageSource}"
+                                        VerticalOptions="FillAndExpand" />
+
+                                </Border>
+
+                            </StackLayout>
+                        </Frame>
+                    </StackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>-->
